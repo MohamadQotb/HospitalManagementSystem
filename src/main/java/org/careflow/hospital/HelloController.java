@@ -1,4 +1,4 @@
-package org.coreflow.hospital;
+package org.careflow.hospital;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
