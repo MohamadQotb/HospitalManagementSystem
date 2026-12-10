@@ -14,6 +14,10 @@
     <Label fx:id="welcomeText"/>
     <Button text="Hello!" onAction="#onHelloButtonClick"/>
     <Button text="Hello!" onAction="#onHelloButtonClick"/>
+<<<<<<< Updated upstream
     //iiiiiiiiiiiiiiiiiiiiiiiiii
+=======
+    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+>>>>>>> Stashed changes
 
 </VBox>
