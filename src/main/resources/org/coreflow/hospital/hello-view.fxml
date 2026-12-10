@@ -12,7 +12,7 @@
     </padding>
 
     <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Button text="Hello!sisi" onAction="#onHelloButtonClick"/>
     <Button text="Hello!" onAction="#onHelloButtonClick"/>
     <Button text="Hello!" onAction="#onHelloButtonClick"/>
 </VBox>
