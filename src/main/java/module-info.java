@@ -12,4 +12,5 @@ module org.careflow.hospital {
     exports org.careflow.hospital.exception;
     exports org.careflow.hospital.repository;
     exports org.careflow.hospital.observer;
+    exports org.careflow.hospital.util;
 }
