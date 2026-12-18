@@ -94,7 +94,7 @@ public class ConsultationBuilder {
                 throw new InvalidOperationException("Heart rate must be between 1 and 300.");
             }
 
-            if (Double.isNaN(vitals.getTemperature()) || vitals.getTemperature() < 30.0 || vitals.getTemperature() > 45.0) {
+            if (vitals.getTemperature() < 30.0 || vitals.getTemperature() > 45.0) {
                 throw new InvalidOperationException("Temperature must be between 30.0 and 45.0.");
             }
 

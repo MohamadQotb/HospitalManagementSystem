@@ -17,7 +17,7 @@ public class HospitalFacade {
     private final PatientService patientService;
     private final AppointmentService appointmentService;
     private final QueueService queueService;
-    private final ConsultationService consultationService;
+    private final ClinicalService clinicalService;
     private final PharmacyService pharmacyService;
     private final BillingService billingService;
     private final ReportService reportService;
@@ -25,7 +25,7 @@ public class HospitalFacade {
     public HospitalFacade(AuthService authService, DoctorService doctorService, DepartmentService departmentService,
                           ActivityLogService activityLogService, PatientService patientService,
                           AppointmentService appointmentService, QueueService queueService,
-                          ConsultationService consultationService, PharmacyService pharmacyService,
+                          ClinicalService clinicalService, PharmacyService pharmacyService,
                           BillingService billingService, ReportService reportService) {
         this.authService = authService;
         this.doctorService = doctorService;
@@ -34,7 +34,7 @@ public class HospitalFacade {
         this.patientService = patientService;
         this.appointmentService = appointmentService;
         this.queueService = queueService;
-        this.consultationService = consultationService;
+        this.clinicalService = clinicalService;
         this.pharmacyService = pharmacyService;
         this.billingService = billingService;
         this.reportService = reportService;
@@ -69,7 +69,7 @@ public class HospitalFacade {
     public PatientService getPatientService() { return patientService; }
     public AppointmentService getAppointmentService() { return appointmentService; }
     public QueueService getQueueService() { return queueService; }
-    public ConsultationService getConsultationService() { return consultationService; }
+    public ClinicalService getClinicalService() { return clinicalService; }
     public PharmacyService getPharmacyService() { return pharmacyService; }
     public BillingService getBillingService() { return billingService; }
     public ReportService getReportService() { return reportService; }

@@ -36,12 +36,10 @@ public class ClinicalService {
         }
 
         Consultation consultation = builder.build();
-        List<Consultation> allConsultations = consultationRepo.findAll();
-
         String appointmentId = consultation.getAppointmentId();
         String customId = consultation.getId();
 
-        for (Consultation existing : allConsultations) {
+        for (Consultation existing : consultationRepo.findAll()) {
             if (appointmentId.equals(existing.getAppointmentId())) {
                 throw new InvalidOperationException("This appointment already has a consultation.");
             }
@@ -52,7 +50,7 @@ public class ClinicalService {
         }
 
         if (customId == null || customId.isBlank()) {
-            String newId = IdGenerator.nextId(CONSULTATION_ID_PREFIX, allConsultations);
+            String newId = IdGenerator.nextId(CONSULTATION_ID_PREFIX, consultationRepo.findAll());
             consultation.setId(newId);
         }
 
@@ -77,12 +75,14 @@ public class ClinicalService {
             throw new InvalidOperationException("Prescription must have at least one medication.");
         }
 
-        String trimmedPatientId = patientId.trim();
-        String trimmedDoctorId = doctorId.trim();
         Consultation consultation = getConsultationById(consultationId.trim());
 
-        if (!trimmedPatientId.equals(consultation.getPatientId())
-                || !trimmedDoctorId.equals(consultation.getDoctorId())) {
+        if (consultation.getPrescriptionId() != null && !consultation.getPrescriptionId().isBlank()) {
+            throw new InvalidOperationException("This consultation already has a prescription.");
+        }
+
+        if (!patientId.trim().equals(consultation.getPatientId())
+                || !doctorId.trim().equals(consultation.getDoctorId())) {
             throw new InvalidOperationException("Patient or doctor does not match the consultation.");
         }
 
@@ -112,26 +112,14 @@ public class ClinicalService {
         Prescription prescription = new Prescription(
                 prescriptionId,
                 consultation.getId(),
-                trimmedPatientId,
-                trimmedDoctorId,
+                patientId.trim(),
+                doctorId.trim(),
                 validItems
         );
 
-        String previousPrescriptionId = consultation.getPrescriptionId();
         prescriptionRepo.save(prescription);
-
         consultation.setPrescriptionId(prescriptionId);
-        try {
-            consultationRepo.save(consultation);
-        } catch (RuntimeException e) {
-            consultation.setPrescriptionId(previousPrescriptionId);
-            try {
-                prescriptionRepo.deleteById(prescriptionId);
-            } catch (RuntimeException ignored) {
-                // Keep the original save error.
-            }
-            throw e;
-        }
+        consultationRepo.save(consultation);
 
         return prescription;
     }
@@ -226,7 +214,14 @@ public class ClinicalService {
 
         requireText(prescription.getId(), "Prescription ID is required.");
         String trimmedId = prescription.getId().trim();
-        getPrescriptionById(trimmedId);
+        Prescription existing = getPrescriptionById(trimmedId);
+
+        if (!Objects.equals(existing.getConsultationId(), prescription.getConsultationId())
+                || !Objects.equals(existing.getPatientId(), prescription.getPatientId())
+                || !Objects.equals(existing.getDoctorId(), prescription.getDoctorId())) {
+            throw new InvalidOperationException("Cannot change prescription consultation, patient, or doctor links.");
+        }
+
         prescription.setId(trimmedId);
         prescriptionRepo.save(prescription);
     }
