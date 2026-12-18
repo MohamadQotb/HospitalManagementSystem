@@ -1,25 +1,11 @@
 package org.careflow.hospital.service.reception.state;
 
 import org.careflow.hospital.model.Appointment;
+import org.careflow.hospital.model.AppointmentStatus;
 
-public class InProgressState implements AppointmentState {
-    @Override
-    public void checkIn(Appointment appointment) {
-    }
-
-    @Override
-    public void startConsultation(Appointment appointment) {
-    }
-
+public class InProgressState extends BaseAppointmentState {
     @Override
     public void complete(Appointment appointment) {
-    }
-
-    @Override
-    public void cancel(Appointment appointment) {
-    }
-
-    @Override
-    public void markNoShow(Appointment appointment) {
+        transition(appointment, AppointmentStatus.COMPLETED);
     }
 }

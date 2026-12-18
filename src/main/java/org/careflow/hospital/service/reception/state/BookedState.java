@@ -1,25 +1,21 @@
 package org.careflow.hospital.service.reception.state;
 
 import org.careflow.hospital.model.Appointment;
+import org.careflow.hospital.model.AppointmentStatus;
 
-public class BookedState implements AppointmentState {
+public class BookedState extends BaseAppointmentState {
     @Override
     public void checkIn(Appointment appointment) {
-    }
-
-    @Override
-    public void startConsultation(Appointment appointment) {
-    }
-
-    @Override
-    public void complete(Appointment appointment) {
+        transition(appointment, AppointmentStatus.CHECKED_IN);
     }
 
     @Override
     public void cancel(Appointment appointment) {
+        transition(appointment, AppointmentStatus.CANCELLED);
     }
 
     @Override
     public void markNoShow(Appointment appointment) {
+        transition(appointment, AppointmentStatus.NO_SHOW);
     }
 }
