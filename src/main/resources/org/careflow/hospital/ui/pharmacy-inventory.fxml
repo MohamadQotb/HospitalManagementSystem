@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.careflow.hospital.ui.controller.PharmacyInventoryController"
+      spacing="14"
+      VBox.vgrow="ALWAYS">
+
+    <!-- Toolbar Card -->
+    <VBox styleClass="card-compact" spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField"
+                       promptText="Search by ID, medication name, or category..."
+                       HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="stockFilterCombo" prefWidth="165"/>
+            <Button fx:id="refreshButton"
+                    text="Refresh"
+                    onAction="#handleRefresh"
+                    styleClass="btn-secondary"/>
+            <Button fx:id="restockSelectedButton"
+                    text="Restock Selected"
+                    onAction="#handleRestockSelected"
+                    styleClass="btn-secondary"/>
+            <Button fx:id="addMedicationButton"
+                    text="+ Add Medication"
+                    onAction="#handleAddMedication"
+                    styleClass="btn-primary"/>
+        </HBox>
+        <Label fx:id="statusBannerLabel"
+               wrapText="true"
+               visible="false"
+               managed="false"
+               maxWidth="Infinity"/>
+    </VBox>
+
+    <!-- Inventory Table Card -->
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Pharmacy Inventory" styleClass="card-title"/>
+            <Label fx:id="countLabel" text="0 medications" styleClass="badge,badge-teal"/>
+            <Label fx:id="lowStockSummaryBadge" text="0 Low / Out" styleClass="badge,badge-warning"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Double-click a row to restock." styleClass="muted-text"/>
+        </HBox>
+
+        <TableView fx:id="inventoryTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="105"/>
+                <TableColumn fx:id="nameCol" text="Medication Name" prefWidth="230"/>
+                <TableColumn fx:id="categoryCol" text="Category" prefWidth="150"/>
+                <TableColumn fx:id="unitPriceCol" text="Unit Price" prefWidth="110"/>
+                <TableColumn fx:id="stockQtyCol" text="Stock Qty" prefWidth="95"/>
+                <TableColumn fx:id="reorderLevelCol" text="Reorder Level" prefWidth="110"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="No medications found."/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

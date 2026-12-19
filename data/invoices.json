@@ -16,9 +16,16 @@
         "unitPrice": 100.0
       }
     ],
-    "discount": 0.0,
-    "paidAmount": 0.0,
-    "status": "UNPAID",
-    "payments": []
+    "discount": 29.0,
+    "paidAmount": 171.0,
+    "status": "PAID",
+    "payments": [
+      {
+        "id": "INV-1001-PAY-1",
+        "amount": 171.0,
+        "paymentMethod": "Cash",
+        "paidAt": "2026-12-19T23:19:03.112628400"
+      }
+    ]
   }
 ]

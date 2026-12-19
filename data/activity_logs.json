@@ -52,5 +52,11 @@
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-001 completed consultation. [Ref: QUE-1001]",
     "timestamp": "2026-12-19T23:09:08.782225200"
+  },
+  {
+    "id": "LOG-1010",
+    "eventType": "PAYMENT_RECEIVED",
+    "description": "Payment of 171.0 received for invoice INV-1001. [Ref: INV-1001]",
+    "timestamp": "2026-12-19T23:19:03.114629300"
   }
 ]

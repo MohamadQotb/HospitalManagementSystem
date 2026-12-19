@@ -236,12 +236,32 @@ public class MainLayoutController {
                     loadView("admin-doctors.fxml", AdminDoctorsController.class, c -> c.init(this));
                     return;
                 }
+                case "patients" -> {
+                    loadView("reception-patients.fxml", ReceptionPatientsController.class, c -> c.init(this));
+                    return;
+                }
+                case "appointments" -> {
+                    loadView("reception-appointments.fxml", ReceptionAppointmentsController.class, c -> c.init(this));
+                    return;
+                }
+                case "queue" -> {
+                    loadView("reception-queue.fxml", ReceptionQueueController.class, c -> c.init(this));
+                    return;
+                }
+                case "pharmacy" -> {
+                    loadView("pharmacy-inventory.fxml", PharmacyInventoryController.class, c -> c.init(this));
+                    return;
+                }
+                case "billing" -> {
+                    loadView("billing-invoices.fxml", BillingInvoicesController.class, c -> c.init(this));
+                    return;
+                }
                 case "reports-logs" -> {
                     loadView("admin-activity-logs.fxml", AdminActivityLogsController.class, c -> c.init(this));
                     return;
                 }
                 default -> {
-                    // Fall through to placeholder for remaining shared modules
+                    // Fall through to placeholder for unknown routes
                 }
             }
         }
@@ -276,6 +296,36 @@ public class MainLayoutController {
                 }
                 default -> {
                     // Fall through to placeholder for Doctor dashboard / patient-history
+                }
+            }
+        }
+        if (currentUser != null && currentUser.getRole() == Role.PHARMACIST) {
+            switch (item.routeKey()) {
+                case "dashboard", "prescriptions" -> {
+                    loadView("pharmacy-prescriptions.fxml", PharmacyPrescriptionsController.class, c -> c.init(this));
+                    return;
+                }
+                case "inventory" -> {
+                    loadView("pharmacy-inventory.fxml", PharmacyInventoryController.class, c -> c.init(this));
+                    return;
+                }
+                default -> {
+                    // Fall through to placeholder for unknown routes
+                }
+            }
+        }
+        if (currentUser != null && currentUser.getRole() == Role.ACCOUNTANT) {
+            switch (item.routeKey()) {
+                case "billing" -> {
+                    loadView("billing-invoices.fxml", BillingInvoicesController.class, c -> c.init(this));
+                    return;
+                }
+                case "dashboard", "billing-reports" -> {
+                    loadView("billing-reports.fxml", BillingReportsController.class, c -> c.init(this));
+                    return;
+                }
+                default -> {
+                    // Fall through to placeholder for unknown routes
                 }
             }
         }
