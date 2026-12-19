@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.careflow.hospital.ui.controller.MainLayoutController"
+            styleClass="app-canvas">
+
+    <!-- Left Role-Filtered Navigation Sidebar -->
+    <left>
+        <VBox styleClass="sidebar">
+            <HBox styleClass="sidebar-brand-box" spacing="12" alignment="CENTER_LEFT">
+                <StackPane styleClass="sidebar-logo-mark">
+                    <Label text="+" styleClass="sidebar-logo-symbol"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label text="CareFlow" styleClass="sidebar-brand-title"/>
+                    <Label text="Hospital System" styleClass="sidebar-brand-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="WORKSPACE" styleClass="sidebar-section-label"/>
+
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        styleClass="sidebar-scroll"
+                        VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="navContainer" styleClass="sidebar-nav-list"/>
+                </content>
+            </ScrollPane>
+
+            <VBox styleClass="sidebar-footer" spacing="2">
+                <Label fx:id="sidebarUserHintLabel" text="Signed in" styleClass="sidebar-footer-text"/>
+                <Label text="CareFlow v1.0" styleClass="sidebar-footer-text"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Right Workspace: Top Bar + Swappable Center Content -->
+    <center>
+        <BorderPane styleClass="app-canvas">
+            <top>
+                <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label fx:id="pageTitleLabel" text="Dashboard" styleClass="page-title"/>
+                        <Label fx:id="pageSubtitleLabel" text="" styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <HBox spacing="12" alignment="CENTER_RIGHT">
+                        <VBox alignment="CENTER_RIGHT" spacing="2">
+                            <Label fx:id="userNameLabel" text="User" styleClass="topbar-user-name"/>
+                            <Label fx:id="roleBadgeLabel" text="ROLE" styleClass="badge"/>
+                        </VBox>
+
+                        <Button fx:id="logoutButton"
+                                text="Log Out"
+                                onAction="#handleLogout"
+                                styleClass="btn-secondary,btn-sm"/>
+                    </HBox>
+                </HBox>
+            </top>
+
+            <center>
+                <StackPane fx:id="contentContainer" styleClass="content-area"/>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

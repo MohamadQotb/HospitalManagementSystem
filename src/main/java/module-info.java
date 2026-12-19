@@ -4,10 +4,13 @@ module org.careflow.hospital {
     requires com.google.gson;
 
     opens org.careflow.hospital to javafx.fxml;
+    opens org.careflow.hospital.ui.controller to javafx.fxml;
     opens org.careflow.hospital.model to com.google.gson;
     opens org.careflow.hospital.observer to com.google.gson;
 
     exports org.careflow.hospital;
+    exports org.careflow.hospital.ui.controller;
+    exports org.careflow.hospital.ui.util;
     exports org.careflow.hospital.model;
     exports org.careflow.hospital.exception;
     exports org.careflow.hospital.repository;
