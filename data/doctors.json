@@ -1,22 +1,112 @@
 [
   {
     "id": "DOC-1001",
-    "userId": "USR-1004",
-    "fullName": "Karim Emad",
-    "phone": "0101010101",
+    "userId": "USR-1006",
+    "fullName": "Dr. Karim Hassan",
+    "phone": "01010000001",
     "departmentId": "DEPT-1001",
-    "specialty": "Cccccc",
+    "specialty": "Interventional Cardiology",
     "workingDays": [
       "MONDAY",
       "TUESDAY",
       "WEDNESDAY",
       "THURSDAY",
-      "FRIDAY"
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+    ],
+    "shiftStart": "08:00",
+    "shiftEnd": "20:00",
+    "slotDurationMinutes": 30,
+    "consultationFee": 120.0,
+    "active": true
+  },
+  {
+    "id": "DOC-1002",
+    "userId": "USR-1007",
+    "fullName": "Dr. Nadia Mansour",
+    "phone": "01010000002",
+    "departmentId": "DEPT-1002",
+    "specialty": "General Pediatrics",
+    "workingDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+    ],
+    "shiftStart": "08:00",
+    "shiftEnd": "20:00",
+    "slotDurationMinutes": 30,
+    "consultationFee": 100.0,
+    "active": true
+  },
+  {
+    "id": "DOC-1003",
+    "userId": "USR-1008",
+    "fullName": "Dr. Tarek El-Sayed",
+    "phone": "01010000003",
+    "departmentId": "DEPT-1003",
+    "specialty": "Sports Orthopedics",
+    "workingDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+    ],
+    "shiftStart": "08:00",
+    "shiftEnd": "20:00",
+    "slotDurationMinutes": 30,
+    "consultationFee": 150.0,
+    "active": true
+  },
+  {
+    "id": "DOC-1004",
+    "userId": "USR-1009",
+    "fullName": "Dr. Salma Farouk",
+    "phone": "01010000004",
+    "departmentId": "DEPT-1004",
+    "specialty": "Clinical Dermatology",
+    "workingDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
     ],
     "shiftStart": "09:00",
     "shiftEnd": "17:00",
     "slotDurationMinutes": 30,
-    "consultationFee": 100.0,
+    "consultationFee": 110.0,
     "active": true
+  },
+  {
+    "id": "DOC-1005",
+    "userId": "USR-1010",
+    "fullName": "Dr. Omar Nabil",
+    "phone": "01010000005",
+    "departmentId": "DEPT-1001",
+    "specialty": "Electrophysiology",
+    "workingDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+    ],
+    "shiftStart": "10:00",
+    "shiftEnd": "18:00",
+    "slotDurationMinutes": 30,
+    "consultationFee": 130.0,
+    "active": false
   }
 ]

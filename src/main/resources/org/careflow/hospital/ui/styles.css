@@ -478,6 +478,64 @@
 }
 
 /* --------------------------------------------------------------------------
+   CheckBoxes (explicit light-theme styling for Doctor lab tests & Admin days)
+   -------------------------------------------------------------------------- */
+.check-box {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-label-padding: 0 0 0 6;
+}
+
+.check-box .text {
+    -fx-fill: #0F172A;
+}
+
+.check-box > .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #94A3B8;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+}
+
+.check-box:hover > .box {
+    -fx-border-color: #0D9488;
+    -fx-background-color: #F0FDFA;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: #0D9488;
+    -fx-border-color: #0D9488;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.check-box:focused > .box {
+    -fx-border-color: #0D9488;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.25), 4, 0.0, 0, 0);
+}
+
+.lab-test-row {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+}
+
+.lab-test-row:hover {
+    -fx-background-color: #F0FDFA;
+    -fx-border-color: #99F6E4;
+}
+
+/* --------------------------------------------------------------------------
    Feedback Banners
    -------------------------------------------------------------------------- */
 .banner-error {

@@ -5,8 +5,148 @@
     "patientId": "P-1001",
     "doctorId": "DOC-1001",
     "token": "A-001",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-11T08:50",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1002",
+    "appointmentId": "APT-1002",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1001",
+    "token": "A-002",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-12T09:20",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1003",
+    "appointmentId": "APT-1003",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "token": "A-003",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-13T09:50",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1004",
+    "appointmentId": "APT-1004",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "token": "A-004",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-15T10:20",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1005",
+    "appointmentId": "APT-1005",
+    "patientId": "P-1006",
+    "doctorId": "DOC-1001",
+    "token": "A-005",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-16T10:50",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1006",
+    "appointmentId": "APT-1006",
+    "patientId": "P-1007",
+    "doctorId": "DOC-1002",
+    "token": "A-006",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-17T11:20",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1007",
+    "appointmentId": "APT-1007",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1003",
+    "token": "A-007",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-18T11:50",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1008",
+    "appointmentId": "APT-1008",
+    "patientId": "P-1009",
+    "doctorId": "DOC-1002",
+    "token": "A-008",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-19T12:20",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1009",
+    "appointmentId": "APT-1010",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "token": "A-009",
     "priority": "URGENT",
-    "checkInTime": "2026-12-19T22:56:40.754214600",
+    "checkInTime": "2026-12-20T13:45",
+    "status": "WAITING"
+  },
+  {
+    "id": "QUE-1010",
+    "appointmentId": "APT-1011",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "token": "A-010",
+    "priority": "HIGH",
+    "checkInTime": "2026-12-20T14:10",
+    "status": "WAITING"
+  },
+  {
+    "id": "QUE-1011",
+    "appointmentId": "APT-1012",
+    "patientId": "P-1005",
+    "doctorId": "DOC-1002",
+    "token": "A-011",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-20T13:15",
+    "status": "CALLED"
+  },
+  {
+    "id": "QUE-1012",
+    "appointmentId": "APT-1013",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1003",
+    "token": "A-012",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-20T12:45",
+    "status": "IN_CONSULTATION"
+  },
+  {
+    "id": "QUE-1013",
+    "appointmentId": "APT-1014",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "token": "A-013",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-20T09:45",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "QUE-1014",
+    "appointmentId": "APT-1016",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1001",
+    "token": "A-014",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-20T11:15",
+    "status": "NO_SHOW"
+  },
+  {
+    "id": "QUE-1015",
+    "appointmentId": "APT-1009",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "token": "A-015",
+    "priority": "NORMAL",
+    "checkInTime": "2026-12-20T00:33:37.126090100",
     "status": "COMPLETED"
   }
 ]

@@ -1,12 +1,101 @@
 [
   {
     "id": "P-1001",
-    "fullName": "naggar",
-    "phone": "010101010101",
-    "address": "rasheed",
-    "dateOfBirth": "2006-02-25",
-    "emergencyContact": "kotb",
-    "allergies": "",
+    "fullName": "Amira Soliman",
+    "phone": "01220001001",
+    "address": "14 Corniche Rd, Alexandria",
+    "dateOfBirth": "1988-04-12",
+    "emergencyContact": "01229991001",
+    "allergies": "Penicillin",
+    "active": true
+  },
+  {
+    "id": "P-1002",
+    "fullName": "Mahmoud Adel",
+    "phone": "01220001002",
+    "address": "22 Smouha St, Alexandria",
+    "dateOfBirth": "1975-11-03",
+    "emergencyContact": "01229991002",
+    "allergies": "None",
+    "active": true
+  },
+  {
+    "id": "P-1003",
+    "fullName": "Laila Ibrahim",
+    "phone": "01220001003",
+    "address": "8 Gleem Ave, Alexandria",
+    "dateOfBirth": "2016-06-20",
+    "emergencyContact": "01229991003",
+    "allergies": "Peanuts",
+    "active": true
+  },
+  {
+    "id": "P-1004",
+    "fullName": "Khaled Mansy",
+    "phone": "01220001004",
+    "address": "55 Sporting Sq, Alexandria",
+    "dateOfBirth": "1992-01-28",
+    "emergencyContact": "01229991004",
+    "allergies": "Sulfa drugs",
+    "active": true
+  },
+  {
+    "id": "P-1005",
+    "fullName": "Dina Rashad",
+    "phone": "01220001005",
+    "address": "19 Stanley St, Alexandria",
+    "emergencyContact": "01229991005",
+    "allergies": "Aspirin \u0026 Ibuprofen",
+    "active": true
+  },
+  {
+    "id": "P-1006",
+    "fullName": "Sherif Fouad",
+    "phone": "01220001006",
+    "address": "71 Roushdy Blvd, Alexandria",
+    "dateOfBirth": "1969-09-15",
+    "emergencyContact": "01229991006",
+    "allergies": "None",
+    "active": true
+  },
+  {
+    "id": "P-1007",
+    "fullName": "Nourhan Samir",
+    "phone": "01220001007",
+    "address": "3 Kafr Abdo Ln, Alexandria",
+    "dateOfBirth": "1998-07-07",
+    "emergencyContact": "01229991007",
+    "allergies": "None",
+    "active": true
+  },
+  {
+    "id": "P-1008",
+    "fullName": "Hassan Zaki",
+    "phone": "01220001008",
+    "address": "40 Miami Rd, Alexandria",
+    "dateOfBirth": "1983-02-19",
+    "emergencyContact": "01229991008",
+    "allergies": "None",
+    "active": true
+  },
+  {
+    "id": "P-1009",
+    "fullName": "Yasmin Kamel",
+    "phone": "01220001009",
+    "address": "12 San Stefano, Alexandria",
+    "dateOfBirth": "2019-12-05",
+    "emergencyContact": "01229991009",
+    "allergies": "None",
+    "active": true
+  },
+  {
+    "id": "P-1010",
+    "fullName": "Adham Talaat",
+    "phone": "01220001010",
+    "address": "91 Sidi Gaber, Alexandria",
+    "dateOfBirth": "1995-05-30",
+    "emergencyContact": "01229991010",
+    "allergies": "None",
     "active": true
   }
 ]

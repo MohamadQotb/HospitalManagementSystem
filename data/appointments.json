@@ -1,12 +1,202 @@
 [
   {
-    "id": "APT-1001",
+    "id": "APT-1017",
     "patientId": "P-1001",
     "doctorId": "DOC-1001",
     "departmentId": "DEPT-1001",
     "date": "2026-12-21",
+    "timeSlot": "10:00",
+    "status": "BOOKED",
+    "notes": "Blood pressure review"
+  },
+  {
+    "id": "APT-1018",
+    "patientId": "P-1006",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
+    "date": "2026-12-21",
+    "timeSlot": "11:00",
+    "status": "BOOKED",
+    "notes": "Knee MRI review"
+  },
+  {
+    "id": "APT-1019",
+    "patientId": "P-1009",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-22",
+    "timeSlot": "09:30",
+    "status": "BOOKED",
+    "notes": "Vaccination schedule"
+  },
+  {
+    "id": "APT-1020",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-23",
     "timeSlot": "14:00",
+    "status": "BOOKED",
+    "notes": "Lipid panel follow-up"
+  },
+  {
+    "id": "APT-1001",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-11",
+    "timeSlot": "09:00",
     "status": "COMPLETED",
-    "notes": ""
+    "notes": "Seeded visit: Essential Hypertension"
+  },
+  {
+    "id": "APT-1002",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-12",
+    "timeSlot": "09:30",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Sinus Tachycardia"
+  },
+  {
+    "id": "APT-1003",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-13",
+    "timeSlot": "10:00",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Acute Tonsillitis"
+  },
+  {
+    "id": "APT-1004",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
+    "date": "2026-12-15",
+    "timeSlot": "10:30",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Patellar Tendinitis"
+  },
+  {
+    "id": "APT-1005",
+    "patientId": "P-1006",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-16",
+    "timeSlot": "11:00",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Hyperlipidemia"
+  },
+  {
+    "id": "APT-1006",
+    "patientId": "P-1007",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-17",
+    "timeSlot": "11:30",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Allergic Rhinitis"
+  },
+  {
+    "id": "APT-1007",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
+    "date": "2026-12-18",
+    "timeSlot": "12:00",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Lumbar Muscle Strain"
+  },
+  {
+    "id": "APT-1008",
+    "patientId": "P-1009",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-19",
+    "timeSlot": "12:30",
+    "status": "COMPLETED",
+    "notes": "Seeded visit: Mild Acute Bronchitis"
+  },
+  {
+    "id": "APT-1010",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-20",
+    "timeSlot": "14:00",
+    "status": "CHECKED_IN",
+    "notes": "Acute chest discomfort follow-up"
+  },
+  {
+    "id": "APT-1011",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
+    "date": "2026-12-20",
+    "timeSlot": "14:30",
+    "status": "CHECKED_IN",
+    "notes": "Post-injury splint check"
+  },
+  {
+    "id": "APT-1012",
+    "patientId": "P-1005",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-20",
+    "timeSlot": "13:30",
+    "status": "CHECKED_IN",
+    "notes": "General wellness check"
+  },
+  {
+    "id": "APT-1013",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
+    "date": "2026-12-20",
+    "timeSlot": "13:00",
+    "status": "IN_PROGRESS",
+    "notes": "Shoulder pain evaluation"
+  },
+  {
+    "id": "APT-1014",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-20",
+    "timeSlot": "10:00",
+    "status": "COMPLETED",
+    "notes": "Pediatric follow-up"
+  },
+  {
+    "id": "APT-1015",
+    "patientId": "P-1007",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-20",
+    "timeSlot": "16:00",
+    "status": "CANCELLED",
+    "notes": "Patient requested cancellation"
+  },
+  {
+    "id": "APT-1016",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-20",
+    "timeSlot": "11:30",
+    "status": "NO_SHOW",
+    "notes": "No response at waiting room"
+  },
+  {
+    "id": "APT-1009",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-20",
+    "timeSlot": "15:00",
+    "status": "COMPLETED",
+    "notes": "Annual cardiac checkup"
   }
 ]

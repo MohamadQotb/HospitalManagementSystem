@@ -103,9 +103,10 @@ public class QueueService {
 
     public QueueEntry startConsultation(String queueEntryId) {
         QueueEntry entry = getQueueEntryById(queueEntryId);
-        if (entry.getStatus() != QueueStatus.WAITING && entry.getStatus() != QueueStatus.CALLED) {
+        if (entry.getStatus() != QueueStatus.CALLED) {
             throw new InvalidOperationException(
-                    "Only a waiting or called queue entry can enter consultation.");
+                    "Patient must be called first before starting consultation (current status: "
+                            + entry.getStatus() + ").");
         }
         QueueStatus previous = entry.getStatus();
         entry.setStatus(QueueStatus.IN_CONSULTATION);

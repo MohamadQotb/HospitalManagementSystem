@@ -34,6 +34,7 @@ import org.careflow.hospital.service.reception.AppointmentService;
 import org.careflow.hospital.service.reception.PatientService;
 import org.careflow.hospital.service.reception.QueueService;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -86,6 +87,7 @@ public class HospitalFacade {
         }
 
         Appointment appointment = appointmentService.getAppointmentById(appointmentId);
+        requireAppointmentIsToday(appointment);
         Optional<QueueEntry> existingQueue = findActiveQueueEntry(appointment.getId());
         if (existingQueue.isPresent()) {
             throw new InvalidOperationException("Appointment already has an active queue entry.");
@@ -130,10 +132,16 @@ public class HospitalFacade {
 
         Appointment appointment = appointmentService.getAppointmentById(appointmentId);
         requireDoctorOwnsAppointment(appointment);
+        requireAppointmentIsToday(appointment);
 
         Optional<QueueEntry> activeQueue = queueService.getQueueEntryByAppointmentId(appointment.getId())
                 .filter(entry -> entry.getStatus() == QueueStatus.WAITING
                         || entry.getStatus() == QueueStatus.CALLED);
+        if (activeQueue.isPresent() && activeQueue.get().getStatus() != QueueStatus.CALLED) {
+            throw new InvalidOperationException(
+                    "Patient must be called first before starting consultation (current queue status: "
+                            + activeQueue.get().getStatus() + ").");
+        }
 
         appointmentService.transitionStatus(appointment.getId(), "START_CONSULTATION");
         if (activeQueue.isPresent()) {
@@ -179,6 +187,7 @@ public class HospitalFacade {
 
         Appointment appointment = appointmentService.getAppointmentById(appointmentId);
         requireDoctorOwnsAppointment(appointment);
+        requireAppointmentIsToday(appointment);
         if (appointment.getStatus() != AppointmentStatus.IN_PROGRESS) {
             throw new InvalidStateTransitionException(
                     "Appointment must be IN_PROGRESS before completing consultation (current status: "
@@ -393,6 +402,16 @@ public class HospitalFacade {
     public BillingService getBillingService() { return billingService; }
     public ReportService getReportService() { return reportService; }
     public ActivityLogService getActivityLogService() { return activityLogService; }
+
+    private void requireAppointmentIsToday(Appointment appointment) {
+        LocalDate today = LocalDate.now();
+        if (appointment.getDate() == null || !appointment.getDate().equals(today)) {
+            throw new InvalidOperationException(
+                    "Only today's appointments (" + today + ") can be checked in or started "
+                            + "(scheduled: " + (appointment.getDate() != null ? appointment.getDate() : "none")
+                            + "). Please reschedule the appointment to today first.");
+        }
+    }
 
     private void requireDoctorOwnsAppointment(Appointment appointment) {
         User currentUser = authService.getCurrentUser();

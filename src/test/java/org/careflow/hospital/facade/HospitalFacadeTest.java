@@ -129,9 +129,10 @@ class HospitalFacadeTest {
             // 2. Receptionist registers patient, books appointment, checks in, and calls next
             facade.login("rec1", "pass");
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Ali Hassan", "01011112222"));
-            LocalDate visitDate = tomorrow();
+            LocalDate visitDate = LocalDate.now();
             Appointment appointment = facade.getAppointmentService().bookAppointment(
-                    patient.getId(), drAhmed.getId(), visitDate, LocalTime.of(10, 0), "Chest check");
+                    patient.getId(), drAhmed.getId(), tomorrow(), LocalTime.of(10, 0), "Chest check");
+            appointment.setDate(visitDate);
             assertEquals(AppointmentStatus.BOOKED, appointment.getStatus());
 
             QueueEntry queueEntry = facade.checkInAppointment(appointment.getId(), PriorityLevel.URGENT);
@@ -284,8 +285,10 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Mona", "01022223333"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(9, 0), "Checkup");
+            apt.setDate(LocalDate.now());
 
             facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
+            facade.getQueueService().callNextPatient(doc.getId());
             facade.startConsultation(apt.getId());
             Consultation con = facade.completeConsultation(
                     apt.getId(),
@@ -322,6 +325,7 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Youssef", "01033334444"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(11, 0), null);
+            apt.setDate(LocalDate.now());
 
             QueueEntry entry = facade.checkInAppointment(apt.getId(), PriorityLevel.HIGH);
             assertEquals(1L, facade.getReportService().getWaitingPatientsCount());
@@ -351,6 +355,8 @@ class HospitalFacadeTest {
                     p1.getId(), doc.getId(), tomorrow(), LocalTime.of(9, 0), null);
             Appointment a2 = facade.getAppointmentService().bookAppointment(
                     p2.getId(), doc.getId(), tomorrow(), LocalTime.of(9, 30), null);
+            a1.setDate(LocalDate.now());
+            a2.setDate(LocalDate.now());
 
             QueueEntry q1 = facade.checkInAppointment(a1.getId(), PriorityLevel.NORMAL);
             QueueEntry q2 = facade.checkInAppointment(a2.getId(), PriorityLevel.URGENT);
@@ -508,7 +514,9 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Salma", "01066667777"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc1.getId(), tomorrow(), LocalTime.of(10, 0), null);
+            apt.setDate(LocalDate.now());
             facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
+            facade.getQueueService().callNextPatient(doc1.getId());
             facade.logout();
 
             // Pharmacist cannot check in or cancel
@@ -587,6 +595,7 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Tarek", "01077778888"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(12, 0), null);
+            apt.setDate(LocalDate.now());
             facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
 
             ConsultationBuilder builder = new ConsultationBuilder(apt.getId(), patient.getId(), doc.getId())
@@ -598,7 +607,8 @@ class HospitalFacadeTest {
                     () -> facade.completeConsultation(apt.getId(), builder, List.of(), Map.of("CBC", 120.0)));
             assertTrue(facade.getClinicalService().getAllConsultations().isEmpty());
 
-            // Start consultation, then fail lab price pre-validation (missing price & negative price)
+            // Start consultation (must call patient first), then fail lab price pre-validation (missing price & negative price)
+            facade.getQueueService().callNextPatient(doc.getId());
             facade.startConsultation(apt.getId());
             assertThrows(InvalidOperationException.class,
                     () -> facade.completeConsultation(apt.getId(), builder, List.of(), Map.of()));
@@ -623,6 +633,7 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Hassan", "01088881111"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(10, 0), null);
+            apt.setDate(LocalDate.now());
 
             // 1. Fail queue save on check-in -> Appointment reverts to BOOKED
             harness.queueRepo.failNextSave = true;
@@ -658,7 +669,9 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Nadia", "01088882222"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(11, 0), null);
+            apt.setDate(LocalDate.now());
             QueueEntry entry = facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
+            facade.getQueueService().callNextPatient(doc.getId());
             facade.startConsultation(apt.getId());
 
             harness.invoiceRepo.failNextSave = true;
@@ -695,7 +708,9 @@ class HospitalFacadeTest {
             Patient patient = facade.getPatientService().registerPatient(buildPatient("Ziad", "01088883333"));
             Appointment apt = facade.getAppointmentService().bookAppointment(
                     patient.getId(), doc.getId(), tomorrow(), LocalTime.of(13, 0), null);
+            apt.setDate(LocalDate.now());
             facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
+            facade.getQueueService().callNextPatient(doc.getId());
             facade.startConsultation(apt.getId());
 
             Consultation con = facade.completeConsultation(
@@ -747,6 +762,70 @@ class HospitalFacadeTest {
             assertTrue(restored.isActive());
             assertTrue(facade.getAuthService().getAllUsers().stream()
                     .anyMatch(u -> linkedUserId.equals(u.getId())));
+        }
+
+        @Test
+        void checkInAndStartConsultation_nonTodayAppointment_rejected(@TempDir Path tempDir) {
+            HospitalFacade facade = AppContext.create(tempDir).getFacade();
+            facade.login("admin", "admin123");
+
+            Department dept = facade.getDepartmentService().addDepartment("Neuro", "Brain");
+            Doctor doc = facade.createDoctorWithAccount(
+                    new User(null, "dr.neuro", "pass", "Dr. Neuro", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. Neuro", dept.getId(), 400.0)
+            );
+            Patient patient = facade.getPatientService().registerPatient(buildPatient("Future Patient", "01099990001"));
+            Appointment futureApt = facade.getAppointmentService().bookAppointment(
+                    patient.getId(), doc.getId(), tomorrow(), LocalTime.of(10, 0), "Future visit");
+
+            InvalidOperationException checkInEx = assertThrows(
+                    InvalidOperationException.class,
+                    () -> facade.checkInAppointment(futureApt.getId(), PriorityLevel.NORMAL)
+            );
+            assertTrue(checkInEx.getMessage().toLowerCase().contains("reschedule"));
+
+            InvalidOperationException startEx = assertThrows(
+                    InvalidOperationException.class,
+                    () -> facade.startConsultation(futureApt.getId())
+            );
+            assertTrue(startEx.getMessage().toLowerCase().contains("reschedule"));
+        }
+
+        @Test
+        void startConsultation_waitingQueueEntry_rejectedWithoutStateChange(@TempDir Path tempDir) {
+            HospitalFacade facade = AppContext.create(tempDir).getFacade();
+            facade.login("admin", "admin123");
+
+            Department dept = facade.getDepartmentService().addDepartment("ENT", "Ear Nose Throat");
+            Doctor doc = facade.createDoctorWithAccount(
+                    new User(null, "dr.ent", "pass", "Dr. ENT", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. ENT", dept.getId(), 300.0)
+            );
+            Patient patient = facade.getPatientService().registerPatient(buildPatient("Waiting Patient", "01099990002"));
+            Appointment apt = facade.getAppointmentService().bookAppointment(
+                    patient.getId(), doc.getId(), tomorrow(), LocalTime.of(11, 0), "Checkup");
+            apt.setDate(LocalDate.now());
+
+            QueueEntry entry = facade.checkInAppointment(apt.getId(), PriorityLevel.NORMAL);
+            assertEquals(QueueStatus.WAITING, entry.getStatus());
+
+            InvalidOperationException ex = assertThrows(
+                    InvalidOperationException.class,
+                    () -> facade.startConsultation(apt.getId())
+            );
+            assertTrue(ex.getMessage().toLowerCase().contains("called"));
+
+            // Both Appointment and QueueEntry must remain untouched
+            assertEquals(AppointmentStatus.CHECKED_IN,
+                    facade.getAppointmentService().getAppointmentById(apt.getId()).getStatus());
+            assertEquals(QueueStatus.WAITING,
+                    facade.getQueueService().getQueueEntryById(entry.getId()).getStatus());
+
+            // Calling next directly on QueueService also rejects WAITING -> IN_CONSULTATION
+            assertThrows(InvalidOperationException.class,
+                    () -> facade.getQueueService().startConsultation(entry.getId()));
+            assertEquals(QueueStatus.WAITING,
+                    facade.getQueueService().getQueueEntryById(entry.getId()).getStatus());
         }
     }
 

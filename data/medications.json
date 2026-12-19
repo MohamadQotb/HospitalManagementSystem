@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "id": "MED-1007",
+    "name": "Ibuprofen 400mg",
+    "category": "Anti-inflammatory",
+    "stockQuantity": 4,
+    "reorderLevel": 10,
+    "unitPrice": 14.0
+  },
+  {
+    "id": "MED-1008",
+    "name": "Azithromycin 250mg",
+    "category": "Antibiotic",
+    "stockQuantity": 6,
+    "reorderLevel": 10,
+    "unitPrice": 40.0
+  },
+  {
+    "id": "MED-1009",
+    "name": "Salbutamol Inhaler",
+    "category": "Respiratory",
+    "stockQuantity": 5,
+    "reorderLevel": 8,
+    "unitPrice": 55.0
+  },
+  {
+    "id": "MED-1003",
+    "name": "Atorvastatin 20mg",
+    "category": "Cardiology",
+    "stockQuantity": 60,
+    "reorderLevel": 15,
+    "unitPrice": 32.0
+  },
+  {
+    "id": "MED-1010",
+    "name": "Aspirin 81mg",
+    "category": "Cardiology",
+    "stockQuantity": 6,
+    "reorderLevel": 12,
+    "unitPrice": 10.0
+  },
+  {
+    "id": "MED-1001",
+    "name": "Amoxicillin 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 106,
+    "reorderLevel": 20,
+    "unitPrice": 18.0
+  },
+  {
+    "id": "MED-1002",
+    "name": "Paracetamol 500mg",
+    "category": "Analgesic",
+    "stockQuantity": 190,
+    "reorderLevel": 30,
+    "unitPrice": 8.5
+  },
+  {
+    "id": "MED-1004",
+    "name": "Metformin 850mg",
+    "category": "Endocrine",
+    "stockQuantity": 70,
+    "reorderLevel": 15,
+    "unitPrice": 22.0
+  },
+  {
+    "id": "MED-1005",
+    "name": "Omeprazole 20mg",
+    "category": "Gastro",
+    "stockQuantity": 61,
+    "reorderLevel": 15,
+    "unitPrice": 24.0
+  },
+  {
+    "id": "MED-1006",
+    "name": "Cetirizine 10mg",
+    "category": "Antihistamine",
+    "stockQuantity": 103,
+    "reorderLevel": 20,
+    "unitPrice": 12.0
+  },
+  {
+    "id": "MED-1011",
+    "name": "Insulin Glargine Pen",
+    "category": "Endocrine",
+    "stockQuantity": 0,
+    "reorderLevel": 5,
+    "unitPrice": 140.0
+  },
+  {
+    "id": "MED-1012",
+    "name": "Amlodipine 5mg",
+    "category": "Cardiology",
+    "stockQuantity": 0,
+    "reorderLevel": 10,
+    "unitPrice": 19.0
+  }
+]

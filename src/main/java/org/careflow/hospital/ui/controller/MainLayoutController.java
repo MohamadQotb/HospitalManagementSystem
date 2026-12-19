@@ -301,7 +301,7 @@ public class MainLayoutController {
         }
         if (currentUser != null && currentUser.getRole() == Role.PHARMACIST) {
             switch (item.routeKey()) {
-                case "dashboard", "prescriptions" -> {
+                case "prescriptions" -> {
                     loadView("pharmacy-prescriptions.fxml", PharmacyPrescriptionsController.class, c -> c.init(this));
                     return;
                 }
@@ -320,7 +320,7 @@ public class MainLayoutController {
                     loadView("billing-invoices.fxml", BillingInvoicesController.class, c -> c.init(this));
                     return;
                 }
-                case "dashboard", "billing-reports" -> {
+                case "billing-reports" -> {
                     loadView("billing-reports.fxml", BillingReportsController.class, c -> c.init(this));
                     return;
                 }
@@ -486,46 +486,30 @@ public class MainLayoutController {
                             "RP")
             );
             case RECEPTIONIST -> List.of(
-                    new NavItem("dashboard", "Dashboard",
-                            "Today's reception metrics, upcoming appointments, and queue status",
-                            "Front-desk summary of today's appointments, check-ins, and active waiting queue.",
-                            "DB"),
-                    new NavItem("patients", "Patients",
-                            "Register, edit, and search patient profiles",
-                            "Register new patients, edit contact or allergy information, and search by ID, name, or phone.",
-                            "PT"),
                     new NavItem("appointments", "Appointments",
                             "Book, reschedule, cancel, and check in appointments",
                             "Schedule appointments within doctor shift hours, reschedule or cancel bookings, and check in arriving patients.",
                             "AP"),
+                    new NavItem("patients", "Patients",
+                            "Register, edit, and search patient profiles",
+                            "Register new patients, edit contact or allergy information, and search by ID, name, or phone.",
+                            "PT"),
                     new NavItem("queue", "Live Queue",
                             "Issue tokens, set priorities, call next patient, and handle no-shows",
                             "Manage the live clinic queue with priority levels (Normal, High, Urgent), call next patient, and record no-shows.",
                             "LQ")
             );
             case DOCTOR -> List.of(
-                    new NavItem("dashboard", "Dashboard",
-                            "Today's clinic overview and active patient queue",
-                            "Summary of your scheduled appointments, waiting patients, and completed consultations today.",
-                            "DB"),
-                    new NavItem("doctor-schedule", "My Schedule",
+                    new NavItem("doctor-schedule", "My Schedule & Queue",
                             "View daily appointments and start consultations",
                             "Review your daily appointment schedule, inspect appointment states, and begin consultations for checked-in patients.",
                             "SC"),
                     new NavItem("consultation", "Consultation Workspace",
                             "Examine patients, record vitals, request lab tests, and prescribe medications",
                             "Document vital signs, symptoms, diagnosis, clinical notes, lab test orders, and prescriptions to complete visits.",
-                            "CW"),
-                    new NavItem("patient-history", "Patient Medical History",
-                            "Review patient allergies, past visits, and prescriptions",
-                            "Search patients to inspect allergies, historical consultations, vitals, lab requests, and prior prescriptions.",
-                            "MH")
+                            "CW")
             );
             case PHARMACIST -> List.of(
-                    new NavItem("dashboard", "Dashboard",
-                            "Pending prescriptions and pharmacy stock alerts",
-                            "Overview of prescriptions awaiting fulfillment and medications at low or zero stock.",
-                            "DB"),
                     new NavItem("prescriptions", "Pending Prescriptions",
                             "Review and dispense full, partial, or rejected prescriptions",
                             "Inspect prescribed items against current inventory, dispense full or partial quantities, and update patient invoices.",
@@ -536,10 +520,6 @@ public class MainLayoutController {
                             "IN")
             );
             case ACCOUNTANT -> List.of(
-                    new NavItem("dashboard", "Dashboard",
-                            "Daily collections, invoice status summary, and revenue overview",
-                            "Financial snapshot of total revenue, collected payments, and unpaid or partially paid invoices.",
-                            "DB"),
                     new NavItem("billing", "Invoices & Payments",
                             "Review itemized invoices, apply discounts, and record payments",
                             "View consultation, lab, and medication line items, apply discounts, and record full or partial payments.",

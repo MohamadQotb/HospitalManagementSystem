@@ -3,29 +3,309 @@
     "id": "INV-1001",
     "patientId": "P-1001",
     "consultationId": "CON-1001",
-    "createdAt": "2026-12-19T23:09:08.785233600",
+    "createdAt": "2026-12-11T09:25",
     "items": [
       {
-        "description": "Consultation - Dr. Karim Emad",
+        "description": "Consultation - Dr. Dr. Karim Hassan",
         "quantity": 1,
-        "unitPrice": 100.0
+        "unitPrice": 120.0
       },
       {
-        "description": "Lab Test: BCB",
+        "description": "Lab Test: Electrocardiogram (ECG)",
         "quantity": 1,
-        "unitPrice": 100.0
+        "unitPrice": 65.0
+      },
+      {
+        "description": "Lab Test: Lipid Panel",
+        "quantity": 1,
+        "unitPrice": 50.0
+      },
+      {
+        "description": "Medication: Atorvastatin 20mg",
+        "quantity": 30,
+        "unitPrice": 32.0
       }
     ],
-    "discount": 29.0,
-    "paidAmount": 171.0,
+    "discount": 0.0,
+    "paidAmount": 1195.0,
     "status": "PAID",
     "payments": [
       {
         "id": "INV-1001-PAY-1",
-        "amount": 171.0,
-        "paymentMethod": "Cash",
-        "paidAt": "2026-12-19T23:19:03.112628400"
+        "amount": 1195.0,
+        "paymentMethod": "Card",
+        "paidAt": "2026-12-11T09:30"
       }
     ]
+  },
+  {
+    "id": "INV-1002",
+    "patientId": "P-1002",
+    "consultationId": "CON-1002",
+    "createdAt": "2026-12-12T09:55",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Karim Hassan",
+        "quantity": 1,
+        "unitPrice": 120.0
+      },
+      {
+        "description": "Lab Test: Electrocardiogram (ECG)",
+        "quantity": 1,
+        "unitPrice": 65.0
+      },
+      {
+        "description": "Medication: Aspirin 81mg",
+        "quantity": 2,
+        "unitPrice": 10.0
+      }
+    ],
+    "discount": 20.5,
+    "paidAmount": 92.25,
+    "status": "PARTIALLY_PAID",
+    "payments": [
+      {
+        "id": "INV-1002-PAY-1",
+        "amount": 92.25,
+        "paymentMethod": "Cash",
+        "paidAt": "2026-12-12T10:00"
+      }
+    ]
+  },
+  {
+    "id": "INV-1003",
+    "patientId": "P-1003",
+    "consultationId": "CON-1003",
+    "createdAt": "2026-12-13T10:25",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Nadia Mansour",
+        "quantity": 1,
+        "unitPrice": 100.0
+      },
+      {
+        "description": "Lab Test: Complete Blood Count (CBC)",
+        "quantity": 1,
+        "unitPrice": 35.0
+      },
+      {
+        "description": "Medication: Amoxicillin 500mg",
+        "quantity": 14,
+        "unitPrice": 18.0
+      },
+      {
+        "description": "Medication: Paracetamol 500mg",
+        "quantity": 10,
+        "unitPrice": 8.5
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 472.0,
+    "status": "PAID",
+    "payments": [
+      {
+        "id": "INV-1003-PAY-1",
+        "amount": 472.0,
+        "paymentMethod": "Card",
+        "paidAt": "2026-12-13T10:30"
+      }
+    ]
+  },
+  {
+    "id": "INV-1004",
+    "patientId": "P-1004",
+    "consultationId": "CON-1004",
+    "createdAt": "2026-12-15T10:55",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Tarek El-Sayed",
+        "quantity": 1,
+        "unitPrice": 150.0
+      },
+      {
+        "description": "Lab Test: Chest X-Ray",
+        "quantity": 1,
+        "unitPrice": 85.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 0.0,
+    "status": "UNPAID",
+    "payments": []
+  },
+  {
+    "id": "INV-1005",
+    "patientId": "P-1006",
+    "consultationId": "CON-1005",
+    "createdAt": "2026-12-16T11:25",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Karim Hassan",
+        "quantity": 1,
+        "unitPrice": 120.0
+      },
+      {
+        "description": "Lab Test: Lipid Panel",
+        "quantity": 1,
+        "unitPrice": 50.0
+      },
+      {
+        "description": "Lab Test: Blood Glucose (Fasting)",
+        "quantity": 1,
+        "unitPrice": 25.0
+      },
+      {
+        "description": "Medication: Metformin 850mg",
+        "quantity": 15,
+        "unitPrice": 22.0
+      }
+    ],
+    "discount": 25.0,
+    "paidAmount": 500.0,
+    "status": "PAID",
+    "payments": [
+      {
+        "id": "INV-1005-PAY-1",
+        "amount": 500.0,
+        "paymentMethod": "Card",
+        "paidAt": "2026-12-16T11:30"
+      }
+    ]
+  },
+  {
+    "id": "INV-1006",
+    "patientId": "P-1007",
+    "consultationId": "CON-1006",
+    "createdAt": "2026-12-17T11:55",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Nadia Mansour",
+        "quantity": 1,
+        "unitPrice": 100.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 100.0,
+    "status": "PAID",
+    "payments": [
+      {
+        "id": "INV-1006-PAY-1",
+        "amount": 100.0,
+        "paymentMethod": "Card",
+        "paidAt": "2026-12-17T12:00"
+      }
+    ]
+  },
+  {
+    "id": "INV-1007",
+    "patientId": "P-1008",
+    "consultationId": "CON-1007",
+    "createdAt": "2026-12-18T12:25",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Tarek El-Sayed",
+        "quantity": 1,
+        "unitPrice": 150.0
+      },
+      {
+        "description": "Lab Test: Urinalysis",
+        "quantity": 1,
+        "unitPrice": 20.0
+      },
+      {
+        "description": "Medication: Omeprazole 20mg",
+        "quantity": 14,
+        "unitPrice": 24.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 253.0,
+    "status": "PARTIALLY_PAID",
+    "payments": [
+      {
+        "id": "INV-1007-PAY-1",
+        "amount": 253.0,
+        "paymentMethod": "Cash",
+        "paidAt": "2026-12-18T12:30"
+      }
+    ]
+  },
+  {
+    "id": "INV-1008",
+    "patientId": "P-1009",
+    "consultationId": "CON-1008",
+    "createdAt": "2026-12-19T12:55",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Nadia Mansour",
+        "quantity": 1,
+        "unitPrice": 100.0
+      },
+      {
+        "description": "Lab Test: Complete Blood Count (CBC)",
+        "quantity": 1,
+        "unitPrice": 35.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 0.0,
+    "status": "UNPAID",
+    "payments": []
+  },
+  {
+    "id": "INV-1009",
+    "patientId": "P-1003",
+    "consultationId": "CON-1009",
+    "createdAt": "2026-12-20T10:25",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Nadia Mansour",
+        "quantity": 1,
+        "unitPrice": 100.0
+      },
+      {
+        "description": "Lab Test: Blood Glucose (Fasting)",
+        "quantity": 1,
+        "unitPrice": 25.0
+      },
+      {
+        "description": "Medication: Cetirizine 10mg",
+        "quantity": 7,
+        "unitPrice": 12.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 209.0,
+    "status": "PAID",
+    "payments": [
+      {
+        "id": "INV-1009-PAY-1",
+        "amount": 209.0,
+        "paymentMethod": "Card",
+        "paidAt": "2026-12-20T10:30"
+      }
+    ]
+  },
+  {
+    "id": "INV-1010",
+    "patientId": "P-1010",
+    "consultationId": "CON-1010",
+    "createdAt": "2026-12-20T00:35:08.911929100",
+    "items": [
+      {
+        "description": "Consultation - Dr. Dr. Karim Hassan",
+        "quantity": 1,
+        "unitPrice": 120.0
+      },
+      {
+        "description": "Lab Test: Kidney Function Panel (RFT)",
+        "quantity": 1,
+        "unitPrice": 55.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 0.0,
+    "status": "UNPAID",
+    "payments": []
   }
 ]

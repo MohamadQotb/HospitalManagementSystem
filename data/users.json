@@ -9,25 +9,73 @@
   },
   {
     "id": "USR-1002",
-    "username": "Karim Emad",
-    "password": "karim123",
-    "fullName": "Karim Emad",
-    "role": "ADMIN",
-    "active": true
-  },
-  {
-    "id": "USR-1003",
-    "username": "sarahAhmed",
-    "password": "sarah123",
-    "fullName": "Sarah Ahmed",
+    "username": "reception",
+    "password": "pass123",
+    "fullName": "Mona El-Masry",
     "role": "RECEPTIONIST",
     "active": true
   },
   {
+    "id": "USR-1003",
+    "username": "pharmacist",
+    "password": "pass123",
+    "fullName": "Youssef Abdelrahman",
+    "role": "PHARMACIST",
+    "active": true
+  },
+  {
     "id": "USR-1004",
-    "username": "KarimEmad",
-    "password": "Karim123",
-    "fullName": "Karim Emad",
+    "username": "accountant",
+    "password": "pass123",
+    "fullName": "Hana Mostafa",
+    "role": "ACCOUNTANT",
+    "active": true
+  },
+  {
+    "id": "USR-1005",
+    "username": "reception_old",
+    "password": "pass123",
+    "fullName": "Rami Fawzy",
+    "role": "RECEPTIONIST",
+    "active": false
+  },
+  {
+    "id": "USR-1006",
+    "username": "dr.karim",
+    "password": "pass123",
+    "fullName": "Dr. Karim Hassan",
+    "role": "DOCTOR",
+    "active": true
+  },
+  {
+    "id": "USR-1007",
+    "username": "dr.nadia",
+    "password": "pass123",
+    "fullName": "Dr. Nadia Mansour",
+    "role": "DOCTOR",
+    "active": true
+  },
+  {
+    "id": "USR-1008",
+    "username": "dr.tarek",
+    "password": "pass123",
+    "fullName": "Dr. Tarek El-Sayed",
+    "role": "DOCTOR",
+    "active": true
+  },
+  {
+    "id": "USR-1009",
+    "username": "dr.salma",
+    "password": "pass123",
+    "fullName": "Dr. Salma Farouk",
+    "role": "DOCTOR",
+    "active": true
+  },
+  {
+    "id": "USR-1010",
+    "username": "dr.omar",
+    "password": "pass123",
+    "fullName": "Dr. Omar Nabil",
     "role": "DOCTOR",
     "active": true
   }

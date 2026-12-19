@@ -27,6 +27,8 @@ import org.careflow.hospital.model.Invoice;
 import org.careflow.hospital.model.InvoiceItem;
 import org.careflow.hospital.model.InvoiceStatus;
 import org.careflow.hospital.model.Payment;
+import org.careflow.hospital.model.Prescription;
+import org.careflow.hospital.model.PrescriptionStatus;
 import org.careflow.hospital.observer.EventType;
 import org.careflow.hospital.observer.HospitalEvent;
 import org.careflow.hospital.observer.HospitalEventListener;
@@ -317,6 +319,21 @@ public class BillingInvoicesController {
             return;
         }
 
+        if (hasPendingPrescription(selected)) {
+            boolean proceed = UiDialogs.confirm(
+                    getWindow(),
+                    "Pending Prescription Notice",
+                    "This visit still has a prescription pending pharmacy dispensing.",
+                    "If you record payment now, dispensing the prescription later will add medication charges "
+                            + "to invoice " + selected.getId()
+                            + " and reopen a PAID invoice as PARTIALLY PAID.\n\n"
+                            + "Do you want to proceed with recording payment now?"
+            );
+            if (!proceed) {
+                return;
+            }
+        }
+
         Dialog<Invoice> dialog = new Dialog<>();
         Window owner = getWindow();
         if (owner != null) {
@@ -545,7 +562,32 @@ public class BillingInvoicesController {
         paymentsTable.setItems(FXCollections.observableArrayList(payments));
         paymentsTable.refresh();
 
+        if (hasPendingPrescription(invoice)) {
+            UiDialogs.showWarningBanner(statusBannerLabel,
+                    "Note: A prescription for this consultation is still pending pharmacy dispensing. "
+                            + "Dispensing it later will add medication charges to this invoice "
+                            + "(moving a PAID invoice back to PARTIALLY_PAID).");
+        } else if (statusBannerLabel.getStyleClass().contains("banner-warning")) {
+            UiDialogs.clearBanner(statusBannerLabel);
+        }
+
         updateActionButtons(invoice);
+    }
+
+    private boolean hasPendingPrescription(Invoice invoice) {
+        if (facade == null || invoice == null
+                || invoice.getConsultationId() == null || invoice.getConsultationId().isBlank()) {
+            return false;
+        }
+        String consultationId = invoice.getConsultationId().trim();
+        for (Prescription rx : facade.getClinicalService().getAllPrescriptions()) {
+            if (rx != null && consultationId.equals(rx.getConsultationId())
+                    && (rx.getStatus() == PrescriptionStatus.PENDING
+                    || rx.getStatus() == PrescriptionStatus.PARTIALLY_DISPENSED)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void updateActionButtons(Invoice invoice) {

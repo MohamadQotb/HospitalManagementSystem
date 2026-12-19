@@ -12,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import org.careflow.hospital.exception.InvalidOperationException;
@@ -86,6 +87,7 @@ public class DoctorScheduleController {
     private Doctor currentDoctor;
 
     private Map<String, String> patientNameMap = new HashMap<>();
+    private Map<String, QueueEntry> queueByAppointmentId = new HashMap<>();
     private final HospitalEventListener eventListener = this::onHospitalEvent;
 
     @FXML
@@ -195,6 +197,16 @@ public class DoctorScheduleController {
             );
             appointments.sort(Comparator.comparing(Appointment::getTimeSlot, Comparator.nullsLast(Comparator.naturalOrder())));
 
+            List<QueueEntry> activeQueue = new ArrayList<>(
+                    facade.getQueueService().getActiveDoctorQueue(currentDoctor.getId())
+            );
+            this.queueByAppointmentId = new HashMap<>();
+            for (QueueEntry entry : activeQueue) {
+                if (entry != null && entry.getAppointmentId() != null) {
+                    queueByAppointmentId.put(entry.getAppointmentId(), entry);
+                }
+            }
+
             String selectedAptId = appointmentsTable.getSelectionModel().getSelectedItem() != null
                     ? appointmentsTable.getSelectionModel().getSelectedItem().getId()
                     : null;
@@ -207,10 +219,6 @@ public class DoctorScheduleController {
                         .ifPresent(a -> appointmentsTable.getSelectionModel().select(a));
             }
             appointmentsTable.refresh();
-
-            List<QueueEntry> activeQueue = new ArrayList<>(
-                    facade.getQueueService().getActiveDoctorQueue(currentDoctor.getId())
-            );
 
             String selectedQueueId = queueTable.getSelectionModel().getSelectedItem() != null
                     ? queueTable.getSelectionModel().getSelectedItem().getId()
@@ -330,6 +338,17 @@ public class DoctorScheduleController {
                     return;
                 }
                 if (apt.getStatus() == AppointmentStatus.CHECKED_IN) {
+                    boolean isToday = LocalDate.now().equals(apt.getDate());
+                    QueueEntry queueEntry = queueByAppointmentId.get(apt.getId());
+                    boolean isCalled = queueEntry != null && queueEntry.getStatus() == QueueStatus.CALLED;
+                    startBtn.setDisable(!isToday || !isCalled);
+                    if (!isToday) {
+                        startBtn.setTooltip(new Tooltip("Only today's appointments can be started"));
+                    } else if (!isCalled) {
+                        startBtn.setTooltip(new Tooltip("Call patient first"));
+                    } else {
+                        startBtn.setTooltip(null);
+                    }
                     setGraphic(startBtn);
                     setText(null);
                 } else if (apt.getStatus() == AppointmentStatus.IN_PROGRESS) {

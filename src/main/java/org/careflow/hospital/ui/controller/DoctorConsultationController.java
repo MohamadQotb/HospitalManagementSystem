@@ -369,12 +369,20 @@ public class DoctorConsultationController {
             String testName = entry.getKey();
             double price = entry.getValue();
 
-            CheckBox cb = new CheckBox(testName + "  —  " + formatCurrency(price));
+            CheckBox cb = new CheckBox(testName + " (" + formatCurrency(price) + ")");
             cb.setWrapText(true);
+            cb.setMaxWidth(Double.MAX_VALUE);
+            cb.setMinHeight(Region.USE_PREF_SIZE);
+            cb.setStyle("-fx-text-fill: #0F172A;");
             cb.selectedProperty().addListener((obs, oldVal, newVal) -> updateTotalsPreview());
 
+            HBox row = new HBox(8, cb);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.getStyleClass().add("lab-test-row");
+            HBox.setHgrow(cb, Priority.ALWAYS);
+
             catalogCheckboxes.put(testName, cb);
-            catalogTestsContainer.getChildren().add(cb);
+            catalogTestsContainer.getChildren().add(row);
         }
     }
 

@@ -1,1 +1,212 @@
-[]
+[
+  {
+    "id": "RX-1001",
+    "consultationId": "CON-1001",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "issuedAt": "2026-12-11T09:20",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1003",
+        "medicationName": "Atorvastatin 20mg",
+        "dosage": "20mg",
+        "frequency": "Once daily",
+        "durationDays": 30,
+        "quantityRequested": 30,
+        "quantityDispensed": 30,
+        "instructions": "Take at night"
+      }
+    ]
+  },
+  {
+    "id": "RX-1002",
+    "consultationId": "CON-1002",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1001",
+    "issuedAt": "2026-12-12T09:50",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1010",
+        "medicationName": "Aspirin 81mg",
+        "dosage": "81mg",
+        "frequency": "Once daily",
+        "durationDays": 10,
+        "quantityRequested": 2,
+        "quantityDispensed": 2,
+        "instructions": "Low-dose daily"
+      }
+    ]
+  },
+  {
+    "id": "RX-1003",
+    "consultationId": "CON-1003",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "issuedAt": "2026-12-13T10:20",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1001",
+        "medicationName": "Amoxicillin 500mg",
+        "dosage": "250mg",
+        "frequency": "Twice daily",
+        "durationDays": 7,
+        "quantityRequested": 14,
+        "quantityDispensed": 14,
+        "instructions": "After meals"
+      },
+      {
+        "medicationId": "MED-1002",
+        "medicationName": "Paracetamol 500mg",
+        "dosage": "250mg",
+        "frequency": "As needed",
+        "durationDays": 5,
+        "quantityRequested": 10,
+        "quantityDispensed": 10,
+        "instructions": "For fever"
+      }
+    ]
+  },
+  {
+    "id": "RX-1004",
+    "consultationId": "CON-1004",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "issuedAt": "2026-12-15T10:50",
+    "status": "PENDING",
+    "items": [
+      {
+        "medicationId": "MED-1007",
+        "medicationName": "Ibuprofen 400mg",
+        "dosage": "400mg",
+        "frequency": "Twice daily",
+        "durationDays": 5,
+        "quantityRequested": 10,
+        "quantityDispensed": 0,
+        "instructions": "With food"
+      }
+    ]
+  },
+  {
+    "id": "RX-1005",
+    "consultationId": "CON-1005",
+    "patientId": "P-1006",
+    "doctorId": "DOC-1001",
+    "issuedAt": "2026-12-16T11:20",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1004",
+        "medicationName": "Metformin 850mg",
+        "dosage": "850mg",
+        "frequency": "Once daily",
+        "durationDays": 30,
+        "quantityRequested": 15,
+        "quantityDispensed": 15,
+        "instructions": "With dinner"
+      }
+    ]
+  },
+  {
+    "id": "RX-1006",
+    "consultationId": "CON-1006",
+    "patientId": "P-1007",
+    "doctorId": "DOC-1002",
+    "issuedAt": "2026-12-17T11:50",
+    "status": "REJECTED",
+    "items": [
+      {
+        "medicationId": "MED-1006",
+        "medicationName": "Cetirizine 10mg",
+        "dosage": "10mg",
+        "frequency": "Once daily",
+        "durationDays": 14,
+        "quantityRequested": 14,
+        "quantityDispensed": 0,
+        "instructions": "At bedtime"
+      }
+    ]
+  },
+  {
+    "id": "RX-1007",
+    "consultationId": "CON-1007",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1003",
+    "issuedAt": "2026-12-18T12:20",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1005",
+        "medicationName": "Omeprazole 20mg",
+        "dosage": "20mg",
+        "frequency": "Once daily",
+        "durationDays": 14,
+        "quantityRequested": 14,
+        "quantityDispensed": 14,
+        "instructions": "Before breakfast"
+      }
+    ]
+  },
+  {
+    "id": "RX-1008",
+    "consultationId": "CON-1008",
+    "patientId": "P-1009",
+    "doctorId": "DOC-1002",
+    "issuedAt": "2026-12-19T12:50",
+    "status": "PENDING",
+    "items": [
+      {
+        "medicationId": "MED-1002",
+        "medicationName": "Paracetamol 500mg",
+        "dosage": "250mg",
+        "frequency": "Three times daily",
+        "durationDays": 5,
+        "quantityRequested": 10,
+        "quantityDispensed": 0,
+        "instructions": "After food"
+      }
+    ]
+  },
+  {
+    "id": "RX-1009",
+    "consultationId": "CON-1009",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "issuedAt": "2026-12-20T10:20",
+    "status": "DISPENSED",
+    "items": [
+      {
+        "medicationId": "MED-1006",
+        "medicationName": "Cetirizine 10mg",
+        "dosage": "5mg",
+        "frequency": "Once daily",
+        "durationDays": 7,
+        "quantityRequested": 7,
+        "quantityDispensed": 7,
+        "instructions": "Evening"
+      }
+    ]
+  },
+  {
+    "id": "RX-1010",
+    "consultationId": "CON-1010",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "issuedAt": "2026-12-20T00:35:08.895712500",
+    "status": "PENDING",
+    "items": [
+      {
+        "medicationId": "MED-1010",
+        "medicationName": "Aspirin 81mg",
+        "dosage": "6",
+        "frequency": "2x",
+        "durationDays": 7,
+        "quantityRequested": 1,
+        "quantityDispensed": 0,
+        "instructions": ""
+      }
+    ]
+  }
+]

@@ -2,6 +2,26 @@
   {
     "id": "DEPT-1001",
     "name": "Cardiology",
-    "description": "Cardilolgy"
+    "description": "Heart and vascular diagnostics and care"
+  },
+  {
+    "id": "DEPT-1002",
+    "name": "Pediatrics",
+    "description": "Infant, child, and adolescent medicine"
+  },
+  {
+    "id": "DEPT-1003",
+    "name": "Orthopedics",
+    "description": "Bone, joint, and musculoskeletal treatment"
+  },
+  {
+    "id": "DEPT-1004",
+    "name": "Dermatology",
+    "description": "Skin, hair, and nail conditions"
+  },
+  {
+    "id": "DEPT-1005",
+    "name": "Neurology",
+    "description": "Brain and nervous system clinic (unassigned)"
   }
 ]

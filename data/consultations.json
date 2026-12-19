@@ -4,18 +4,193 @@
     "appointmentId": "APT-1001",
     "patientId": "P-1001",
     "doctorId": "DOC-1001",
-    "consultationDate": "2026-12-19T23:09:08.772822700",
-    "symptoms": "die",
+    "consultationDate": "2026-12-11T09:20",
+    "symptoms": "Mild chest tightness on exertion",
     "vitalSigns": {
-      "bloodPressure": "220/110",
-      "heartRate": 150,
-      "temperature": 40.0,
-      "oxygenSaturation": 90
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
     },
-    "diagnosis": "die",
+    "diagnosis": "Essential Hypertension",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Electrocardiogram (ECG)",
+      "Lipid Panel"
+    ],
+    "prescriptionId": "RX-1001"
+  },
+  {
+    "id": "CON-1002",
+    "appointmentId": "APT-1002",
+    "patientId": "P-1002",
+    "doctorId": "DOC-1001",
+    "consultationDate": "2026-12-12T09:50",
+    "symptoms": "Palpitations and fatigue",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Sinus Tachycardia",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Electrocardiogram (ECG)"
+    ],
+    "prescriptionId": "RX-1002"
+  },
+  {
+    "id": "CON-1003",
+    "appointmentId": "APT-1003",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "consultationDate": "2026-12-13T10:20",
+    "symptoms": "Fever and sore throat",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Acute Tonsillitis",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Complete Blood Count (CBC)"
+    ],
+    "prescriptionId": "RX-1003"
+  },
+  {
+    "id": "CON-1004",
+    "appointmentId": "APT-1004",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "consultationDate": "2026-12-15T10:50",
+    "symptoms": "Right knee swelling after running",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Patellar Tendinitis",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Chest X-Ray"
+    ],
+    "prescriptionId": "RX-1004"
+  },
+  {
+    "id": "CON-1005",
+    "appointmentId": "APT-1005",
+    "patientId": "P-1006",
+    "doctorId": "DOC-1001",
+    "consultationDate": "2026-12-16T11:20",
+    "symptoms": "Routine cardiac follow-up",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Hyperlipidemia",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Lipid Panel",
+      "Blood Glucose (Fasting)"
+    ],
+    "prescriptionId": "RX-1005"
+  },
+  {
+    "id": "CON-1006",
+    "appointmentId": "APT-1006",
+    "patientId": "P-1007",
+    "doctorId": "DOC-1002",
+    "consultationDate": "2026-12-17T11:50",
+    "symptoms": "Seasonal sneezing and itchy eyes",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Allergic Rhinitis",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [],
+    "prescriptionId": "RX-1006"
+  },
+  {
+    "id": "CON-1007",
+    "appointmentId": "APT-1007",
+    "patientId": "P-1008",
+    "doctorId": "DOC-1003",
+    "consultationDate": "2026-12-18T12:20",
+    "symptoms": "Lower back stiffness",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Lumbar Muscle Strain",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Urinalysis"
+    ],
+    "prescriptionId": "RX-1007"
+  },
+  {
+    "id": "CON-1008",
+    "appointmentId": "APT-1008",
+    "patientId": "P-1009",
+    "doctorId": "DOC-1002",
+    "consultationDate": "2026-12-19T12:50",
+    "symptoms": "Persistent dry cough",
+    "vitalSigns": {
+      "bloodPressure": "120/80",
+      "heartRate": 78,
+      "temperature": 37.0,
+      "oxygenSaturation": 98
+    },
+    "diagnosis": "Mild Acute Bronchitis",
+    "clinicalNotes": "Follow up in 2 weeks if symptoms persist.",
+    "requestedTests": [
+      "Complete Blood Count (CBC)"
+    ],
+    "prescriptionId": "RX-1008"
+  },
+  {
+    "id": "CON-1009",
+    "appointmentId": "APT-1014",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "consultationDate": "2026-12-20T10:20",
+    "symptoms": "Mild fatigue",
+    "vitalSigns": {
+      "bloodPressure": "110/70",
+      "heartRate": 88,
+      "temperature": 36.8,
+      "oxygenSaturation": 99
+    },
+    "diagnosis": "Routine Follow-Up — Normal",
+    "clinicalNotes": "Patient recovering well.",
+    "requestedTests": [
+      "Blood Glucose (Fasting)"
+    ],
+    "prescriptionId": "RX-1009"
+  },
+  {
+    "id": "CON-1010",
+    "appointmentId": "APT-1009",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "consultationDate": "2026-12-20T00:35:08.888772100",
+    "symptoms": "",
+    "diagnosis": "hgkjg",
     "clinicalNotes": "",
     "requestedTests": [
-      "BCB"
-    ]
+      "Kidney Function Panel (RFT)"
+    ],
+    "prescriptionId": "RX-1010"
   }
 ]
