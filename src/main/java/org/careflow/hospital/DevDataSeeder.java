@@ -44,6 +44,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -51,10 +53,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Standalone development utility that wipes {@code data/*.json} and seeds consistent,
+ * Standalone development utility that wipes {@code data/*.json}, seeds consistent,
  * realistic hospital test data through {@link AppContext}, {@link HospitalFacade}, and
- * the domain services. Run with:
- * {@code java --module-path ... -m org.careflow.hospital/org.careflow.hospital.DevDataSeeder}
+ * the domain services, and runs a strict cross-entity integrity check before reloading.
  */
 public final class DevDataSeeder {
     private static final Path DATA_DIR = Path.of("data");
@@ -74,11 +75,9 @@ public final class DevDataSeeder {
         PatientService patientService = facade.getPatientService();
         AppointmentService appointmentService = facade.getAppointmentService();
         QueueService queueService = facade.getQueueService();
-        ClinicalService clinicalService = facade.getClinicalService();
         PharmacyService pharmacyService = facade.getPharmacyService();
         BillingService billingService = facade.getBillingService();
 
-        // Log in as auto-seeded admin (USR-1001 / admin / admin123)
         facade.login("admin", "admin123");
 
         // 1. Staff Users (all 5 roles; doctors created via createDoctorWithAccount below)
@@ -109,12 +108,10 @@ public final class DevDataSeeder {
                 new User(null, "dr.tarek", "pass123", "Dr. Tarek El-Sayed", Role.DOCTOR),
                 new Doctor(null, null, "Dr. Tarek El-Sayed", "01010000003", orthopedics.getId(),
                         "Sports Orthopedics", ALL_DAYS, LocalTime.of(8, 0), LocalTime.of(20, 0), 30, 150.0));
-        // Active doctor with ZERO appointments/consultations (safe deleteDoctor test)
         facade.createDoctorWithAccount(
                 new User(null, "dr.salma", "pass123", "Dr. Salma Farouk", Role.DOCTOR),
                 new Doctor(null, null, "Dr. Salma Farouk", "01010000004", dermatology.getId(),
                         "Clinical Dermatology", ALL_DAYS, LocalTime.of(9, 0), LocalTime.of(17, 0), 30, 110.0));
-        // Inactive doctor
         Doctor drOmar = facade.createDoctorWithAccount(
                 new User(null, "dr.omar", "pass123", "Dr. Omar Nabil", Role.DOCTOR),
                 new Doctor(null, null, "Dr. Omar Nabil", "01010000005", cardiology.getId(),
@@ -131,7 +128,7 @@ public final class DevDataSeeder {
         Patient p4 = patientService.registerPatient(new Patient(null, "Khaled Mansy", "01220001004",
                 "55 Sporting Sq, Alexandria", LocalDate.of(1992, 1, 28), "01229991004", "Sulfa drugs"));
         Patient p5 = patientService.registerPatient(new Patient(null, "Dina Rashad", "01220001005",
-                "19 Stanley St, Alexandria", null, "01229991005", "Aspirin & Ibuprofen")); // null DOB test
+                "19 Stanley St, Alexandria", null, "01229991005", "Aspirin & Ibuprofen"));
         Patient p6 = patientService.registerPatient(new Patient(null, "Sherif Fouad", "01220001006",
                 "71 Roushdy Blvd, Alexandria", LocalDate.of(1969, 9, 15), "01229991006", "None"));
         Patient p7 = patientService.registerPatient(new Patient(null, "Nourhan Samir", "01220001007",
@@ -159,10 +156,10 @@ public final class DevDataSeeder {
 
         // 4 Low Stock items (<= reorderLevel)
         Medication mIbu = pharmacyService.addOrRestockMedication(
-                new Medication(null, "Ibuprofen 400mg", "Anti-inflammatory", 4, 10, 14.00)); // shortage RX target
-        Medication mAzith = pharmacyService.addOrRestockMedication(
+                new Medication(null, "Ibuprofen 400mg", "Anti-inflammatory", 4, 10, 14.00));
+        pharmacyService.addOrRestockMedication(
                 new Medication(null, "Azithromycin 250mg", "Antibiotic", 6, 10, 40.00));
-        Medication mSalb = pharmacyService.addOrRestockMedication(
+        pharmacyService.addOrRestockMedication(
                 new Medication(null, "Salbutamol Inhaler", "Respiratory", 5, 8, 55.00));
         Medication mAspir = pharmacyService.addOrRestockMedication(
                 new Medication(null, "Aspirin 81mg", "Cardiology", 8, 12, 10.00));
@@ -173,26 +170,21 @@ public final class DevDataSeeder {
         Medication mAmlod = pharmacyService.addOrRestockMedication(
                 new Medication(null, "Amlodipine 5mg", "Cardiology", 1, 10, 19.00));
 
-        // 6. Bookings + Workflows
-        // Use future dates for AppointmentService booking validation, then backdate completed records safely.
-        LocalDate today = LocalDate.now();
-        LocalDate stagePast = today.plusDays(10); // temporary slot host for past completed visits
-        LocalDate stageToday = today.plusDays(9); // temporary slot host for today's mixed statuses
+        // 6. Bookings + Workflows (future host dates let AppointmentService.bookAppointment succeed at any hour)
+        LocalDateTime now = LocalDateTime.now().withNano(0);
+        LocalDate today = now.toLocalDate();
+        LocalDate stagePast = today.plusDays(10);
+        LocalDate stageToday = today.plusDays(9);
 
-        // Keep backdated days inside the current month so default monthly reports include everything.
-        int maxDaysBack = Math.min(9, Math.max(0, today.getDayOfMonth() - 1));
-        LocalDate[] pastDates = new LocalDate[]{
-                today.minusDays(Math.min(maxDaysBack, 9)),
-                today.minusDays(Math.min(maxDaysBack, 8)),
-                today.minusDays(Math.min(maxDaysBack, 7)),
-                today.minusDays(Math.min(maxDaysBack, 5)),
-                today.minusDays(Math.min(maxDaysBack, 4)),
-                today.minusDays(Math.min(maxDaysBack, 3)),
-                today.minusDays(Math.min(maxDaysBack, 2)),
-                today.minusDays(Math.min(maxDaysBack, 1))
-        };
+        // Ensure every past visit date is strictly < today (within current month when dayOfMonth >= 10)
+        int maxCurrentMonthDaysBack = today.getDayOfMonth() - 1;
+        int[] offsets = {9, 8, 7, 5, 4, 3, 2, 1};
+        LocalDate[] pastDates = new LocalDate[offsets.length];
+        for (int i = 0; i < offsets.length; i++) {
+            int d = maxCurrentMonthDaysBack >= offsets[i] ? offsets[i] : Math.max(1, offsets[i]);
+            pastDates[i] = today.minusDays(d);
+        }
 
-        // --- Past Completed Visits (8 visits -> Consultations + Prescriptions + Invoices + Payments) ---
         record PastSeed(Patient patient, Doctor doctor, LocalTime slot, LocalDate targetDate,
                         String symptoms, String diagnosis, List<String> tests,
                         List<PrescriptionItem> rxItems, String rxAction,
@@ -283,58 +275,32 @@ public final class DevDataSeeder {
                 billingService.processPayment(inv.getId(), half, "Cash");
             }
 
-            LocalDateTime when = s.targetDate.atTime(s.slot);
-            apptTimestamps.put(apt.getId(), when);
-            conTimestamps.put(con.getId(), when.plusMinutes(20));
-            queueTimestamps.put(que.getId(), when.minusMinutes(10));
-            invTimestamps.put(inv.getId(), when.plusMinutes(25));
+            // Strictly non-decreasing timestamps anchored to past visit date/slot
+            LocalDateTime slotDt = s.targetDate.atTime(s.slot);
+            apptTimestamps.put(apt.getId(), slotDt);
+            queueTimestamps.put(que.getId(), slotDt.minusMinutes(10));
+            conTimestamps.put(con.getId(), slotDt.plusMinutes(20));
             if (con.getPrescriptionId() != null) {
-                rxTimestamps.put(con.getPrescriptionId(), when.plusMinutes(20));
+                rxTimestamps.put(con.getPrescriptionId(), slotDt.plusMinutes(22));
             }
+            invTimestamps.put(inv.getId(), slotDt.plusMinutes(25));
         }
 
-        // --- Today's Mixed Status Appointments (1 of EVERY AppointmentStatus) ---
-        // 1. BOOKED (today)
-        Appointment todayBooked = appointmentService.bookAppointment(
-                p10.getId(), drKarim.getId(), stageToday, LocalTime.of(15, 0), "Annual cardiac checkup");
-        apptTimestamps.put(todayBooked.getId(), today.atTime(15, 0));
+        // --- Today's Mixed Status Appointments (strictly ordered workflow, zero hacks) ---
+        // Safe timeline anchor inside [today 00:00, now] for already-occurred events today
+        LocalDateTime dayStart = today.atStartOfDay();
 
-        // 2. CHECKED_IN + WAITING (URGENT)
-        Appointment todayCheckedInUrgent = appointmentService.bookAppointment(
-                p1.getId(), drKarim.getId(), stageToday, LocalTime.of(14, 0), "Acute chest discomfort follow-up");
-        todayCheckedInUrgent.setDate(today);
-        QueueEntry queWaitingUrgent = facade.checkInAppointment(todayCheckedInUrgent.getId(), PriorityLevel.URGENT);
-        apptTimestamps.put(todayCheckedInUrgent.getId(), today.atTime(14, 0));
-        queueTimestamps.put(queWaitingUrgent.getId(), today.atTime(13, 45));
+        // 1. NO_SHOW (today, drKarim) — run BEFORE checking in drKarim's URGENT waiting patient
+        Appointment todayNoShow = appointmentService.bookAppointment(
+                p8.getId(), drKarim.getId(), stageToday, LocalTime.of(9, 0), "No response at waiting room");
+        todayNoShow.setDate(today);
+        QueueEntry queNoShow = facade.checkInAppointment(todayNoShow.getId(), PriorityLevel.NORMAL);
+        queueService.callNextPatient(drKarim.getId());
+        facade.markQueueNoShow(queNoShow.getId());
+        apptTimestamps.put(todayNoShow.getId(), today.atTime(9, 0));
+        queueTimestamps.put(queNoShow.getId(), clampToday(today.atTime(8, 50), dayStart, now));
 
-        // 3. CHECKED_IN + WAITING (HIGH)
-        Appointment todayCheckedInHigh = appointmentService.bookAppointment(
-                p4.getId(), drTarek.getId(), stageToday, LocalTime.of(14, 30), "Post-injury splint check");
-        todayCheckedInHigh.setDate(today);
-        QueueEntry queWaitingHigh = facade.checkInAppointment(todayCheckedInHigh.getId(), PriorityLevel.HIGH);
-        apptTimestamps.put(todayCheckedInHigh.getId(), today.atTime(14, 30));
-        queueTimestamps.put(queWaitingHigh.getId(), today.atTime(14, 10));
-
-        // 4. CHECKED_IN + CALLED (NORMAL)
-        Appointment todayCalled = appointmentService.bookAppointment(
-                p5.getId(), drNadia.getId(), stageToday, LocalTime.of(13, 30), "General wellness check");
-        todayCalled.setDate(today);
-        facade.checkInAppointment(todayCalled.getId(), PriorityLevel.NORMAL);
-        QueueEntry queCalled = queueService.callNextPatient(drNadia.getId());
-        apptTimestamps.put(todayCalled.getId(), today.atTime(13, 30));
-        queueTimestamps.put(queCalled.getId(), today.atTime(13, 15));
-
-        // 5. IN_PROGRESS + IN_CONSULTATION (call next cleanly before checking in high-priority patient for drTarek)
-        Appointment todayInProgress = appointmentService.bookAppointment(
-                p2.getId(), drTarek.getId(), stageToday, LocalTime.of(13, 0), "Shoulder pain evaluation");
-        todayInProgress.setDate(today);
-        QueueEntry queInConsult = facade.checkInAppointment(todayInProgress.getId(), PriorityLevel.NORMAL);
-        queueService.restoreStatus(queInConsult.getId(), QueueStatus.CALLED);
-        facade.startConsultation(todayInProgress.getId());
-        apptTimestamps.put(todayInProgress.getId(), today.atTime(13, 0));
-        queueTimestamps.put(queInConsult.getId(), today.atTime(12, 45));
-
-        // 6. COMPLETED (today) with payment so today's revenue > $0
+        // 2. COMPLETED (today, drNadia) — run BEFORE checking in drNadia's CALLED patient
         Appointment todayCompleted = appointmentService.bookAppointment(
                 p3.getId(), drNadia.getId(), stageToday, LocalTime.of(10, 0), "Pediatric follow-up");
         todayCompleted.setDate(today);
@@ -356,45 +322,89 @@ public final class DevDataSeeder {
         Invoice todayInv = billingService.getInvoiceByConsultationId(todayCon.getId()).orElseThrow();
         todayInv = facade.dispensePrescriptionAndBill(todayCon.getPrescriptionId(), false);
         billingService.processPayment(todayInv.getId(), todayInv.getRemainingBalance(), "Card");
-        apptTimestamps.put(todayCompleted.getId(), today.atTime(10, 0));
-        queueTimestamps.put(queDoneToday.getId(), today.atTime(9, 45));
-        conTimestamps.put(todayCon.getId(), today.atTime(10, 20));
-        rxTimestamps.put(todayCon.getPrescriptionId(), today.atTime(10, 20));
-        invTimestamps.put(todayInv.getId(), today.atTime(10, 25));
 
-        // 7. CANCELLED (today)
+        // Ensure today's completed visit chain is <= now and strictly non-decreasing without spilling into yesterday
+        LocalDateTime todayBase = clampToday(today.atTime(10, 0), dayStart, now.minusMinutes(10));
+        apptTimestamps.put(todayCompleted.getId(), today.atTime(10, 0));
+        queueTimestamps.put(queDoneToday.getId(), maxOf(dayStart, todayBase.minusMinutes(5)));
+        conTimestamps.put(todayCon.getId(), todayBase);
+        rxTimestamps.put(todayCon.getPrescriptionId(), todayBase.plusMinutes(2));
+        invTimestamps.put(todayInv.getId(), todayBase.plusMinutes(4));
+
+        // 3. IN_PROGRESS + IN_CONSULTATION (today, drTarek) — run BEFORE checking in drTarek's HIGH waiting patient
+        Appointment todayInProgress = appointmentService.bookAppointment(
+                p2.getId(), drTarek.getId(), stageToday, LocalTime.of(13, 0), "Shoulder pain evaluation");
+        todayInProgress.setDate(today);
+        QueueEntry queInConsult = facade.checkInAppointment(todayInProgress.getId(), PriorityLevel.NORMAL);
+        queueService.callNextPatient(drTarek.getId());
+        facade.startConsultation(todayInProgress.getId());
+        apptTimestamps.put(todayInProgress.getId(), today.atTime(13, 0));
+        queueTimestamps.put(queInConsult.getId(), clampToday(today.atTime(12, 45), dayStart, now));
+
+        // 4. CHECKED_IN + CALLED (today, drNadia)
+        Appointment todayCalled = appointmentService.bookAppointment(
+                p5.getId(), drNadia.getId(), stageToday, LocalTime.of(13, 30), "General wellness check");
+        todayCalled.setDate(today);
+        facade.checkInAppointment(todayCalled.getId(), PriorityLevel.NORMAL);
+        QueueEntry queCalled = queueService.callNextPatient(drNadia.getId());
+        apptTimestamps.put(todayCalled.getId(), today.atTime(13, 30));
+        queueTimestamps.put(queCalled.getId(), clampToday(today.atTime(13, 15), dayStart, now));
+
+        // 5. CHECKED_IN + WAITING URGENT (today, drKarim)
+        Appointment todayCheckedInUrgent = appointmentService.bookAppointment(
+                p1.getId(), drKarim.getId(), stageToday, LocalTime.of(14, 0), "Acute chest discomfort follow-up");
+        todayCheckedInUrgent.setDate(today);
+        QueueEntry queWaitingUrgent = facade.checkInAppointment(todayCheckedInUrgent.getId(), PriorityLevel.URGENT);
+        apptTimestamps.put(todayCheckedInUrgent.getId(), today.atTime(14, 0));
+        queueTimestamps.put(queWaitingUrgent.getId(), clampToday(today.atTime(13, 45), dayStart, now));
+
+        // 6. CHECKED_IN + WAITING HIGH (today, drTarek)
+        Appointment todayCheckedInHigh = appointmentService.bookAppointment(
+                p4.getId(), drTarek.getId(), stageToday, LocalTime.of(14, 30), "Post-injury splint check");
+        todayCheckedInHigh.setDate(today);
+        QueueEntry queWaitingHigh = facade.checkInAppointment(todayCheckedInHigh.getId(), PriorityLevel.HIGH);
+        apptTimestamps.put(todayCheckedInHigh.getId(), today.atTime(14, 30));
+        queueTimestamps.put(queWaitingHigh.getId(), clampToday(today.atTime(14, 10), dayStart, now));
+
+        // 7. BOOKED (today, drKarim)
+        Appointment todayBooked = appointmentService.bookAppointment(
+                p10.getId(), drKarim.getId(), stageToday, LocalTime.of(15, 0), "Annual cardiac checkup");
+        apptTimestamps.put(todayBooked.getId(), today.atTime(15, 0));
+
+        // 8. CANCELLED (today, drKarim)
         Appointment todayCancelled = appointmentService.bookAppointment(
                 p7.getId(), drKarim.getId(), stageToday, LocalTime.of(16, 0), "Patient requested cancellation");
         facade.cancelAppointment(todayCancelled.getId());
         apptTimestamps.put(todayCancelled.getId(), today.atTime(16, 0));
 
-        // 8. NO_SHOW (today)
-        Appointment todayNoShow = appointmentService.bookAppointment(
-                p8.getId(), drKarim.getId(), stageToday, LocalTime.of(11, 30), "No response at waiting room");
-        todayNoShow.setDate(today);
-        QueueEntry queNoShow = facade.checkInAppointment(todayNoShow.getId(), PriorityLevel.NORMAL);
-        queueService.callNextPatient(drKarim.getId()); // calls first waiting for drKarim (p1 is URGENT; call p8 explicitly below)
-        // Ensure queNoShow is the one marked NO_SHOW
-        queueService.restoreStatus(queWaitingUrgent.getId(), QueueStatus.WAITING);
-        queueService.restoreStatus(queNoShow.getId(), QueueStatus.CALLED);
-        facade.markQueueNoShow(queNoShow.getId());
-        apptTimestamps.put(todayNoShow.getId(), today.atTime(11, 30));
-        queueTimestamps.put(queNoShow.getId(), today.atTime(11, 15));
-
-        // --- Future BOOKED Appointments (next 3 days for reschedule/check-in testing) ---
+        // --- Future BOOKED Appointments (next 3 days, strictly BOOKED with no queue/clinical/billing records) ---
         appointmentService.bookAppointment(p1.getId(), drKarim.getId(), today.plusDays(1), LocalTime.of(10, 0), "Blood pressure review");
         appointmentService.bookAppointment(p6.getId(), drTarek.getId(), today.plusDays(1), LocalTime.of(11, 0), "Knee MRI review");
         appointmentService.bookAppointment(p9.getId(), drNadia.getId(), today.plusDays(2), LocalTime.of(9, 30), "Vaccination schedule");
         appointmentService.bookAppointment(p10.getId(), drKarim.getId(), today.plusDays(3), LocalTime.of(14, 0), "Lipid panel follow-up");
 
-        // 7. Apply clean backdates & 2 out-of-stock medications via FileRepository directly
+        // 7. Apply consistent backdates & 2 out-of-stock medications via FileRepository directly
         applyBackdates(dataDir, apptTimestamps, conTimestamps, rxTimestamps, invTimestamps, queueTimestamps,
-                List.of(mInsul.getId(), mAmlod.getId()));
+                now, List.of(mInsul.getId(), mAmlod.getId()));
 
         facade.logout();
 
-        // 8. Verify fresh AppContext reload deserializes all 11 JSON files cleanly
-        verifyReloadAndPrintSummary(dataDir);
+        // 8. Reload fresh AppContext & run strict integrity checks
+        AppContext reloaded = AppContext.create(dataDir);
+        verifyIntegrity(reloaded, today, now);
+        printSummary(reloaded, today);
+    }
+
+    private static LocalDateTime clampToday(LocalDateTime preferred, LocalDateTime dayStart, LocalDateTime upperBound) {
+        LocalDateTime effectiveUpper = upperBound.isBefore(dayStart) ? dayStart : upperBound;
+        if (preferred.isBefore(dayStart)) {
+            return dayStart;
+        }
+        return preferred.isAfter(effectiveUpper) ? effectiveUpper : preferred;
+    }
+
+    private static LocalDateTime maxOf(LocalDateTime a, LocalDateTime b) {
+        return a.isAfter(b) ? a : b;
     }
 
     private static Map<String, Double> labPricesFor(List<String> tests) {
@@ -411,6 +421,7 @@ public final class DevDataSeeder {
                                        Map<String, LocalDateTime> rxTimestamps,
                                        Map<String, LocalDateTime> invTimestamps,
                                        Map<String, LocalDateTime> queueTimestamps,
+                                       LocalDateTime now,
                                        List<String> outOfStockMedIds) {
         FileRepository<Appointment> apptRepo = new FileRepository<>(dataDir.resolve("appointments.json").toString(), Appointment.class);
         for (Map.Entry<String, LocalDateTime> e : apptTimestamps.entrySet()) {
@@ -418,6 +429,14 @@ public final class DevDataSeeder {
                 a.setDate(e.getValue().toLocalDate());
                 a.setTimeSlot(e.getValue().toLocalTime());
                 apptRepo.save(a);
+            });
+        }
+
+        FileRepository<QueueEntry> qRepo = new FileRepository<>(dataDir.resolve("queue_entries.json").toString(), QueueEntry.class);
+        for (Map.Entry<String, LocalDateTime> e : queueTimestamps.entrySet()) {
+            qRepo.findById(e.getKey()).ifPresent(q -> {
+                q.setCheckInTime(e.getValue());
+                qRepo.save(q);
             });
         }
 
@@ -440,24 +459,23 @@ public final class DevDataSeeder {
         FileRepository<Invoice> invRepo = new FileRepository<>(dataDir.resolve("invoices.json").toString(), Invoice.class);
         for (Map.Entry<String, LocalDateTime> e : invTimestamps.entrySet()) {
             invRepo.findById(e.getKey()).ifPresent(inv -> {
-                LocalDateTime when = e.getValue();
-                inv.setCreatedAt(when);
+                LocalDateTime invCreated = e.getValue();
+                inv.setCreatedAt(invCreated);
                 if (inv.getPayments() != null) {
                     int i = 0;
                     for (Payment p : inv.getPayments()) {
-                        p.setPaidAt(when.plusMinutes(5 + i * 5));
+                        LocalDateTime paidAt = invCreated.plusMinutes(2 + i * 2L);
+                        if (paidAt.isAfter(now)) {
+                            paidAt = now;
+                        }
+                        if (paidAt.isBefore(invCreated)) {
+                            paidAt = invCreated;
+                        }
+                        p.setPaidAt(paidAt);
                         i++;
                     }
                 }
                 invRepo.save(inv);
-            });
-        }
-
-        FileRepository<QueueEntry> qRepo = new FileRepository<>(dataDir.resolve("queue_entries.json").toString(), QueueEntry.class);
-        for (Map.Entry<String, LocalDateTime> e : queueTimestamps.entrySet()) {
-            qRepo.findById(e.getKey()).ifPresent(q -> {
-                q.setCheckInTime(e.getValue());
-                qRepo.save(q);
             });
         }
 
@@ -470,6 +488,114 @@ public final class DevDataSeeder {
         }
     }
 
+    private static void verifyIntegrity(AppContext ctx, LocalDate today, LocalDateTime now) {
+        HospitalFacade f = ctx.getFacade();
+        Map<String, Doctor> docsById = new HashMap<>();
+        for (Doctor d : f.getDoctorService().getAllDoctors()) {
+            docsById.put(d.getId(), d);
+        }
+
+        List<Appointment> appts = f.getAppointmentService().getAllAppointments();
+        Map<String, Appointment> apptsById = new HashMap<>();
+        Set<String> doctorSlots = new HashSet<>();
+        Set<String> patientSlots = new HashSet<>();
+
+        for (Appointment a : appts) {
+            apptsById.put(a.getId(), a);
+            require(a.getDate() != null && a.getTimeSlot() != null, "Appointment missing date/slot: " + a.getId());
+
+            // Status vs Date consistency
+            if (a.getDate().isBefore(today)) {
+                require(a.getStatus() == AppointmentStatus.COMPLETED
+                                || a.getStatus() == AppointmentStatus.CANCELLED
+                                || a.getStatus() == AppointmentStatus.NO_SHOW,
+                        "Past appointment has non-terminal status: " + a.getId() + " (" + a.getStatus() + ")");
+            } else if (a.getDate().isAfter(today)) {
+                require(a.getStatus() == AppointmentStatus.BOOKED,
+                        "Future appointment is not BOOKED: " + a.getId() + " (" + a.getStatus() + ")");
+            }
+
+            // Doctor working days & clinic hours
+            Doctor d = docsById.get(a.getDoctorId());
+            require(d != null, "Appointment references missing doctor: " + a.getId());
+            require(d.getWorkingDays().contains(a.getDate().getDayOfWeek()),
+                    "Appointment on non-working day for doctor " + d.getId() + ": " + a.getId());
+            require(!a.getTimeSlot().isBefore(d.getShiftStart()) && a.getTimeSlot().isBefore(d.getShiftEnd()),
+                    "Appointment outside doctor shift hours: " + a.getId());
+
+            // Zero double-booking per doctor or patient
+            String docKey = a.getDoctorId() + "|" + a.getDate() + "|" + a.getTimeSlot();
+            String patKey = a.getPatientId() + "|" + a.getDate() + "|" + a.getTimeSlot();
+            require(doctorSlots.add(docKey), "Doctor double-booked: " + docKey);
+            require(patientSlots.add(patKey), "Patient double-booked: " + patKey);
+        }
+
+        // Queue entry integrity
+        Set<String> activeQueuedAppointments = new HashSet<>();
+        for (QueueEntry q : f.getQueueService().getAllQueueEntries()) {
+            Appointment a = apptsById.get(q.getAppointmentId());
+            require(a != null, "Queue entry references missing appointment: " + q.getId());
+            require(!a.getDate().isAfter(today), "Queue entry linked to future appointment: " + q.getId());
+            require(q.getCheckInTime() != null && !q.getCheckInTime().isAfter(now),
+                    "Queue entry checkInTime is missing or in the future: " + q.getId());
+            require(q.getCheckInTime().toLocalDate().equals(a.getDate()),
+                    "Queue entry date does not match appointment date: " + q.getId());
+
+            if (q.getStatus() == QueueStatus.WAITING
+                    || q.getStatus() == QueueStatus.CALLED
+                    || q.getStatus() == QueueStatus.IN_CONSULTATION) {
+                require(a.getDate().equals(today), "Active queue entry is not on today: " + q.getId());
+                require(activeQueuedAppointments.add(a.getId()), "Duplicate active queue entry for: " + a.getId());
+            }
+        }
+
+        // Consultation -> Prescription -> Invoice -> Payment timestamp ordering
+        Map<String, Consultation> consById = new HashMap<>();
+        for (Consultation c : f.getClinicalService().getAllConsultations()) {
+            consById.put(c.getId(), c);
+            Appointment a = apptsById.get(c.getAppointmentId());
+            require(a != null && !a.getDate().isAfter(today), "Consultation linked to invalid/future appointment: " + c.getId());
+            require(c.getConsultationDate() != null && !c.getConsultationDate().isAfter(now),
+                    "Consultation timestamp is missing or in the future: " + c.getId());
+            if (a.getDate().isBefore(today)) {
+                require(!c.getConsultationDate().isBefore(a.getDate().atTime(a.getTimeSlot())),
+                        "Consultation predates past appointment: " + c.getId());
+            }
+        }
+
+        for (Prescription rx : f.getClinicalService().getAllPrescriptions()) {
+            Consultation c = consById.get(rx.getConsultationId());
+            require(c != null, "Prescription references missing consultation: " + rx.getId());
+            require(rx.getIssuedAt() != null && !rx.getIssuedAt().isAfter(now),
+                    "Prescription issuedAt is missing or in the future: " + rx.getId());
+            require(!rx.getIssuedAt().isBefore(c.getConsultationDate()),
+                    "Prescription predates consultation: " + rx.getId());
+        }
+
+        for (Invoice inv : f.getBillingService().getAllInvoices()) {
+            Consultation c = consById.get(inv.getConsultationId());
+            require(c != null, "Invoice references missing consultation: " + inv.getId());
+            require(inv.getCreatedAt() != null && !inv.getCreatedAt().isAfter(now),
+                    "Invoice createdAt is missing or in the future: " + inv.getId());
+            require(!inv.getCreatedAt().isBefore(c.getConsultationDate()),
+                    "Invoice predates consultation: " + inv.getId());
+            if (inv.getPayments() != null) {
+                for (Payment p : inv.getPayments()) {
+                    require(p.getPaidAt() != null && !p.getPaidAt().isAfter(now),
+                            "Payment paidAt is missing or in the future: " + p.getId());
+                    require(!p.getPaidAt().isBefore(inv.getCreatedAt()),
+                            "Payment predates invoice: " + p.getId());
+                }
+            }
+        }
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException("Integrity check failed: " + message);
+        }
+    }
+
     private static void wipeJsonFiles(Path dataDir) throws IOException {
         Files.createDirectories(dataDir);
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(dataDir, "*.json")) {
@@ -479,11 +605,8 @@ public final class DevDataSeeder {
         }
     }
 
-    private static void verifyReloadAndPrintSummary(Path dataDir) {
-        AppContext verify = AppContext.create(dataDir);
+    private static void printSummary(AppContext verify, LocalDate today) {
         HospitalFacade f = verify.getFacade();
-        LocalDate today = LocalDate.now();
-
         List<User> users = f.getAuthService().getAllUsers();
         List<Department> depts = f.getDepartmentService().getAllDepartments();
         List<Doctor> docs = f.getDoctorService().getAllDoctors();
@@ -496,7 +619,7 @@ public final class DevDataSeeder {
         List<Invoice> invs = f.getBillingService().getAllInvoices();
         List<ActivityLog> logs = f.getActivityLogService().getRecentActivities(1000);
 
-        System.out.println("=== CareFlow DevDataSeeder Reload Verification ===");
+        System.out.println("=== CareFlow DevDataSeeder Verification ===");
         System.out.println("users.json         : " + users.size() + " (inactive=" + users.stream().filter(u -> !u.isActive()).count() + ")");
         System.out.println("departments.json   : " + depts.size());
         System.out.println("doctors.json       : " + docs.size() + " (inactive=" + docs.stream().filter(d -> !d.isActive()).count() + ")");
@@ -508,9 +631,9 @@ public final class DevDataSeeder {
                 + ", low=" + meds.stream().filter(Medication::isLowStock).count()
                 + ", out=" + meds.stream().filter(Medication::isOutOfStock).count() + ")");
         System.out.println("appointments.json  : " + appts.size()
-                + " (today=" + appts.stream().filter(a -> today.equals(a.getDate())).count()
-                + ", past=" + appts.stream().filter(a -> a.getDate() != null && a.getDate().isBefore(today)).count()
-                + ", future=" + appts.stream().filter(a -> a.getDate() != null && a.getDate().isAfter(today)).count() + ")");
+                + " (past=" + appts.stream().filter(a -> a.getDate().isBefore(today)).count()
+                + ", today=" + appts.stream().filter(a -> today.equals(a.getDate())).count()
+                + ", future=" + appts.stream().filter(a -> a.getDate().isAfter(today)).count() + ")");
         System.out.println("  Today statuses   : " + f.getReportService().getAppointmentStatsForDate(today));
         System.out.println("queue_entries.json : " + queue.size()
                 + " (WAITING=" + countQueue(queue, QueueStatus.WAITING)
@@ -533,6 +656,7 @@ public final class DevDataSeeder {
                 f.getReportService().getTotalRevenueBetween(today, today),
                 f.getReportService().getTotalOutstandingBalance());
         System.out.println("activity_logs.json : " + logs.size());
+        System.out.println("Integrity check    : PASSED");
         System.out.println("Reload verification: OK");
     }
 

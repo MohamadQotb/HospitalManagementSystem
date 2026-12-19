@@ -120,24 +120,34 @@
     "notes": "Seeded visit: Mild Acute Bronchitis"
   },
   {
-    "id": "APT-1010",
-    "patientId": "P-1001",
+    "id": "APT-1009",
+    "patientId": "P-1008",
     "doctorId": "DOC-1001",
     "departmentId": "DEPT-1001",
     "date": "2026-12-20",
-    "timeSlot": "14:00",
-    "status": "CHECKED_IN",
-    "notes": "Acute chest discomfort follow-up"
+    "timeSlot": "09:00",
+    "status": "NO_SHOW",
+    "notes": "No response at waiting room"
+  },
+  {
+    "id": "APT-1010",
+    "patientId": "P-1003",
+    "doctorId": "DOC-1002",
+    "departmentId": "DEPT-1002",
+    "date": "2026-12-20",
+    "timeSlot": "10:00",
+    "status": "COMPLETED",
+    "notes": "Pediatric follow-up"
   },
   {
     "id": "APT-1011",
-    "patientId": "P-1004",
+    "patientId": "P-1002",
     "doctorId": "DOC-1003",
     "departmentId": "DEPT-1003",
     "date": "2026-12-20",
-    "timeSlot": "14:30",
-    "status": "CHECKED_IN",
-    "notes": "Post-injury splint check"
+    "timeSlot": "13:00",
+    "status": "IN_PROGRESS",
+    "notes": "Shoulder pain evaluation"
   },
   {
     "id": "APT-1012",
@@ -151,26 +161,26 @@
   },
   {
     "id": "APT-1013",
-    "patientId": "P-1002",
-    "doctorId": "DOC-1003",
-    "departmentId": "DEPT-1003",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
     "date": "2026-12-20",
-    "timeSlot": "13:00",
-    "status": "IN_PROGRESS",
-    "notes": "Shoulder pain evaluation"
+    "timeSlot": "14:00",
+    "status": "CHECKED_IN",
+    "notes": "Acute chest discomfort follow-up"
   },
   {
     "id": "APT-1014",
-    "patientId": "P-1003",
-    "doctorId": "DOC-1002",
-    "departmentId": "DEPT-1002",
+    "patientId": "P-1004",
+    "doctorId": "DOC-1003",
+    "departmentId": "DEPT-1003",
     "date": "2026-12-20",
-    "timeSlot": "10:00",
-    "status": "COMPLETED",
-    "notes": "Pediatric follow-up"
+    "timeSlot": "14:30",
+    "status": "CHECKED_IN",
+    "notes": "Post-injury splint check"
   },
   {
-    "id": "APT-1015",
+    "id": "APT-1016",
     "patientId": "P-1007",
     "doctorId": "DOC-1001",
     "departmentId": "DEPT-1001",
@@ -180,23 +190,13 @@
     "notes": "Patient requested cancellation"
   },
   {
-    "id": "APT-1016",
-    "patientId": "P-1008",
-    "doctorId": "DOC-1001",
-    "departmentId": "DEPT-1001",
-    "date": "2026-12-20",
-    "timeSlot": "11:30",
-    "status": "NO_SHOW",
-    "notes": "No response at waiting room"
-  },
-  {
-    "id": "APT-1009",
+    "id": "APT-1015",
     "patientId": "P-1010",
     "doctorId": "DOC-1001",
     "departmentId": "DEPT-1001",
     "date": "2026-12-20",
     "timeSlot": "15:00",
-    "status": "COMPLETED",
+    "status": "CHECKED_IN",
     "notes": "Annual cardiac checkup"
   }
 ]

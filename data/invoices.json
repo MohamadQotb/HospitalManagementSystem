@@ -34,7 +34,7 @@
         "id": "INV-1001-PAY-1",
         "amount": 1195.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-11T09:30"
+        "paidAt": "2026-12-11T09:27"
       }
     ]
   },
@@ -68,7 +68,7 @@
         "id": "INV-1002-PAY-1",
         "amount": 92.25,
         "paymentMethod": "Cash",
-        "paidAt": "2026-12-12T10:00"
+        "paidAt": "2026-12-12T09:57"
       }
     ]
   },
@@ -107,7 +107,7 @@
         "id": "INV-1003-PAY-1",
         "amount": 472.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-13T10:30"
+        "paidAt": "2026-12-13T10:27"
       }
     ]
   },
@@ -168,7 +168,7 @@
         "id": "INV-1005-PAY-1",
         "amount": 500.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-16T11:30"
+        "paidAt": "2026-12-16T11:27"
       }
     ]
   },
@@ -192,7 +192,7 @@
         "id": "INV-1006-PAY-1",
         "amount": 100.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-17T12:00"
+        "paidAt": "2026-12-17T11:57"
       }
     ]
   },
@@ -226,7 +226,7 @@
         "id": "INV-1007-PAY-1",
         "amount": 253.0,
         "paymentMethod": "Cash",
-        "paidAt": "2026-12-18T12:30"
+        "paidAt": "2026-12-18T12:27"
       }
     ]
   },
@@ -256,7 +256,7 @@
     "id": "INV-1009",
     "patientId": "P-1003",
     "consultationId": "CON-1009",
-    "createdAt": "2026-12-20T10:25",
+    "createdAt": "2026-12-20T00:36:04",
     "items": [
       {
         "description": "Consultation - Dr. Dr. Nadia Mansour",
@@ -282,30 +282,8 @@
         "id": "INV-1009-PAY-1",
         "amount": 209.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-20T10:30"
+        "paidAt": "2026-12-20T00:38:04"
       }
     ]
-  },
-  {
-    "id": "INV-1010",
-    "patientId": "P-1010",
-    "consultationId": "CON-1010",
-    "createdAt": "2026-12-20T00:35:08.911929100",
-    "items": [
-      {
-        "description": "Consultation - Dr. Dr. Karim Hassan",
-        "quantity": 1,
-        "unitPrice": 120.0
-      },
-      {
-        "description": "Lab Test: Kidney Function Panel (RFT)",
-        "quantity": 1,
-        "unitPrice": 55.0
-      }
-    ],
-    "discount": 0.0,
-    "paidAmount": 0.0,
-    "status": "UNPAID",
-    "payments": []
   }
 ]

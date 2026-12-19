@@ -4,7 +4,7 @@
     "consultationId": "CON-1001",
     "patientId": "P-1001",
     "doctorId": "DOC-1001",
-    "issuedAt": "2026-12-11T09:20",
+    "issuedAt": "2026-12-11T09:22",
     "status": "DISPENSED",
     "items": [
       {
@@ -24,7 +24,7 @@
     "consultationId": "CON-1002",
     "patientId": "P-1002",
     "doctorId": "DOC-1001",
-    "issuedAt": "2026-12-12T09:50",
+    "issuedAt": "2026-12-12T09:52",
     "status": "DISPENSED",
     "items": [
       {
@@ -44,7 +44,7 @@
     "consultationId": "CON-1003",
     "patientId": "P-1003",
     "doctorId": "DOC-1002",
-    "issuedAt": "2026-12-13T10:20",
+    "issuedAt": "2026-12-13T10:22",
     "status": "DISPENSED",
     "items": [
       {
@@ -74,7 +74,7 @@
     "consultationId": "CON-1004",
     "patientId": "P-1004",
     "doctorId": "DOC-1003",
-    "issuedAt": "2026-12-15T10:50",
+    "issuedAt": "2026-12-15T10:52",
     "status": "PENDING",
     "items": [
       {
@@ -94,7 +94,7 @@
     "consultationId": "CON-1005",
     "patientId": "P-1006",
     "doctorId": "DOC-1001",
-    "issuedAt": "2026-12-16T11:20",
+    "issuedAt": "2026-12-16T11:22",
     "status": "DISPENSED",
     "items": [
       {
@@ -114,7 +114,7 @@
     "consultationId": "CON-1006",
     "patientId": "P-1007",
     "doctorId": "DOC-1002",
-    "issuedAt": "2026-12-17T11:50",
+    "issuedAt": "2026-12-17T11:52",
     "status": "REJECTED",
     "items": [
       {
@@ -134,7 +134,7 @@
     "consultationId": "CON-1007",
     "patientId": "P-1008",
     "doctorId": "DOC-1003",
-    "issuedAt": "2026-12-18T12:20",
+    "issuedAt": "2026-12-18T12:22",
     "status": "DISPENSED",
     "items": [
       {
@@ -154,7 +154,7 @@
     "consultationId": "CON-1008",
     "patientId": "P-1009",
     "doctorId": "DOC-1002",
-    "issuedAt": "2026-12-19T12:50",
+    "issuedAt": "2026-12-19T12:52",
     "status": "PENDING",
     "items": [
       {
@@ -174,7 +174,7 @@
     "consultationId": "CON-1009",
     "patientId": "P-1003",
     "doctorId": "DOC-1002",
-    "issuedAt": "2026-12-20T10:20",
+    "issuedAt": "2026-12-20T00:34:04",
     "status": "DISPENSED",
     "items": [
       {
@@ -186,26 +186,6 @@
         "quantityRequested": 7,
         "quantityDispensed": 7,
         "instructions": "Evening"
-      }
-    ]
-  },
-  {
-    "id": "RX-1010",
-    "consultationId": "CON-1010",
-    "patientId": "P-1010",
-    "doctorId": "DOC-1001",
-    "issuedAt": "2026-12-20T00:35:08.895712500",
-    "status": "PENDING",
-    "items": [
-      {
-        "medicationId": "MED-1010",
-        "medicationName": "Aspirin 81mg",
-        "dosage": "6",
-        "frequency": "2x",
-        "durationDays": 7,
-        "quantityRequested": 1,
-        "quantityDispensed": 0,
-        "instructions": ""
       }
     ]
   }

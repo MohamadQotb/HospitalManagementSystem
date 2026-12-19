@@ -161,10 +161,10 @@
   },
   {
     "id": "CON-1009",
-    "appointmentId": "APT-1014",
+    "appointmentId": "APT-1010",
     "patientId": "P-1003",
     "doctorId": "DOC-1002",
-    "consultationDate": "2026-12-20T10:20",
+    "consultationDate": "2026-12-20T00:32:04",
     "symptoms": "Mild fatigue",
     "vitalSigns": {
       "bloodPressure": "110/70",
@@ -178,19 +178,5 @@
       "Blood Glucose (Fasting)"
     ],
     "prescriptionId": "RX-1009"
-  },
-  {
-    "id": "CON-1010",
-    "appointmentId": "APT-1009",
-    "patientId": "P-1010",
-    "doctorId": "DOC-1001",
-    "consultationDate": "2026-12-20T00:35:08.888772100",
-    "symptoms": "",
-    "diagnosis": "hgkjg",
-    "clinicalNotes": "",
-    "requestedTests": [
-      "Kidney Function Panel (RFT)"
-    ],
-    "prescriptionId": "RX-1010"
   }
 ]
