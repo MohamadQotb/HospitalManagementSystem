@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "QUE-1001",
+    "appointmentId": "APT-1001",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "token": "A-001",
+    "priority": "URGENT",
+    "checkInTime": "2026-12-19T22:56:40.754214600",
+    "status": "WAITING"
+  }
+]

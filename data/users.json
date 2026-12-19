@@ -14,5 +14,21 @@
     "fullName": "Karim Emad",
     "role": "ADMIN",
     "active": true
+  },
+  {
+    "id": "USR-1003",
+    "username": "sarahAhmed",
+    "password": "sarah123",
+    "fullName": "Sarah Ahmed",
+    "role": "RECEPTIONIST",
+    "active": true
+  },
+  {
+    "id": "USR-1004",
+    "username": "KarimEmad",
+    "password": "Karim123",
+    "fullName": "Karim Emad",
+    "role": "DOCTOR",
+    "active": true
   }
 ]

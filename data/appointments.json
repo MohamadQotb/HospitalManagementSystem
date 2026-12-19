@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "APT-1001",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-21",
+    "timeSlot": "14:00",
+    "status": "CHECKED_IN",
+    "notes": ""
+  }
+]

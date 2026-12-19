@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.careflow.hospital.ui.controller.ReceptionPatientsController"
+      spacing="16"
+      maxHeight="Infinity">
+
+    <!-- Search & Action Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+        <TextField fx:id="searchField"
+                   promptText="Search by name, phone, or patient ID..."
+                   HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="statusFilterCombo" prefWidth="145"/>
+        <Button fx:id="refreshButton"
+                text="Refresh"
+                onAction="#handleRefresh"
+                styleClass="btn-secondary"/>
+        <Button fx:id="registerPatientButton"
+                text="+ Register Patient"
+                onAction="#handleRegisterPatient"
+                styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Feedback Banner -->
+    <Label fx:id="statusBannerLabel"
+           visible="false"
+           managed="false"
+           wrapText="true"
+           maxWidth="Infinity"/>
+
+    <!-- Patients Table Card -->
+    <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Patient Directory" styleClass="card-title"/>
+            <Label fx:id="countLabel" text="0 patients" styleClass="muted-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="editSelectedButton"
+                    text="Edit Selected"
+                    onAction="#handleEditSelected"
+                    disable="true"
+                    styleClass="btn-secondary,btn-sm"/>
+        </HBox>
+
+        <TableView fx:id="patientsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" text="Patient ID" prefWidth="95" minWidth="80"/>
+                <TableColumn fx:id="fullNameCol" text="Full Name" prefWidth="175" minWidth="135"/>
+                <TableColumn fx:id="dobAgeCol" text="DOB / Age" prefWidth="145" minWidth="115"/>
+                <TableColumn fx:id="phoneCol" text="Phone" prefWidth="130" minWidth="110"/>
+                <TableColumn fx:id="allergiesCol" text="Allergies" prefWidth="150" minWidth="110"/>
+                <TableColumn fx:id="emergencyCol" text="Emergency Contact" prefWidth="155" minWidth="120"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="95" minWidth="85"/>
+                <TableColumn fx:id="actionCol" text="Action" prefWidth="95" minWidth="80"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "DOC-1001",
+    "userId": "USR-1004",
+    "fullName": "Karim Emad",
+    "phone": "0101010101",
+    "departmentId": "DEPT-1001",
+    "specialty": "Cccccc",
+    "workingDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY"
+    ],
+    "shiftStart": "09:00",
+    "shiftEnd": "17:00",
+    "slotDurationMinutes": 30,
+    "consultationFee": 100.0,
+    "active": true
+  }
+]

@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "P-1001",
+    "fullName": "naggar",
+    "phone": "010101010101",
+    "address": "rasheed",
+    "dateOfBirth": "2006-02-25",
+    "emergencyContact": "kotb",
+    "allergies": "",
+    "active": true
+  }
+]

@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "LOG-1001",
+    "eventType": "PATIENT_REGISTERED",
+    "description": "Patient registered: naggar [Ref: P-1001]",
+    "timestamp": "2026-12-19T22:55:06.350602500"
+  },
+  {
+    "id": "LOG-1002",
+    "eventType": "APPOINTMENT_BOOKED",
+    "description": "Appointment booked. [Ref: APT-1001]",
+    "timestamp": "2026-12-19T22:55:54.597121600"
+  },
+  {
+    "id": "LOG-1003",
+    "eventType": "APPOINTMENT_UPDATED",
+    "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1001]",
+    "timestamp": "2026-12-19T22:56:40.751698800"
+  },
+  {
+    "id": "LOG-1004",
+    "eventType": "QUEUE_UPDATED",
+    "description": "Patient checked into the queue with token A-001. [Ref: QUE-1001]",
+    "timestamp": "2026-12-19T22:56:40.755214800"
+  }
+]

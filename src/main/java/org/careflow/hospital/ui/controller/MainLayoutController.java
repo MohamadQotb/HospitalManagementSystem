@@ -245,6 +245,25 @@ public class MainLayoutController {
                 }
             }
         }
+        if (currentUser != null && currentUser.getRole() == Role.RECEPTIONIST) {
+            switch (item.routeKey()) {
+                case "patients" -> {
+                    loadView("reception-patients.fxml", ReceptionPatientsController.class, c -> c.init(this));
+                    return;
+                }
+                case "appointments" -> {
+                    loadView("reception-appointments.fxml", ReceptionAppointmentsController.class, c -> c.init(this));
+                    return;
+                }
+                case "queue" -> {
+                    loadView("reception-queue.fxml", ReceptionQueueController.class, c -> c.init(this));
+                    return;
+                }
+                default -> {
+                    // Fall through to placeholder for Receptionist dashboard
+                }
+            }
+        }
         showPlaceholderView(item);
     }
 
