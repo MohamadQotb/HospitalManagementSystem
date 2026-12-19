@@ -6,5 +6,13 @@
     "fullName": "System Administrator",
     "role": "ADMIN",
     "active": true
+  },
+  {
+    "id": "USR-1002",
+    "username": "Karim Emad",
+    "password": "karim123",
+    "fullName": "Karim Emad",
+    "role": "ADMIN",
+    "active": true
   }
 ]

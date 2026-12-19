@@ -410,6 +410,78 @@ class HospitalFacadeTest {
         }
 
         @Test
+        void deleteDoctor_unreferenced_deletesDoctorAndLinkedUserAndFreesDepartment(@TempDir Path tempDir) {
+            HospitalFacade facade = AppContext.create(tempDir).getFacade();
+            facade.login("admin", "admin123");
+
+            Department dept = facade.getDepartmentService().addDepartment("Radiology", "Imaging");
+            Doctor doc = facade.createDoctorWithAccount(
+                    new User(null, "dr.rad", "pass", "Dr. Rad", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. Rad", dept.getId(), 350.0)
+            );
+            String linkedUserId = doc.getUserId();
+
+            // Department deletion blocked while doctor exists
+            assertThrows(InvalidOperationException.class, () -> facade.deleteDepartment(dept.getId()));
+
+            // Non-admin blocked from deleting doctor
+            facade.getAuthService().createUser(new User(null, "rec.del", "pass", "Rec", Role.RECEPTIONIST));
+            facade.logout();
+            facade.login("rec.del", "pass");
+            assertThrows(UnauthorizedAccessException.class, () -> facade.deleteDoctor(doc.getId()));
+            facade.logout();
+
+            // Admin deletes unreferenced doctor -> both doctor and linked user removed, department now deletable
+            facade.login("admin", "admin123");
+            facade.deleteDoctor(doc.getId());
+            assertThrows(InvalidOperationException.class, () -> facade.getDoctorService().getDoctorById(doc.getId()));
+            assertTrue(facade.getAuthService().getAllUsers().stream()
+                    .noneMatch(u -> linkedUserId.equals(u.getId())));
+
+            facade.deleteDepartment(dept.getId());
+            assertFalse(facade.getDepartmentService().departmentExists(dept.getId()));
+        }
+
+        @Test
+        void deleteDoctor_blockedWhenReferencedByAppointmentOrConsultation(@TempDir Path tempDir) {
+            HospitalFacade facade = AppContext.create(tempDir).getFacade();
+            facade.login("admin", "admin123");
+
+            Department dept = facade.getDepartmentService().addDepartment("Pediatrics", "Kids");
+            Doctor docWithApt = facade.createDoctorWithAccount(
+                    new User(null, "dr.ped1", "pass", "Dr. Ped One", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. Ped One", dept.getId(), 300.0)
+            );
+            Patient patient = facade.getPatientService().registerPatient(buildPatient("Laila", "01055551122"));
+            facade.getAppointmentService().bookAppointment(
+                    patient.getId(), docWithApt.getId(), tomorrow(), LocalTime.of(10, 0), null);
+
+            InvalidOperationException aptEx = assertThrows(
+                    InvalidOperationException.class,
+                    () -> facade.deleteDoctor(docWithApt.getId())
+            );
+            assertTrue(aptEx.getMessage().toLowerCase().contains("deactivate"));
+            assertNotNull(facade.getDoctorService().getDoctorById(docWithApt.getId()));
+
+            // Doctor referenced only by a consultation (no appointment row) is also blocked
+            Doctor docWithCon = facade.createDoctorWithAccount(
+                    new User(null, "dr.ped2", "pass", "Dr. Ped Two", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. Ped Two", dept.getId(), 300.0)
+            );
+            facade.getClinicalService().saveConsultation(
+                    new ConsultationBuilder("APT-ORPHAN", patient.getId(), docWithCon.getId())
+                            .withDiagnosis("Routine check")
+            );
+
+            InvalidOperationException conEx = assertThrows(
+                    InvalidOperationException.class,
+                    () -> facade.deleteDoctor(docWithCon.getId())
+            );
+            assertTrue(conEx.getMessage().toLowerCase().contains("deactivate"));
+            assertNotNull(facade.getDoctorService().getDoctorById(docWithCon.getId()));
+        }
+
+        @Test
         void rbacAndDoctorOwnership_enforcedAcrossAllFacadeOperations(@TempDir Path tempDir) {
             HospitalFacade facade = AppContext.create(tempDir).getFacade();
 
@@ -651,15 +723,41 @@ class HospitalFacadeTest {
             assertEquals(PrescriptionStatus.PENDING,
                     reloaded.getClinicalService().getPrescriptionById(con.getPrescriptionId()).getStatus());
         }
+
+        @Test
+        void deleteDoctor_userDeleteFailure_rollsBackDoctor(@TempDir Path tempDir) {
+            FailingHarness harness = new FailingHarness(tempDir);
+            HospitalFacade facade = harness.facade;
+            facade.login("admin", "admin123");
+
+            Department dept = facade.getDepartmentService().addDepartment("Oncology", "Cancer care");
+            Doctor doc = facade.createDoctorWithAccount(
+                    new User(null, "dr.onc", "pass", "Dr. Onc", Role.DOCTOR),
+                    buildDoctorTemplate("Dr. Onc", dept.getId(), 700.0)
+            );
+            String linkedUserId = doc.getUserId();
+
+            harness.userRepo.failNextDelete = true;
+            assertThrows(DataPersistenceException.class, () -> facade.deleteDoctor(doc.getId()));
+
+            // Doctor record must be restored cleanly
+            Doctor restored = facade.getDoctorService().getDoctorById(doc.getId());
+            assertEquals(doc.getId(), restored.getId());
+            assertEquals(linkedUserId, restored.getUserId());
+            assertTrue(restored.isActive());
+            assertTrue(facade.getAuthService().getAllUsers().stream()
+                    .anyMatch(u -> linkedUserId.equals(u.getId())));
+        }
     }
 
     private static final class FailingHarness {
+        final FailingRepository<User> userRepo;
         final FailingRepository<QueueEntry> queueRepo;
         final FailingRepository<Invoice> invoiceRepo;
         final HospitalFacade facade;
 
         FailingHarness(Path dir) {
-            DataRepository<User> userRepo = new FileRepository<>(dir.resolve("users.json").toString(), User.class);
+            this.userRepo = new FailingRepository<>(new FileRepository<>(dir.resolve("users.json").toString(), User.class));
             DataRepository<Department> deptRepo = new FileRepository<>(dir.resolve("departments.json").toString(), Department.class);
             DataRepository<Doctor> doctorRepo = new FileRepository<>(dir.resolve("doctors.json").toString(), Doctor.class);
             DataRepository<ActivityLog> logRepo = new FileRepository<>(dir.resolve("activity_logs.json").toString(), ActivityLog.class);

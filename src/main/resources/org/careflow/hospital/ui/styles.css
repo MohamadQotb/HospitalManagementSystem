@@ -715,3 +715,84 @@
 .dialog-pane .button-bar .container {
     -fx-padding: 10 16 14 16;
 }
+
+/* --------------------------------------------------------------------------
+   Dashboard Scroll, KPI Accents & Charts
+   -------------------------------------------------------------------------- */
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.dashboard-root {
+    -fx-padding: 0 4 8 0;
+}
+
+.kpi-card {
+    -fx-border-width: 1 1 1 4;
+}
+
+.kpi-accent-teal {
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #0D9488;
+}
+
+.kpi-accent-amber {
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #D97706;
+}
+
+.kpi-accent-blue {
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #2563EB;
+}
+
+.kpi-accent-green {
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #16A34A;
+}
+
+.kpi-accent-red {
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #DC2626;
+}
+
+.careflow-chart {
+    -fx-padding: 4 0 0 0;
+}
+
+.careflow-chart .chart-plot-background {
+    -fx-background-color: #FAFBFD;
+}
+
+.careflow-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #E2E8F0;
+}
+
+.careflow-chart .axis-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.careflow-chart .axis {
+    -fx-tick-label-fill: #475569;
+}
+
+.careflow-chart .default-color0.chart-bar { -fx-bar-fill: #0D9488; }
+.careflow-chart .default-color1.chart-bar { -fx-bar-fill: #2563EB; }
+.careflow-chart .default-color2.chart-bar { -fx-bar-fill: #7C3AED; }
+.careflow-chart .default-color3.chart-bar { -fx-bar-fill: #D97706; }
+
+.careflow-chart .default-color0.chart-pie { -fx-pie-color: #2563EB; }
+.careflow-chart .default-color1.chart-pie { -fx-pie-color: #0D9488; }
+.careflow-chart .default-color2.chart-pie { -fx-pie-color: #7C3AED; }
+.careflow-chart .default-color3.chart-pie { -fx-pie-color: #16A34A; }
+.careflow-chart .default-color4.chart-pie { -fx-pie-color: #94A3B8; }
+.careflow-chart .default-color5.chart-pie { -fx-pie-color: #DC2626; }
+
+.careflow-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 6 0 0 0;
+}

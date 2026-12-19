@@ -119,7 +119,9 @@ public class MainLayoutController {
             contentContainer.getChildren().setAll(viewRoot);
             return controller;
         } catch (IOException | RuntimeException e) {
-            UiErrorHandler.showError(getWindow(), "Failed to Load Screen", e);
+            System.err.println("[CareFlow UI] Failed to load view: " + resourcePath);
+            e.printStackTrace();
+            UiErrorHandler.showError(getWindow(), "Failed to Load Screen", describeLoadFailure(resourcePath, e));
             return null;
         }
     }
@@ -212,9 +214,37 @@ public class MainLayoutController {
     }
 
     /**
-     * Route dispatch point: future feature batches replace placeholder cases with {@link #loadView}.
+     * Route dispatch point: loads implemented role views via {@link #loadView}
+     * and falls back to the module shell placeholder for not-yet-implemented screens.
      */
     private void openRoute(NavItem item) {
+        if (currentUser != null && currentUser.getRole() == Role.ADMIN) {
+            switch (item.routeKey()) {
+                case "dashboard" -> {
+                    loadView("admin-dashboard.fxml", AdminDashboardController.class, c -> c.init(this));
+                    return;
+                }
+                case "users" -> {
+                    loadView("admin-users.fxml", AdminUsersController.class, c -> c.init(this));
+                    return;
+                }
+                case "departments" -> {
+                    loadView("admin-departments.fxml", AdminDepartmentsController.class, c -> c.init(this));
+                    return;
+                }
+                case "doctors" -> {
+                    loadView("admin-doctors.fxml", AdminDoctorsController.class, c -> c.init(this));
+                    return;
+                }
+                case "reports-logs" -> {
+                    loadView("admin-activity-logs.fxml", AdminActivityLogsController.class, c -> c.init(this));
+                    return;
+                }
+                default -> {
+                    // Fall through to placeholder for remaining shared modules
+                }
+            }
+        }
         showPlaceholderView(item);
     }
 
@@ -318,10 +348,14 @@ public class MainLayoutController {
                             "Manage staff accounts, roles, and activation status",
                             "Create new staff accounts across all hospital roles, and activate or deactivate existing user accounts.",
                             "US"),
-                    new NavItem("doctors-departments", "Doctors & Departments",
-                            "Manage hospital departments, doctors, shifts, and consultation fees",
-                            "Configure hospital departments, onboard doctors with linked accounts, set working days, shift hours, slot duration, and fees.",
-                            "DD"),
+                    new NavItem("departments", "Departments",
+                            "Manage hospital departments and staffing overview",
+                            "Create, edit, and remove hospital departments while tracking assigned doctors.",
+                            "DP"),
+                    new NavItem("doctors", "Doctors",
+                            "Manage doctor accounts, schedules, shifts, and consultation fees",
+                            "Onboard doctors with linked accounts, configure working days, shift hours, slot duration, and fees.",
+                            "DR"),
                     new NavItem("patients", "Patients",
                             "Search and review hospital patient records",
                             "Browse, search, register, and update patient demographics, contact details, and allergies.",
@@ -440,6 +474,29 @@ public class MainLayoutController {
         }
         String trimmed = fxmlFile.trim();
         return trimmed.startsWith("/") ? trimmed : UI_RESOURCE_BASE + trimmed;
+    }
+
+    private Throwable describeLoadFailure(String resourcePath, Throwable error) {
+        if (error == null) {
+            return new IllegalStateException("Unknown error while loading " + resourcePath);
+        }
+        Throwable root = error;
+        while (root.getCause() != null && root.getCause() != root) {
+            root = root.getCause();
+        }
+        if (root instanceof org.careflow.hospital.exception.HospitalException) {
+            return root;
+        }
+        String primaryMsg = error.getMessage() != null ? error.getMessage().trim() : "";
+        String rootMsg = root.getMessage() != null ? root.getMessage().trim() : root.getClass().getSimpleName();
+        StringBuilder details = new StringBuilder("Failed to load ").append(resourcePath);
+        if (!primaryMsg.isBlank()) {
+            details.append("\n").append(primaryMsg);
+        }
+        if (root != error && !rootMsg.isBlank() && !primaryMsg.contains(rootMsg)) {
+            details.append("\nCause (").append(root.getClass().getSimpleName()).append("): ").append(rootMsg);
+        }
+        return new IllegalStateException(details.toString(), error);
     }
 
     private Window getWindow() {

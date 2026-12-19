@@ -92,6 +92,11 @@ public class DoctorService {
         doctorRepo.save(doctor);
     }
 
+    public void deleteDoctor(String doctorId) {
+        Doctor existing = getDoctorById(doctorId);
+        doctorRepo.deleteById(existing.getId());
+    }
+
     public Doctor getDoctorById(String doctorId) {
         if (isBlank(doctorId)) {
             throw new InvalidOperationException("Doctor ID is required.");

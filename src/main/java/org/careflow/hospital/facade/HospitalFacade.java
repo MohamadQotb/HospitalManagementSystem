@@ -313,6 +313,51 @@ public class HospitalFacade {
         departmentService.deleteDepartment(department.getId());
     }
 
+    public void deleteDoctor(String doctorId) {
+        authService.requireRole(Role.ADMIN);
+
+        Doctor doctor = doctorService.getDoctorById(doctorId);
+        boolean hasAppointments = appointmentService.getAllAppointments().stream()
+                .anyMatch(apt -> doctor.getId().equals(apt.getDoctorId()));
+        if (hasAppointments) {
+            throw new InvalidOperationException(
+                    "Cannot delete doctor " + doctor.getFullName()
+                            + ": appointments reference this doctor. Deactivate the doctor instead.");
+        }
+
+        boolean hasConsultations = clinicalService.getAllConsultations().stream()
+                .anyMatch(con -> doctor.getId().equals(con.getDoctorId()));
+        if (hasConsultations) {
+            throw new InvalidOperationException(
+                    "Cannot delete doctor " + doctor.getFullName()
+                            + ": consultations reference this doctor. Deactivate the doctor instead.");
+        }
+
+        String linkedUserId = doctor.getUserId();
+        boolean wasActive = doctor.isActive();
+        User currentUser = authService.getCurrentUser();
+        boolean shouldDeleteLinkedUser = linkedUserId != null
+                && !linkedUserId.isBlank()
+                && (currentUser == null || !linkedUserId.equals(currentUser.getId()))
+                && authService.getAllUsers().stream()
+                        .anyMatch(user -> user != null && linkedUserId.equals(user.getId()));
+
+        doctorService.deleteDoctor(doctor.getId());
+        if (shouldDeleteLinkedUser) {
+            try {
+                authService.deleteUser(linkedUserId);
+            } catch (RuntimeException e) {
+                runRollback(e, () -> {
+                    doctorService.addDoctor(doctor);
+                    if (!wasActive) {
+                        doctorService.deactivateDoctor(doctor.getId());
+                    }
+                });
+                throw e;
+            }
+        }
+    }
+
     public Doctor createDoctorWithAccount(User doctorUser, Doctor doctorProfile) {
         authService.requireRole(Role.ADMIN);
         if (doctorUser == null) {

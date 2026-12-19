@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.careflow.hospital.ui.controller.AdminDoctorsController"
+      spacing="16"
+      maxHeight="Infinity">
+
+    <!-- Filter & Action Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+        <TextField fx:id="searchField"
+                   promptText="Search by name, specialty, phone, or ID..."
+                   HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="departmentFilterCombo" prefWidth="185"/>
+        <ComboBox fx:id="statusFilterCombo" prefWidth="140"/>
+        <Button fx:id="refreshButton"
+                text="Refresh"
+                onAction="#handleRefresh"
+                styleClass="btn-secondary"/>
+        <Button fx:id="addDoctorButton"
+                text="+ Add Doctor"
+                onAction="#handleAddDoctor"
+                styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Feedback Banner -->
+    <Label fx:id="statusBannerLabel"
+           visible="false"
+           managed="false"
+           wrapText="true"
+           maxWidth="Infinity"/>
+
+    <!-- Doctors Table Card -->
+    <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Doctors &amp; Schedules" styleClass="card-title"/>
+            <Label fx:id="countLabel" text="0 doctors" styleClass="muted-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="editSelectedButton"
+                    text="Edit Schedule &amp; Fee"
+                    onAction="#handleEditSelected"
+                    disable="true"
+                    styleClass="btn-secondary,btn-sm"/>
+            <Button fx:id="toggleSelectedButton"
+                    text="Deactivate Selected"
+                    onAction="#handleToggleSelected"
+                    disable="true"
+                    styleClass="btn-secondary,btn-sm"/>
+            <Button fx:id="deleteSelectedButton"
+                    text="Delete Selected"
+                    onAction="#handleDeleteSelected"
+                    disable="true"
+                    styleClass="btn-danger-outline,btn-sm"/>
+        </HBox>
+
+        <TableView fx:id="doctorsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="fullNameCol" text="Doctor" prefWidth="155" minWidth="120"/>
+                <TableColumn fx:id="specialtyCol" text="Specialty" prefWidth="130" minWidth="100"/>
+                <TableColumn fx:id="departmentCol" text="Department" prefWidth="130" minWidth="100"/>
+                <TableColumn fx:id="feeCol" text="Fee" prefWidth="82" minWidth="70"/>
+                <TableColumn fx:id="workingDaysCol" text="Working Days" prefWidth="140" minWidth="105"/>
+                <TableColumn fx:id="hoursCol" text="Shift Hours" prefWidth="108" minWidth="95"/>
+                <TableColumn fx:id="slotCol" text="Slot" prefWidth="68" minWidth="58"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="90" minWidth="80"/>
+                <TableColumn fx:id="actionsCol" text="Actions" prefWidth="215" minWidth="195"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
