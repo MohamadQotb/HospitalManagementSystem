@@ -6,6 +6,7 @@ import org.careflow.hospital.model.Appointment;
 import org.careflow.hospital.model.AppointmentStatus;
 import org.careflow.hospital.model.Consultation;
 import org.careflow.hospital.model.Invoice;
+import org.careflow.hospital.model.InvoiceStatus;
 import org.careflow.hospital.model.Medication;
 import org.careflow.hospital.model.Patient;
 import org.careflow.hospital.model.Payment;
@@ -136,5 +137,71 @@ public class ReportService {
     /** Latest activity entries, newest first. */
     public List<ActivityLog> getRecentActivities(int limit) {
         return activityLogService.getRecentActivities(limit);
+    }
+
+    /** Daily payment revenue across [start, end] inclusive, keyed by date in chronological order. */
+    public Map<LocalDate, Double> getDailyRevenueBetween(LocalDate start, LocalDate end) {
+        if (start == null || end == null) {
+            throw new InvalidOperationException("Start and end dates are required.");
+        }
+        if (start.isAfter(end)) {
+            throw new InvalidOperationException("Start date cannot be after end date.");
+        }
+
+        Map<LocalDate, Double> daily = new LinkedHashMap<>();
+        for (LocalDate day = start; !day.isAfter(end); day = day.plusDays(1)) {
+            daily.put(day, 0.0);
+        }
+
+        for (Invoice invoice : invoiceRepo.findAll()) {
+            if (invoice.getPayments() == null) {
+                continue;
+            }
+            for (Payment payment : invoice.getPayments()) {
+                LocalDateTime paidAt = payment.getPaidAt();
+                if (paidAt == null) {
+                    continue;
+                }
+                LocalDate paidDate = paidAt.toLocalDate();
+                if (!paidDate.isBefore(start) && !paidDate.isAfter(end)) {
+                    daily.merge(paidDate, payment.getAmount(), Double::sum);
+                }
+            }
+        }
+        return daily;
+    }
+
+    /** Total unpaid remaining balance across all invoices. */
+    public double getTotalOutstandingBalance() {
+        double total = 0.0;
+        for (Invoice invoice : invoiceRepo.findAll()) {
+            total += invoice.getRemainingBalance();
+        }
+        return total;
+    }
+
+    /** Counts of invoices grouped by status. */
+    public Map<InvoiceStatus, Long> getInvoiceStatusCounts() {
+        Map<InvoiceStatus, Long> counts = new LinkedHashMap<>();
+        for (InvoiceStatus status : InvoiceStatus.values()) {
+            counts.put(status, 0L);
+        }
+        for (Invoice invoice : invoiceRepo.findAll()) {
+            if (invoice.getStatus() != null) {
+                counts.merge(invoice.getStatus(), 1L, Long::sum);
+            }
+        }
+        return counts;
+    }
+
+    /** Appointment counts grouped by department ID. */
+    public Map<String, Long> getAppointmentCountsByDepartmentId() {
+        Map<String, Long> counts = new LinkedHashMap<>();
+        for (Appointment appointment : appointmentRepo.findAll()) {
+            if (appointment.getDepartmentId() != null && !appointment.getDepartmentId().isBlank()) {
+                counts.merge(appointment.getDepartmentId(), 1L, Long::sum);
+            }
+        }
+        return counts;
     }
 }

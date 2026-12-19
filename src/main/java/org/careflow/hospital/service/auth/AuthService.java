@@ -172,6 +172,17 @@ public class AuthService {
         return target;
     }
 
+    public void deleteUser(String userId) {
+        requireRole(Role.ADMIN);
+        User target = findUserOrThrow(userId);
+
+        if (currentUser.getId() != null && currentUser.getId().equals(target.getId())) {
+            throw new InvalidOperationException("Admin cannot delete their own account.");
+        }
+
+        userRepo.deleteById(target.getId());
+    }
+
     public List<User> getAllUsers() {
         return userRepo.findAll();
     }

@@ -52,6 +52,9 @@ public class PatientService {
 
     public void updatePatient(Patient patient) {
         validatePatient(patient);
+        if (isBlank(patient.getId())) {
+            throw new InvalidOperationException("Patient ID is required.");
+        }
         String id = patient.getId().trim();
         Patient existing = getPatientById(id);
         String phone = patient.getPhone().trim();

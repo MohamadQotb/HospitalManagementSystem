@@ -1,6 +1,7 @@
 package org.careflow.hospital.service.reception.state;
 
 import org.careflow.hospital.exception.InvalidOperationException;
+import org.careflow.hospital.exception.InvalidStateTransitionException;
 import org.careflow.hospital.model.Appointment;
 import org.careflow.hospital.model.AppointmentStatus;
 
@@ -13,7 +14,7 @@ abstract class BaseAppointmentState implements AppointmentState {
     }
 
     protected void reject(String action) {
-        throw new InvalidOperationException(
+        throw new InvalidStateTransitionException(
                 "Cannot " + action + " an appointment in this state.");
     }
 

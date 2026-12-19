@@ -91,6 +91,9 @@ public class AppointmentService {
         if (date == null) {
             throw new InvalidOperationException("Date is required to find available slots.");
         }
+        if (date.isBefore(LocalDate.now())) {
+            return List.of();
+        }
         Doctor doctor = doctorService.getDoctorById(doctorId);
         List<LocalTime> occupied = appointmentRepo.findAll().stream()
                 .filter(appointment -> Objects.equals(appointment.getDoctorId(), doctor.getId()))
@@ -99,9 +102,44 @@ public class AppointmentService {
                 .map(Appointment::getTimeSlot)
                 .filter(Objects::nonNull)
                 .toList();
+        boolean isToday = date.equals(LocalDate.now());
+        LocalTime now = LocalTime.now();
         return doctorService.generateDailySlots(doctor.getId(), date).stream()
                 .filter(slot -> !occupied.contains(slot))
+                .filter(slot -> !isToday || slot.isAfter(now))
                 .toList();
+    }
+
+    public List<Appointment> getAllAppointments() {
+        return appointmentRepo.findAll();
+    }
+
+    public List<Appointment> getAppointmentsByDate(LocalDate date) {
+        if (date == null) {
+            throw new InvalidOperationException("Date is required to get appointments.");
+        }
+        return appointmentRepo.findAll().stream()
+                .filter(appointment -> date.equals(appointment.getDate()))
+                .toList();
+    }
+
+    public List<Appointment> getAppointmentsByPatient(String patientId) {
+        if (isBlank(patientId)) {
+            throw new InvalidOperationException("Patient ID is required.");
+        }
+        String normalizedPatientId = patientId.trim();
+        return appointmentRepo.findAll().stream()
+                .filter(appointment -> normalizedPatientId.equals(appointment.getPatientId()))
+                .toList();
+    }
+
+    public void revertStatus(String appointmentId, AppointmentStatus status) {
+        if (status == null) {
+            throw new InvalidOperationException("Appointment status is required.");
+        }
+        Appointment appointment = getAppointmentById(appointmentId);
+        appointment.setStatus(status);
+        appointmentRepo.save(appointment);
     }
 
     public List<Appointment> getDoctorSchedule(String doctorId, LocalDate date) {
@@ -117,7 +155,8 @@ public class AppointmentService {
 
     private void transition(String appointmentId, String action) {
         Appointment appointment = getAppointmentById(appointmentId);
-        AppointmentState state = stateFor(appointment.getStatus());
+        AppointmentStatus previousStatus = appointment.getStatus();
+        AppointmentState state = stateFor(previousStatus);
         if (action == null) {
             throw new InvalidOperationException("Appointment action is required.");
         }
@@ -129,7 +168,12 @@ public class AppointmentService {
             case "MARKNOSHOW", "MARK_NO_SHOW", "NO_SHOW" -> state.markNoShow(appointment);
             default -> throw new InvalidOperationException("Unknown appointment action: " + action);
         }
-        appointmentRepo.save(appointment);
+        try {
+            appointmentRepo.save(appointment);
+        } catch (RuntimeException e) {
+            appointment.setStatus(previousStatus);
+            throw e;
+        }
         publishAppointmentUpdate(EventType.APPOINTMENT_UPDATED,
                 "Appointment status changed to " + appointment.getStatus() + ".", appointment);
     }
@@ -148,7 +192,7 @@ public class AppointmentService {
         };
     }
 
-    private Appointment getAppointmentById(String appointmentId) {
+    public Appointment getAppointmentById(String appointmentId) {
         if (isBlank(appointmentId)) {
             throw new InvalidOperationException("Appointment ID is required.");
         }

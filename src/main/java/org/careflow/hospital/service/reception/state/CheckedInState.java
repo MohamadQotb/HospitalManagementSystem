@@ -8,4 +8,14 @@ public class CheckedInState extends BaseAppointmentState {
     public void startConsultation(Appointment appointment) {
         transition(appointment, AppointmentStatus.IN_PROGRESS);
     }
+
+    @Override
+    public void cancel(Appointment appointment) {
+        transition(appointment, AppointmentStatus.CANCELLED);
+    }
+
+    @Override
+    public void markNoShow(Appointment appointment) {
+        transition(appointment, AppointmentStatus.NO_SHOW);
+    }
 }

@@ -13,10 +13,12 @@ import org.careflow.hospital.util.IdGenerator;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 
 public class QueueService {
     private static final String QUEUE_ID_PREFIX = "QUE";
@@ -87,10 +89,81 @@ public class QueueService {
         if (entry.getStatus() != QueueStatus.CALLED) {
             throw new InvalidOperationException("Only a called patient can be marked as no-show.");
         }
+        QueueStatus previous = entry.getStatus();
         entry.setStatus(QueueStatus.NO_SHOW);
-        queueRepo.save(entry);
+        try {
+            queueRepo.save(entry);
+        } catch (RuntimeException e) {
+            entry.setStatus(previous);
+            throw e;
+        }
         eventPublisher.publish(new HospitalEvent(EventType.QUEUE_UPDATED,
                 "Patient with token " + entry.getToken() + " was marked as no-show.", entry.getId()));
+    }
+
+    public QueueEntry startConsultation(String queueEntryId) {
+        QueueEntry entry = getQueueEntryById(queueEntryId);
+        if (entry.getStatus() != QueueStatus.WAITING && entry.getStatus() != QueueStatus.CALLED) {
+            throw new InvalidOperationException(
+                    "Only a waiting or called queue entry can enter consultation.");
+        }
+        QueueStatus previous = entry.getStatus();
+        entry.setStatus(QueueStatus.IN_CONSULTATION);
+        try {
+            queueRepo.save(entry);
+        } catch (RuntimeException e) {
+            entry.setStatus(previous);
+            throw e;
+        }
+        eventPublisher.publish(new HospitalEvent(EventType.QUEUE_UPDATED,
+                "Patient with token " + entry.getToken() + " started consultation.", entry.getId()));
+        return entry;
+    }
+
+    public QueueEntry completeQueueEntry(String queueEntryId) {
+        QueueEntry entry = getQueueEntryById(queueEntryId);
+        if (entry.getStatus() == QueueStatus.COMPLETED || entry.getStatus() == QueueStatus.NO_SHOW) {
+            throw new InvalidOperationException(
+                    "Queue entry " + entry.getId() + " is already " + entry.getStatus() + ".");
+        }
+        QueueStatus previous = entry.getStatus();
+        entry.setStatus(QueueStatus.COMPLETED);
+        try {
+            queueRepo.save(entry);
+        } catch (RuntimeException e) {
+            entry.setStatus(previous);
+            throw e;
+        }
+        eventPublisher.publish(new HospitalEvent(EventType.QUEUE_UPDATED,
+                "Patient with token " + entry.getToken() + " completed consultation.", entry.getId()));
+        return entry;
+    }
+
+    public void removeQueueEntry(String queueEntryId) {
+        QueueEntry entry = getQueueEntryById(queueEntryId);
+        if (entry.getStatus() != QueueStatus.WAITING && entry.getStatus() != QueueStatus.CALLED) {
+            throw new InvalidOperationException(
+                    "Only a waiting or called queue entry can be removed.");
+        }
+        queueRepo.deleteById(entry.getId());
+        eventPublisher.publish(new HospitalEvent(EventType.QUEUE_UPDATED,
+                "Queue entry with token " + entry.getToken() + " was cancelled.", entry.getId()));
+    }
+
+    public void restoreStatus(String queueEntryId, QueueStatus status) {
+        if (status == null) {
+            throw new InvalidOperationException("Queue status is required.");
+        }
+        QueueEntry entry = getQueueEntryById(queueEntryId);
+        entry.setStatus(status);
+        queueRepo.save(entry);
+    }
+
+    public void restoreQueueEntry(QueueEntry entry) {
+        if (entry == null || entry.getId() == null || entry.getId().isBlank()) {
+            throw new InvalidOperationException("Queue entry is required.");
+        }
+        queueRepo.save(entry);
     }
 
     public List<QueueEntry> getDoctorQueue(String doctorId) {
@@ -103,7 +176,45 @@ public class QueueService {
         return orderingStrategy.sortQueue(waiting);
     }
 
-    private QueueEntry getQueueEntryById(String queueEntryId) {
+    public List<QueueEntry> getActiveDoctorQueue(String doctorId) {
+        requireText(doctorId, "Doctor ID is required.");
+        String normalizedDoctorId = doctorId.trim();
+        List<QueueEntry> allForDoctor = queueRepo.findAll().stream()
+                .filter(entry -> normalizedDoctorId.equals(entry.getDoctorId()))
+                .toList();
+        List<QueueEntry> result = new ArrayList<>();
+        allForDoctor.stream()
+                .filter(entry -> entry.getStatus() == QueueStatus.IN_CONSULTATION
+                        || entry.getStatus() == QueueStatus.CALLED)
+                .forEach(result::add);
+        List<QueueEntry> waiting = allForDoctor.stream()
+                .filter(entry -> entry.getStatus() == QueueStatus.WAITING)
+                .toList();
+        result.addAll(orderingStrategy.sortQueue(waiting));
+        return result;
+    }
+
+    public List<QueueEntry> getAllQueueEntries() {
+        return queueRepo.findAll();
+    }
+
+    public Optional<QueueEntry> getQueueEntryByAppointmentId(String appointmentId) {
+        requireText(appointmentId, "Appointment ID is required.");
+        String normalizedId = appointmentId.trim();
+        List<QueueEntry> matches = queueRepo.findAll().stream()
+                .filter(entry -> normalizedId.equals(entry.getAppointmentId()))
+                .toList();
+        Optional<QueueEntry> active = matches.stream()
+                .filter(entry -> entry.getStatus() != QueueStatus.COMPLETED
+                        && entry.getStatus() != QueueStatus.NO_SHOW)
+                .findFirst();
+        if (active.isPresent()) {
+            return active;
+        }
+        return matches.isEmpty() ? Optional.empty() : Optional.of(matches.get(matches.size() - 1));
+    }
+
+    public QueueEntry getQueueEntryById(String queueEntryId) {
         requireText(queueEntryId, "Queue entry ID is required.");
         String id = queueEntryId.trim();
         return queueRepo.findById(id)

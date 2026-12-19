@@ -226,6 +226,35 @@ public class ClinicalService {
         prescriptionRepo.save(prescription);
     }
 
+    public List<Consultation> getAllConsultations() {
+        return consultationRepo.findAll();
+    }
+
+    public List<Prescription> getAllPrescriptions() {
+        return prescriptionRepo.findAll();
+    }
+
+    public void deleteConsultation(String consultationId) {
+        requireText(consultationId, "Consultation ID is required.");
+        consultationRepo.deleteById(consultationId.trim());
+    }
+
+    public void deletePrescription(String prescriptionId) {
+        requireText(prescriptionId, "Prescription ID is required.");
+        String trimmedId = prescriptionId.trim();
+        prescriptionRepo.findById(trimmedId).ifPresent(rx -> {
+            prescriptionRepo.deleteById(trimmedId);
+            if (rx.getConsultationId() != null && !rx.getConsultationId().isBlank()) {
+                consultationRepo.findById(rx.getConsultationId()).ifPresent(c -> {
+                    if (trimmedId.equals(c.getPrescriptionId())) {
+                        c.setPrescriptionId(null);
+                        consultationRepo.save(c);
+                    }
+                });
+            }
+        });
+    }
+
     private void requireText(String value, String message) {
         if (value == null || value.isBlank()) {
             throw new InvalidOperationException(message);

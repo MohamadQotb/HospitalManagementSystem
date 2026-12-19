@@ -13,4 +13,13 @@ module org.careflow.hospital {
     exports org.careflow.hospital.repository;
     exports org.careflow.hospital.observer;
     exports org.careflow.hospital.util;
+    exports org.careflow.hospital.facade;
+    exports org.careflow.hospital.service.auth;
+    exports org.careflow.hospital.service.reception;
+    exports org.careflow.hospital.service.reception.state;
+    exports org.careflow.hospital.service.reception.strategy;
+    exports org.careflow.hospital.service.clinical;
+    exports org.careflow.hospital.service.finance;
+    exports org.careflow.hospital.service.finance.command;
+    exports org.careflow.hospital.service.finance.decorator;
 }

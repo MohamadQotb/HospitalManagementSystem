@@ -9,7 +9,9 @@ import org.careflow.hospital.observer.EventType;
 import org.careflow.hospital.observer.HospitalEvent;
 import org.careflow.hospital.repository.DataRepository;
 import org.careflow.hospital.service.finance.command.RecordPaymentCommand;
+import org.careflow.hospital.service.finance.decorator.BaseConsultationBill;
 import org.careflow.hospital.service.finance.decorator.Billable;
+import org.careflow.hospital.service.finance.decorator.DiscountDecorator;
 import org.careflow.hospital.util.IdGenerator;
 
 import java.time.LocalDateTime;
@@ -17,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class BillingService {
     private static final String INVOICE_ID_PREFIX = "INV";
@@ -114,6 +117,51 @@ public class BillingService {
         requireText(invoiceId, "Invoice ID is required.");
         return invoiceRepo.findById(invoiceId.trim())
                 .orElseThrow(() -> new InvalidOperationException("Invoice not found: " + invoiceId));
+    }
+
+    public Optional<Invoice> getInvoiceByConsultationId(String consultationId) {
+        requireText(consultationId, "Consultation ID is required.");
+        String normalizedId = consultationId.trim();
+        return invoiceRepo.findAll().stream()
+                .filter(invoice -> normalizedId.equals(invoice.getConsultationId()))
+                .findFirst();
+    }
+
+    public Invoice applyDiscount(String invoiceId,
+                                 double discountValue,
+                                 DiscountDecorator.DiscountType discountType,
+                                 String reason) {
+        Invoice invoice = getInvoiceById(invoiceId);
+        if (invoice.getStatus() == InvoiceStatus.PAID || invoice.getRemainingBalance() < TOLERANCE) {
+            throw new InvalidOperationException("Cannot apply a discount to an already paid invoice.");
+        }
+
+        Billable currentNetBill = new BaseConsultationBill("Current Net Invoice Total", invoice.getTotal());
+        DiscountDecorator decorated = new DiscountDecorator(currentNetBill, discountValue, discountType, reason);
+        double additionalDiscount = Math.round(decorated.getDiscountAmount() * 100.0) / 100.0;
+        if (additionalDiscount <= 0.0) {
+            throw new InvalidOperationException("Discount amount must be greater than zero.");
+        }
+
+        double previousDiscount = invoice.getDiscount();
+        InvoiceStatus previousStatus = invoice.getStatus();
+        double newDiscount = Math.round((previousDiscount + additionalDiscount) * 100.0) / 100.0;
+        double newTotal = Math.max(0.0, invoice.getSubtotal() - newDiscount);
+        if (newTotal + TOLERANCE < invoice.getPaidAmount()) {
+            throw new InvalidOperationException(
+                    "Discount cannot reduce invoice total below the amount already paid.");
+        }
+
+        invoice.setDiscount(newDiscount);
+        invoice.setStatus(statusFor(invoice));
+        try {
+            invoiceRepo.save(invoice);
+        } catch (RuntimeException e) {
+            invoice.setDiscount(previousDiscount);
+            invoice.setStatus(previousStatus);
+            throw e;
+        }
+        return invoice;
     }
 
     public List<Invoice> getPatientInvoices(String patientId) {
