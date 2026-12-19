@@ -3,6 +3,13 @@ package org.careflow.hospital.service.finance;
 import org.careflow.hospital.exception.InvalidOperationException;
 import org.careflow.hospital.model.Medication;
 import org.careflow.hospital.model.Prescription;
+import org.careflow.hospital.model.PrescriptionStatus;
+import org.careflow.hospital.exception.InsufficientStockException;
+import org.careflow.hospital.model.PrescriptionItem;
+import org.careflow.hospital.observer.EventType;
+import org.careflow.hospital.observer.HospitalEvent;
+import org.careflow.hospital.service.finance.command.DispenseMedicationCommand;
+import java.util.ArrayList;
 import org.careflow.hospital.observer.EventPublisher;
 import org.careflow.hospital.repository.DataRepository;
 import java.util.List;
@@ -52,12 +59,134 @@ public class PharmacyService {
     }
 
     public double dispensePrescription(String prescriptionId, boolean allowPartial) {
-        // TODO: افحص المخزون لكل دواء؛ لو ناقص ومش مسموح بالصرف الجزئي ارمي InsufficientStockException،
-        // استخدم DispenseMedicationCommand للخصم، ولو وصل لـ reorderLevel انشر LOW_STOCK_ALERT، ورجع تكلفة الأدوية المصروفة[cite: 7, 11]
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (prescriptionId == null || prescriptionId.isBlank()) {
+            throw new InvalidOperationException("Prescription ID cannot be empty.");
+        }
+        Optional<Prescription> found = prescriptionRepo.findById(prescriptionId);
+        if (found.isEmpty()) {
+            throw new InvalidOperationException("Prescription not found: " + prescriptionId);
+        }
+        Prescription prescription = found.get();
+
+        if (prescription.getStatus() == PrescriptionStatus.DISPENSED
+                || prescription.getStatus() == PrescriptionStatus.REJECTED) {
+            throw new InvalidOperationException(
+                    "Prescription " + prescriptionId + " is already " + prescription.getStatus() + ".");
+        }
+        List<DispenseMedicationCommand> commands = new ArrayList<>();
+        for (PrescriptionItem item : prescription.getItems()) {
+            int owed = item.getQuantityRequested() - item.getQuantityDispensed();
+            if (owed <= 0) {
+                continue;
+            }
+            Optional<Medication> medFound = medicationRepo.findById(item.getMedicationId());
+            if (medFound.isEmpty()) {
+                throw new InvalidOperationException("Medication not found: " + item.getMedicationName());
+            }
+            Medication med = medFound.get();
+            int quantity = owed;
+            if (med.getStockQuantity() < owed) {
+                if (!allowPartial) {
+                    throw new InsufficientStockException("Not enough stock for " + med.getName()
+                            + " (needed " + owed + ", available " + med.getStockQuantity() + ").");
+                }
+                quantity = med.getStockQuantity();
+            }
+            if (quantity <= 0) {
+                continue;
+            }
+            commands.add(new DispenseMedicationCommand(med, item, quantity));
+        }
+        if (commands.isEmpty()) {
+            throw new InsufficientStockException("None of the prescribed medications are in stock.");
+        }
+        List<DispenseMedicationCommand> executed = new ArrayList<>();
+        try {
+            for (DispenseMedicationCommand command : commands) {
+                command.execute();
+                executed.add(command);
+            }
+        } catch (RuntimeException e) {
+            undoAll(executed);
+            throw e;
+        }
+        PrescriptionStatus originalStatus = prescription.getStatus();
+        double totalCost = 0.0;
+        try {
+            for (DispenseMedicationCommand command : commands) {
+                Medication med = command.getMedication();
+                totalCost += command.getQuantityToDispense() * med.getUnitPrice();
+                medicationRepo.save(med);
+            }
+            boolean fullyDispensed = true;
+            for (PrescriptionItem item : prescription.getItems()) {
+                if (item.getQuantityDispensed() < item.getQuantityRequested()) {
+                    fullyDispensed = false;
+                    break;
+                }
+            }
+            prescription.setStatus(fullyDispensed ? PrescriptionStatus.DISPENSED : PrescriptionStatus.PARTIALLY_DISPENSED);
+            prescriptionRepo.save(prescription);
+        } catch (RuntimeException e) {
+            undoAll(executed);
+            prescription.setStatus(originalStatus);
+            resaveMedications(commands);
+            throw e;
+        }
+        boolean done = prescription.getStatus() == PrescriptionStatus.DISPENSED;
+        eventPublisher.publish(new HospitalEvent(EventType.PRESCRIPTION_DISPENSED, "Prescription " + prescriptionId + (done ? " dispensed." : " partially dispensed."), prescriptionId));
+        for (DispenseMedicationCommand command : commands) {
+            Medication med = command.getMedication();
+            if (med.isOutOfStock()) {
+                eventPublisher.publish(new HospitalEvent(
+                        EventType.LOW_STOCK_ALERT,
+                        med.getName() + " is out of stock.",
+                        med.getId()));
+            } else if (med.isLowStock()) {
+                eventPublisher.publish(new HospitalEvent(
+                        EventType.LOW_STOCK_ALERT,
+                        med.getName() + " is low on stock (" + med.getStockQuantity() + " left).",
+                        med.getId()));
+            }
+        }
+        return totalCost;
     }
 
-    public List<Prescription> getPendingPrescriptions() { /* TODO */ return null; }
-    public List<Medication> getLowStockMedications() { /* TODO */ return null; }
+    private void resaveMedications(List<DispenseMedicationCommand> commands) {
+        for (DispenseMedicationCommand command : commands) {
+            try {
+                medicationRepo.save(command.getMedication());
+            } catch (RuntimeException ignored) {
+
+            }
+        }
+    }
+
+    private void undoAll(List<DispenseMedicationCommand> executed) {
+        for (int i = executed.size() - 1; i >= 0; i--) {
+            executed.get(i).undo();
+        }
+    }
+
+    public List<Prescription> getPendingPrescriptions() {
+        List<Prescription> pending = new ArrayList<>();
+        for (Prescription p : prescriptionRepo.findAll()) {
+            if (p.getStatus() == PrescriptionStatus.PENDING || p.getStatus() == PrescriptionStatus.PARTIALLY_DISPENSED) {
+                pending.add(p);
+            }
+        }
+        return pending;
+    }
+
+    public List<Medication> getLowStockMedications() {
+        List<Medication> lowStock = new ArrayList<>();
+        for (Medication m : medicationRepo.findAll()) {
+            if (m.isLowStock() || m.isOutOfStock()) {
+                lowStock.add(m);
+            }
+        }
+        return lowStock;
+    }
+
     public List<Medication> getAllMedications() { return medicationRepo.findAll(); }
 }

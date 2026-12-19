@@ -1,33 +1,162 @@
 package org.careflow.hospital.service.finance;
 
+import org.careflow.hospital.exception.InvalidOperationException;
 import org.careflow.hospital.model.Invoice;
+import org.careflow.hospital.model.InvoiceItem;
+import org.careflow.hospital.model.InvoiceStatus;
 import org.careflow.hospital.observer.EventPublisher;
+import org.careflow.hospital.observer.EventType;
+import org.careflow.hospital.observer.HospitalEvent;
 import org.careflow.hospital.repository.DataRepository;
+import org.careflow.hospital.service.finance.command.RecordPaymentCommand;
 import org.careflow.hospital.service.finance.decorator.Billable;
+import org.careflow.hospital.util.IdGenerator;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 public class BillingService {
+    private static final String INVOICE_ID_PREFIX = "INV";
+    private static final double TOLERANCE = 0.005; // half a cent: avoids double rounding problems
+
     private final DataRepository<Invoice> invoiceRepo;
     private final EventPublisher eventPublisher;
 
     public BillingService(DataRepository<Invoice> invoiceRepo, EventPublisher eventPublisher) {
-        this.invoiceRepo = invoiceRepo;
-        this.eventPublisher = eventPublisher;
+        this.invoiceRepo = Objects.requireNonNull(invoiceRepo, "invoiceRepo must not be null");
+        this.eventPublisher = Objects.requireNonNull(eventPublisher, "eventPublisher must not be null");
     }
 
-    public Invoice generateInvoice(String patientId, String consultationId, Billable billableDetails, double discount) {
-        // TODO: ابني الفاتورة من billableDetails.getItems() واحفظها بحالة UNPAID[cite: 8]
-        throw new UnsupportedOperationException("Not implemented yet");
+    public Invoice generateInvoice(String patientId, String consultationId, Billable billableDetails) {
+        requireText(patientId, "Patient ID is required.");
+        requireText(consultationId, "Consultation ID is required.");
+        if (billableDetails == null) {
+            throw new InvalidOperationException("Billable details are required.");
+        }
+        String normalizedPatientId = patientId.trim();
+        String normalizedConsultationId = consultationId.trim();
+
+        List<Invoice> existing = invoiceRepo.findAll();
+        for (Invoice invoice : existing) {
+            if (normalizedConsultationId.equals(invoice.getConsultationId())) {
+                throw new InvalidOperationException(
+                        "An invoice already exists for consultation " + normalizedConsultationId + ".");
+            }
+        }
+
+        List<InvoiceItem> items = new ArrayList<>(billableDetails.getItems());
+        if (items.isEmpty()) {
+            throw new InvalidOperationException("An invoice must have at least one item.");
+        }
+        double discount = discountOf(items, billableDetails.calculateTotal());
+
+        String id = IdGenerator.nextId(INVOICE_ID_PREFIX, existing);
+        Invoice invoice = new Invoice(id, normalizedPatientId, normalizedConsultationId, items, discount);
+        if (invoice.getTotal() < TOLERANCE) {
+            invoice.setStatus(InvoiceStatus.PAID); // nothing to pay
+        }
+        invoiceRepo.save(invoice);
+        return invoice;
     }
 
-    public void addChargesToInvoice(String invoiceId, Billable extraCharges) { /* TODO: أضف تكلفة الأدوية أو التحاليل للفاتورة */ }
+    public Invoice addChargesToInvoice(String invoiceId, Billable extraCharges) {
+        if (extraCharges == null) {
+            throw new InvalidOperationException("Extra charges are required.");
+        }
+        Invoice invoice = getInvoiceById(invoiceId);
+        List<InvoiceItem> extraItems = extraCharges.getItems();
+        if (extraItems.isEmpty()) {
+            throw new InvalidOperationException("There are no charges to add.");
+        }
+
+        List<InvoiceItem> previousItems = invoice.getItems();
+        double previousDiscount = invoice.getDiscount();
+        InvoiceStatus previousStatus = invoice.getStatus();
+
+        List<InvoiceItem> updatedItems = previousItems == null ? new ArrayList<>() : new ArrayList<>(previousItems);
+        updatedItems.addAll(extraItems);
+        invoice.setItems(updatedItems);
+        invoice.setDiscount(previousDiscount + discountOf(extraItems, extraCharges.calculateTotal()));
+        invoice.setStatus(statusFor(invoice));
+        try {
+            invoiceRepo.save(invoice);
+        } catch (RuntimeException e) {
+            invoice.setItems(previousItems);
+            invoice.setDiscount(previousDiscount);
+            invoice.setStatus(previousStatus);
+            throw e;
+        }
+        return invoice;
+    }
 
     public Invoice processPayment(String invoiceId, double amount, String method) {
-        // TODO: ارفض المبالغ <= 0 أو الأكبر من المتبقي (InvalidOperationException)،
-        // حدث الحالة لـ PARTIALLY_PAID أو PAID وانشر PAYMENT_RECEIVED[cite: 8, 11]
-        throw new UnsupportedOperationException("Not implemented yet");
+        Invoice invoice = getInvoiceById(invoiceId);
+        int paymentCount = invoice.getPayments() == null ? 0 : invoice.getPayments().size();
+        String paymentId = invoice.getId() + "-PAY-" + (paymentCount + 1);
+
+        RecordPaymentCommand command = new RecordPaymentCommand(invoice, paymentId, amount, method);
+        command.execute();
+        try {
+            invoiceRepo.save(invoice);
+        } catch (RuntimeException e) {
+            command.undo();
+            throw e;
+        }
+        eventPublisher.publish(new HospitalEvent(EventType.PAYMENT_RECEIVED,
+                "Payment of " + amount + " received for invoice " + invoice.getId() + ".", invoice.getId()));
+        return invoice;
     }
 
-    public List<Invoice> getPatientInvoices(String patientId) { /* TODO */ return null; }
-    public List<Invoice> getAllInvoices() { return invoiceRepo.findAll(); }
+    public Invoice getInvoiceById(String invoiceId) {
+        requireText(invoiceId, "Invoice ID is required.");
+        return invoiceRepo.findById(invoiceId.trim())
+                .orElseThrow(() -> new InvalidOperationException("Invoice not found: " + invoiceId));
+    }
+
+    public List<Invoice> getPatientInvoices(String patientId) {
+        requireText(patientId, "Patient ID is required.");
+        String normalizedPatientId = patientId.trim();
+        List<Invoice> result = new ArrayList<>();
+        for (Invoice invoice : invoiceRepo.findAll()) {
+            if (normalizedPatientId.equals(invoice.getPatientId())) {
+                result.add(invoice);
+            }
+        }
+        result.sort(Comparator.comparing(Invoice::getCreatedAt,
+                Comparator.nullsLast(Comparator.<LocalDateTime>reverseOrder())));
+        return result;
+    }
+
+    public List<Invoice> getAllInvoices() {
+        return invoiceRepo.findAll();
+    }
+
+    // The discount is the gap between the items' sum and what the decorator chain says the total is.
+    private double discountOf(List<InvoiceItem> items, double chainTotal) {
+        double itemsTotal = 0.0;
+        for (InvoiceItem item : items) {
+            itemsTotal += item.getAmount();
+        }
+        double discount = Math.round((itemsTotal - chainTotal) * 100.0) / 100.0;
+        return Math.max(0.0, discount);
+    }
+
+    private InvoiceStatus statusFor(Invoice invoice) {
+        if (invoice.getRemainingBalance() < TOLERANCE) {
+            return InvoiceStatus.PAID;
+        }
+        if (invoice.getPaidAmount() > 0) {
+            return InvoiceStatus.PARTIALLY_PAID;
+        }
+        return InvoiceStatus.UNPAID;
+    }
+
+    private void requireText(String value, String message) {
+        if (value == null || value.isBlank()) {
+            throw new InvalidOperationException(message);
+        }
+    }
 }

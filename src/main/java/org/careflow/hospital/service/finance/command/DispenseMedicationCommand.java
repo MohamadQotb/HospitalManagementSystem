@@ -49,4 +49,11 @@ public class DispenseMedicationCommand implements HospitalCommand {
         medication.setStockQuantity(medication.getStockQuantity()+quantityToDispense);
         executed=false;
     }
+    public Medication getMedication() {
+        return medication;
+    }
+
+    public int getQuantityToDispense() {
+        return quantityToDispense;
+    }
 }
