@@ -264,7 +264,42 @@ public class MainLayoutController {
                 }
             }
         }
+        if (currentUser != null && currentUser.getRole() == Role.DOCTOR) {
+            switch (item.routeKey()) {
+                case "doctor-schedule" -> {
+                    loadView("doctor-schedule.fxml", DoctorScheduleController.class, c -> c.init(this));
+                    return;
+                }
+                case "consultation" -> {
+                    loadView("doctor-consultation.fxml", DoctorConsultationController.class, c -> c.init(this, null));
+                    return;
+                }
+                default -> {
+                    // Fall through to placeholder for Doctor dashboard / patient-history
+                }
+            }
+        }
         showPlaceholderView(item);
+    }
+
+    public void openDoctorConsultation(String appointmentId) {
+        NavItem item = navItemsByKey.get("consultation");
+        if (item != null) {
+            setActiveNavButton("consultation");
+            setPageHeader(item.label(), item.subtitle());
+        }
+        loadView("doctor-consultation.fxml", DoctorConsultationController.class,
+                c -> c.init(this, appointmentId));
+    }
+
+    public void openDoctorSchedule(String successMessage) {
+        NavItem item = navItemsByKey.get("doctor-schedule");
+        if (item != null) {
+            setActiveNavButton("doctor-schedule");
+            setPageHeader(item.label(), item.subtitle());
+        }
+        loadView("doctor-schedule.fxml", DoctorScheduleController.class,
+                c -> c.init(this, successMessage));
     }
 
     private void showPlaceholderView(NavItem item) {

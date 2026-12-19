@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "INV-1001",
+    "patientId": "P-1001",
+    "consultationId": "CON-1001",
+    "createdAt": "2026-12-19T23:09:08.785233600",
+    "items": [
+      {
+        "description": "Consultation - Dr. Karim Emad",
+        "quantity": 1,
+        "unitPrice": 100.0
+      },
+      {
+        "description": "Lab Test: BCB",
+        "quantity": 1,
+        "unitPrice": 100.0
+      }
+    ],
+    "discount": 0.0,
+    "paidAmount": 0.0,
+    "status": "UNPAID",
+    "payments": []
+  }
+]

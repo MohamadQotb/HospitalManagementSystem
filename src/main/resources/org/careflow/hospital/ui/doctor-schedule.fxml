@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.careflow.hospital.ui.controller.DoctorScheduleController"
+           maxHeight="Infinity"
+           maxWidth="Infinity">
+
+    <!-- Empty state when DOCTOR user has no linked Doctor profile -->
+    <VBox fx:id="missingProfilePane"
+          spacing="14"
+          alignment="CENTER"
+          styleClass="placeholder-card"
+          maxWidth="540"
+          visible="false"
+          managed="false">
+        <StackPane styleClass="placeholder-icon-box">
+            <Label text="DR" styleClass="placeholder-icon-text"/>
+        </StackPane>
+        <Label text="DOCTOR PROFILE NOT LINKED" styleClass="badge,badge-warning"/>
+        <Label text="No Doctor Profile Found" styleClass="page-title"/>
+        <Label fx:id="missingProfileMessageLabel"
+               text="Your user account is not linked to an active Doctor profile. Please contact an administrator to link your account before viewing schedules or starting consultations."
+               styleClass="login-subheading"
+               wrapText="true"/>
+    </VBox>
+
+    <!-- Main Schedule & Live Queue workspace -->
+    <VBox fx:id="mainContentPane"
+          spacing="16"
+          maxHeight="Infinity"
+          maxWidth="Infinity">
+
+        <!-- Feedback Banner -->
+        <Label fx:id="statusBannerLabel"
+               visible="false"
+               managed="false"
+               wrapText="true"
+               maxWidth="Infinity"/>
+
+        <!-- Doctor Summary + Date Toolbar -->
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="card-compact">
+            <VBox spacing="2">
+                <Label fx:id="doctorNameLabel" text="Doctor Schedule" styleClass="card-title"/>
+                <Label fx:id="doctorMetaLabel" text="" styleClass="muted-text"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Date:" styleClass="field-label"/>
+            <DatePicker fx:id="datePicker" prefWidth="155"/>
+            <Button fx:id="todayButton"
+                    text="Today"
+                    onAction="#handleToday"
+                    styleClass="btn-ghost"/>
+            <Button fx:id="refreshButton"
+                    text="Refresh"
+                    onAction="#handleRefresh"
+                    styleClass="btn-secondary"/>
+        </HBox>
+
+        <!-- Compact KPI Strip -->
+        <HBox spacing="12">
+            <VBox spacing="2" styleClass="card-compact,kpi-card,kpi-accent-blue" HBox.hgrow="ALWAYS">
+                <Label text="SCHEDULED" styleClass="kpi-label"/>
+                <Label fx:id="scheduledCountLabel" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card-compact,kpi-card,kpi-accent-amber" HBox.hgrow="ALWAYS">
+                <Label text="WAITING / QUEUED" styleClass="kpi-label"/>
+                <Label fx:id="waitingCountLabel" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card-compact,kpi-card,kpi-accent-teal" HBox.hgrow="ALWAYS">
+                <Label text="IN PROGRESS" styleClass="kpi-label"/>
+                <Label fx:id="inProgressCountLabel" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card-compact,kpi-card,kpi-accent-green" HBox.hgrow="ALWAYS">
+                <Label text="COMPLETED" styleClass="kpi-label"/>
+                <Label fx:id="completedCountLabel" text="0" styleClass="kpi-value"/>
+            </VBox>
+        </HBox>
+
+        <!-- Split View: Appointments Table (Left) + Live Active Queue (Right) -->
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Appointments Card -->
+            <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Appointments" styleClass="card-title"/>
+                    <Label fx:id="appointmentCountLabel" text="0 appointments" styleClass="muted-text"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="scheduleDateLabel" text="" styleClass="muted-text"/>
+                </HBox>
+
+                <TableView fx:id="appointmentsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="aptTimeCol" text="Time" prefWidth="85" minWidth="75"/>
+                        <TableColumn fx:id="aptPatientCol" text="Patient" prefWidth="175" minWidth="130"/>
+                        <TableColumn fx:id="aptStatusCol" text="Status" prefWidth="130" minWidth="110"/>
+                        <TableColumn fx:id="aptNotesCol" text="Notes" prefWidth="175" minWidth="120"/>
+                        <TableColumn fx:id="aptActionCol" text="Action" prefWidth="165" minWidth="145"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Live Active Queue Card -->
+            <VBox spacing="10" styleClass="card" prefWidth="390" minWidth="340" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Live Active Queue" styleClass="card-title"/>
+                    <Label fx:id="queueCountLabel" text="0 active" styleClass="badge,badge-teal"/>
+                </HBox>
+                <Label text="Auto-updates when patients check in, are called, or enter consultation."
+                       styleClass="muted-text"
+                       wrapText="true"/>
+
+                <TableView fx:id="queueTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="queueTokenCol" text="Token" prefWidth="72" minWidth="65"/>
+                        <TableColumn fx:id="queuePatientCol" text="Patient" prefWidth="125" minWidth="100"/>
+                        <TableColumn fx:id="queuePriorityCol" text="Priority" prefWidth="82" minWidth="72"/>
+                        <TableColumn fx:id="queueStatusCol" text="Status" prefWidth="108" minWidth="92"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </HBox>
+    </VBox>
+</StackPane>

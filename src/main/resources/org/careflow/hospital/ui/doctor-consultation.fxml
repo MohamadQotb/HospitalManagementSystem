@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.careflow.hospital.ui.controller.DoctorConsultationController"
+           maxHeight="Infinity"
+           maxWidth="Infinity">
+
+    <!-- Empty state when opened without an active appointment or missing doctor profile -->
+    <VBox fx:id="emptyStatePane"
+          spacing="14"
+          alignment="CENTER"
+          styleClass="placeholder-card"
+          maxWidth="580"
+          visible="false"
+          managed="false">
+        <StackPane styleClass="placeholder-icon-box">
+            <Label text="CW" styleClass="placeholder-icon-text"/>
+        </StackPane>
+        <Label fx:id="emptyStateBadgeLabel" text="NO ACTIVE VISIT" styleClass="badge,badge-teal"/>
+        <Label fx:id="emptyStateTitleLabel" text="Select an Active Consultation" styleClass="page-title"/>
+        <Label fx:id="emptyStateMessageLabel"
+               text="Start a visit from My Schedule for a checked-in patient, or pick an in-progress appointment below."
+               styleClass="login-subheading"
+               wrapText="true"/>
+
+        <VBox fx:id="activePickerBox" spacing="10" alignment="CENTER" maxWidth="460" visible="false" managed="false">
+            <ComboBox fx:id="activeAppointmentCombo" maxWidth="Infinity" prefHeight="38"/>
+            <Button text="Open Selected Consultation"
+                    onAction="#handleOpenSelectedActive"
+                    styleClass="btn-primary"/>
+        </VBox>
+
+        <Button fx:id="emptyBackButton"
+                text="Go to My Schedule"
+                onAction="#handleBackToSchedule"
+                styleClass="btn-secondary"/>
+    </VBox>
+
+    <!-- Main Consultation Workspace -->
+    <VBox fx:id="workspacePane"
+          spacing="12"
+          maxHeight="Infinity"
+          maxWidth="Infinity">
+
+        <!-- Top Patient Summary Card -->
+        <VBox spacing="10" styleClass="card-compact">
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label fx:id="patientNameLabel" text="Patient Name" styleClass="section-title"/>
+                        <Label fx:id="patientIdBadge" text="PAT" styleClass="badge,badge-teal"/>
+                        <Label fx:id="visitStatusBadge" text="In Progress" styleClass="badge,status-in-progress"/>
+                    </HBox>
+                    <Label fx:id="patientMetaLabel" text="" styleClass="muted-text" wrapText="true"/>
+                </VBox>
+                <VBox spacing="2" alignment="CENTER_RIGHT">
+                    <Label text="APPOINTMENT" styleClass="kpi-label"/>
+                    <Label fx:id="appointmentMetaLabel" text="" styleClass="field-label"/>
+                </VBox>
+                <Button text="Back to Schedule"
+                        onAction="#handleBackToSchedule"
+                        styleClass="btn-secondary,btn-sm"/>
+            </HBox>
+
+            <!-- Prominent Allergy Warning Banner -->
+            <Label fx:id="allergyBannerLabel"
+                   visible="false"
+                   managed="false"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="banner-error"/>
+        </VBox>
+
+        <!-- Inline Error / Validation Banner -->
+        <Label fx:id="errorBannerLabel"
+               visible="false"
+               managed="false"
+               wrapText="true"
+               maxWidth="Infinity"/>
+
+        <!-- Center Split: Tabbed Visit Form (Left) + Medical History Side Panel (Right) -->
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+
+            <!-- Left / Main TabPane -->
+            <TabPane fx:id="workspaceTabs"
+                     tabClosingPolicy="UNAVAILABLE"
+                     HBox.hgrow="ALWAYS"
+                     styleClass="card-compact">
+
+                <!-- Tab 1: Current Visit & Vitals -->
+                <Tab text="Current Visit">
+                    <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                        <VBox spacing="14" style="-fx-padding: 14 6 10 2;">
+
+                            <!-- Vital Signs Card -->
+                            <VBox spacing="10">
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Vital Signs" styleClass="card-title"/>
+                                    <Label text="(Optional — fill all 4 fields if recording vitals)" styleClass="muted-text"/>
+                                </HBox>
+                                <GridPane hgap="12" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="25"/>
+                                        <ColumnConstraints percentWidth="25"/>
+                                        <ColumnConstraints percentWidth="25"/>
+                                        <ColumnConstraints percentWidth="25"/>
+                                    </columnConstraints>
+
+                                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                        <Label text="Blood Pressure" styleClass="field-label"/>
+                                        <TextField fx:id="bloodPressureField" promptText="e.g. 120/80"/>
+                                    </VBox>
+                                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                        <Label text="Heart Rate (bpm)" styleClass="field-label"/>
+                                        <TextField fx:id="heartRateField" promptText="e.g. 72"/>
+                                    </VBox>
+                                    <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                        <Label text="Temperature (°C)" styleClass="field-label"/>
+                                        <TextField fx:id="temperatureField" promptText="e.g. 36.8"/>
+                                    </VBox>
+                                    <VBox spacing="4" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                        <Label text="Oxygen Sat. (%)" styleClass="field-label"/>
+                                        <TextField fx:id="oxygenSaturationField" promptText="e.g. 98"/>
+                                    </VBox>
+                                </GridPane>
+                            </VBox>
+
+                            <Region styleClass="divider-line"/>
+
+                            <!-- Symptoms / Chief Complaint -->
+                            <VBox spacing="4">
+                                <Label text="Chief Complaint / Symptoms" styleClass="field-label"/>
+                                <TextArea fx:id="symptomsArea"
+                                          promptText="Describe patient's presenting symptoms, onset, and severity..."
+                                          prefRowCount="3"
+                                          wrapText="true"/>
+                            </VBox>
+
+                            <!-- Diagnosis (Required) -->
+                            <VBox spacing="4">
+                                <Label text="Diagnosis *" styleClass="field-label"/>
+                                <TextField fx:id="diagnosisField"
+                                           promptText="Primary diagnosis (required to complete visit)"/>
+                            </VBox>
+
+                            <!-- Clinical Notes -->
+                            <VBox spacing="4">
+                                <Label text="Clinical Notes" styleClass="field-label"/>
+                                <TextArea fx:id="clinicalNotesArea"
+                                          promptText="Examination findings, treatment plan, follow-up instructions..."
+                                          prefRowCount="4"
+                                          wrapText="true"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- Tab 2: Lab Tests Picker -->
+                <Tab text="Lab Tests">
+                    <VBox spacing="12" style="-fx-padding: 14 4 6 2;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Select Lab &amp; Diagnostic Tests" styleClass="card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Lab Subtotal:" styleClass="field-label"/>
+                            <Label fx:id="labSubtotalLabel" text="0.00" styleClass="badge,badge-teal"/>
+                        </HBox>
+
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="content-scroll">
+                            <VBox spacing="12">
+                                <VBox fx:id="catalogTestsContainer" spacing="8"/>
+
+                                <Region styleClass="divider-line"/>
+
+                                <!-- Custom Lab Test Section -->
+                                <VBox spacing="8">
+                                    <Label text="Add Custom Test" styleClass="field-label"/>
+                                    <HBox spacing="8" alignment="CENTER_LEFT">
+                                        <TextField fx:id="customTestNameField"
+                                                   promptText="Test name (e.g. Vitamin D Panel)"
+                                                   HBox.hgrow="ALWAYS"/>
+                                        <TextField fx:id="customTestPriceField"
+                                                   promptText="Price"
+                                                   prefWidth="110"/>
+                                        <Button text="Add Test"
+                                                onAction="#handleAddCustomTest"
+                                                styleClass="btn-secondary,btn-sm"/>
+                                    </HBox>
+                                    <VBox fx:id="customTestsContainer" spacing="6"/>
+                                </VBox>
+                            </VBox>
+                        </ScrollPane>
+                    </VBox>
+                </Tab>
+
+                <!-- Tab 3: Prescription Builder -->
+                <Tab text="Prescription">
+                    <VBox spacing="12" style="-fx-padding: 14 4 6 2;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Prescription Builder" styleClass="card-title"/>
+                            <Label fx:id="rxCountBadge" text="0 items" styleClass="badge,badge-info"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="selectedMedStockBadge" text="" visible="false" managed="false"/>
+                        </HBox>
+
+                        <!-- Medication Form -->
+                        <GridPane hgap="10" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="40"/>
+                                <ColumnConstraints percentWidth="20"/>
+                                <ColumnConstraints percentWidth="20"/>
+                                <ColumnConstraints percentWidth="10"/>
+                                <ColumnConstraints percentWidth="10"/>
+                            </columnConstraints>
+
+                            <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="Medication *" styleClass="field-label"/>
+                                <ComboBox fx:id="medicationCombo" maxWidth="Infinity" promptText="Select medication..."/>
+                            </VBox>
+                            <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="Dosage *" styleClass="field-label"/>
+                                <TextField fx:id="dosageField" promptText="e.g. 500 mg"/>
+                            </VBox>
+                            <VBox spacing="3" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label text="Frequency *" styleClass="field-label"/>
+                                <TextField fx:id="frequencyField" promptText="e.g. 2x daily"/>
+                            </VBox>
+                            <VBox spacing="3" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                <Label text="Days *" styleClass="field-label"/>
+                                <TextField fx:id="durationField" promptText="7"/>
+                            </VBox>
+                            <VBox spacing="3" GridPane.columnIndex="4" GridPane.rowIndex="0">
+                                <Label text="Qty *" styleClass="field-label"/>
+                                <TextField fx:id="quantityField" promptText="14"/>
+                            </VBox>
+                        </GridPane>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="instructionsField"
+                                       promptText="Instructions (optional, e.g. Take after meals)"
+                                       HBox.hgrow="ALWAYS"/>
+                            <Button text="Add Medication"
+                                    onAction="#handleAddPrescriptionItem"
+                                    styleClass="btn-primary,btn-sm"/>
+                        </HBox>
+
+                        <TableView fx:id="rxTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="rxMedCol" text="Medication" prefWidth="150" minWidth="120"/>
+                                <TableColumn fx:id="rxDosageCol" text="Dosage" prefWidth="90" minWidth="75"/>
+                                <TableColumn fx:id="rxFreqCol" text="Frequency" prefWidth="105" minWidth="85"/>
+                                <TableColumn fx:id="rxDaysCol" text="Days" prefWidth="58" minWidth="50"/>
+                                <TableColumn fx:id="rxQtyCol" text="Qty" prefWidth="55" minWidth="48"/>
+                                <TableColumn fx:id="rxInstructionsCol" text="Instructions" prefWidth="135" minWidth="100"/>
+                                <TableColumn fx:id="rxActionCol" text="" prefWidth="80" minWidth="70"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </TabPane>
+
+            <!-- Right Side Panel: Medical History -->
+            <VBox spacing="10" styleClass="card-compact" prefWidth="345" minWidth="300">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Medical History" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="historyCountBadge" text="0 visits" styleClass="badge,badge-muted"/>
+                </HBox>
+                <Label text="Past consultations (newest first)" styleClass="muted-text"/>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="content-scroll">
+                    <VBox fx:id="historyContainer" spacing="10"/>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+
+        <!-- Footer Totals & Complete Button -->
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="card-compact">
+            <HBox spacing="18" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                <VBox spacing="1">
+                    <Label text="CONSULTATION FEE" styleClass="kpi-label"/>
+                    <Label fx:id="footerFeeLabel" text="0.00" styleClass="field-label"/>
+                </VBox>
+                <VBox spacing="1">
+                    <Label text="LAB TESTS" styleClass="kpi-label"/>
+                    <Label fx:id="footerLabLabel" text="0.00" styleClass="field-label"/>
+                </VBox>
+                <VBox spacing="1">
+                    <Label text="PRESCRIPTION" styleClass="kpi-label"/>
+                    <Label fx:id="footerRxLabel" text="0 items" styleClass="field-label"/>
+                </VBox>
+                <Region minWidth="1" maxWidth="1" prefHeight="30" styleClass="divider-line"/>
+                <VBox spacing="1">
+                    <Label text="EST. INVOICE TOTAL" styleClass="kpi-label"/>
+                    <Label fx:id="footerTotalLabel" text="0.00" styleClass="section-title"/>
+                </VBox>
+            </HBox>
+
+            <Button fx:id="completeButton"
+                    text="Complete &amp; Save Visit"
+                    onAction="#handleCompleteVisit"
+                    styleClass="btn-primary,btn-lg"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "CON-1001",
+    "appointmentId": "APT-1001",
+    "patientId": "P-1001",
+    "doctorId": "DOC-1001",
+    "consultationDate": "2026-12-19T23:09:08.772822700",
+    "symptoms": "die",
+    "vitalSigns": {
+      "bloodPressure": "220/110",
+      "heartRate": 150,
+      "temperature": 40.0,
+      "oxygenSaturation": 90
+    },
+    "diagnosis": "die",
+    "clinicalNotes": "",
+    "requestedTests": [
+      "BCB"
+    ]
+  }
+]

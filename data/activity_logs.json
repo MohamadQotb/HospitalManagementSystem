@@ -22,5 +22,35 @@
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-001. [Ref: QUE-1001]",
     "timestamp": "2026-12-19T22:56:40.755214800"
+  },
+  {
+    "id": "LOG-1005",
+    "eventType": "APPOINTMENT_UPDATED",
+    "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1001]",
+    "timestamp": "2026-12-19T23:06:41.820341400"
+  },
+  {
+    "id": "LOG-1006",
+    "eventType": "QUEUE_UPDATED",
+    "description": "Patient with token A-001 started consultation. [Ref: QUE-1001]",
+    "timestamp": "2026-12-19T23:06:41.824855700"
+  },
+  {
+    "id": "LOG-1007",
+    "eventType": "CONSULTATION_COMPLETED",
+    "description": "Consultation completed for patient P-1001. [Ref: CON-1001]",
+    "timestamp": "2026-12-19T23:09:08.775822100"
+  },
+  {
+    "id": "LOG-1008",
+    "eventType": "APPOINTMENT_UPDATED",
+    "description": "Appointment status changed to COMPLETED. [Ref: APT-1001]",
+    "timestamp": "2026-12-19T23:09:08.778824"
+  },
+  {
+    "id": "LOG-1009",
+    "eventType": "QUEUE_UPDATED",
+    "description": "Patient with token A-001 completed consultation. [Ref: QUE-1001]",
+    "timestamp": "2026-12-19T23:09:08.782225200"
   }
 ]
