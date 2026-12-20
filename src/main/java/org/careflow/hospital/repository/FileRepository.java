@@ -22,20 +22,18 @@ public class FileRepository<T extends Identifiable> implements DataRepository<T>
     private final Path filePath;
     private final Type listType;
     private final Gson gson;
-    private final List<T> cache; // نسخة في الميموري لسرعة القراءة والبحث
+    private final List<T> cache;
 
     public FileRepository(String filePath, Class<T> clazz) {
         this.filePath = Path.of(filePath);
-        // بناء نوع List<T> ديناميكياً لتجنب مشكلة Type Erasure
         this.listType = TypeToken.getParameterized(List.class, clazz).getType();
         this.gson = createGson();
         this.cache = loadFromFile();
     }
 
-    // إعداد Gson لدعم تواريخ الجافا الحديثة (LocalDate, LocalTime, LocalDateTime)
     private Gson createGson() {
         return new GsonBuilder()
-                .setPrettyPrinting() // يخلي شكل ملف الـ JSON منسق ومقروء
+                .setPrettyPrinting()
                 .registerTypeAdapter(LocalDate.class,
                         (JsonSerializer<LocalDate>) (src, type, ctx) -> new JsonPrimitive(src.toString()))
                 .registerTypeAdapter(LocalDate.class,
@@ -56,7 +54,7 @@ public class FileRepository<T extends Identifiable> implements DataRepository<T>
         if (entity == null || entity.getId() == null) {
             throw new IllegalArgumentException("Entity and its ID cannot be null");
         }
-        // لو العنصر موجود قبل كده بنحدثه، ولو جديد بنضيفه
+
         cache.removeIf(item -> item.getId().equals(entity.getId()));
         cache.add(entity);
         persistToFile();
@@ -71,7 +69,7 @@ public class FileRepository<T extends Identifiable> implements DataRepository<T>
 
     @Override
     public synchronized List<T> findAll() {
-        // بنرجع نسخة جديدة عشان محدش يعدل في الليستة من بره من غير ما يعمل save
+
         return new ArrayList<>(cache);
     }
 
@@ -84,7 +82,6 @@ public class FileRepository<T extends Identifiable> implements DataRepository<T>
         return removed;
     }
 
-    // قراءة البيانات من الملف عند تشغيل البرنامج
     private List<T> loadFromFile() {
         try {
             if (Files.notExists(filePath)) {
@@ -100,26 +97,23 @@ public class FileRepository<T extends Identifiable> implements DataRepository<T>
                 return loaded != null ? new ArrayList<>(loaded) : new ArrayList<>();
             }
         } catch (IOException | JsonParseException e) {
-            // يغطي Scenario 2 لو الملف بايظ أو مش مقروء
+
             throw new DataPersistenceException("Failed to load data from file: " + filePath, e);
         }
     }
 
-    // الحفظ الآمن (Atomic Save) لضمان عدم تلف الملف الأصلي لو حصل Error أثناء الكتابة
     private void persistToFile() {
         try {
             if (filePath.getParent() != null) {
                 Files.createDirectories(filePath.getParent());
             }
-            // 1. بنحول الداتا لنص JSON في الميموري الأول
+
             String json = gson.toJson(cache, listType);
 
-            // 2. بنكتب في ملف مؤقت .tmp
             Path tempFile = Path.of(filePath.toString() + ".tmp");
             Files.writeString(tempFile, json, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 
-            // 3. بننقل الملف المؤقت مكان الأصلي في خطوة واحدة آمنة
             Files.move(tempFile, filePath, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new DataPersistenceException("Failed to save data to file: " + filePath, e);

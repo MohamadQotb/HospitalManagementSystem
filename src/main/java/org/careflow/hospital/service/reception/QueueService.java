@@ -12,9 +12,7 @@ import org.careflow.hospital.service.reception.strategy.QueueOrderingStrategy;
 import org.careflow.hospital.util.IdGenerator;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -29,7 +27,7 @@ public class QueueService {
     private QueueOrderingStrategy orderingStrategy;
 
     public QueueService(DataRepository<QueueEntry> queueRepo, EventPublisher eventPublisher,
-                        QueueOrderingStrategy initialStrategy) {
+            QueueOrderingStrategy initialStrategy) {
         this.queueRepo = Objects.requireNonNull(queueRepo, "queueRepo must not be null");
         this.eventPublisher = Objects.requireNonNull(eventPublisher, "eventPublisher must not be null");
         this.orderingStrategy = Objects.requireNonNull(initialStrategy, "initialStrategy must not be null");
@@ -60,7 +58,8 @@ public class QueueService {
         List<QueueEntry> entries = queueRepo.findAll();
         String id = IdGenerator.nextId(QUEUE_ID_PREFIX, entries);
         String token = nextToken(entries);
-        QueueEntry entry = new QueueEntry(id, normalizedAppointmentId, normalizedPatientId, normalizedDoctorId, token, priority);
+        QueueEntry entry = new QueueEntry(id, normalizedAppointmentId, normalizedPatientId, normalizedDoctorId, token,
+                priority);
         queueRepo.save(entry);
         eventPublisher.publish(new HospitalEvent(EventType.QUEUE_UPDATED,
                 "Patient checked into the queue with token " + token + ".", entry.getId()));

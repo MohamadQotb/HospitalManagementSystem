@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareFlow Smart Hospital Management System — Final Project Report</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --slate-800: #1E293B;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --tint: #F8FAFC;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --amber-soft: #FFFBEB;
+      --amber-border: #F59E0B;
+      --red-soft: #FEF2F2;
+      --red-border: #DC2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 14mm 13mm 15mm 13mm;
+    }
+
+    @page cover_page {
+      size: A4 portrait;
+      margin: 12mm 13mm;
+    }
+
+    @page landscape_page {
+      size: A4 landscape;
+      margin: 8mm 10mm 9mm 10mm;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    /* Screen preview comfort */
+    @media screen {
+      body {
+        background: #E2E8F0;
+        padding: 24px 0 48px;
+      }
+      .report-container {
+        max-width: 210mm;
+        margin: 0 auto;
+        background: #FFFFFF;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+        padding: 14mm 13mm;
+      }
+      .landscape-section {
+        max-width: 297mm;
+        margin: 18px auto;
+        background: #FFFFFF;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+        padding: 10mm;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .report-container, .landscape-section {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Page Break Controls */
+    .cover-page {
+      page: cover_page;
+      break-after: page;
+      page-break-after: always;
+      min-height: 268mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .landscape-diagram {
+      page: landscape_page;
+      break-before: page;
+      page-break-before: always;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--navy);
+      break-after: avoid;
+      page-break-after: avoid;
+      margin-top: 0;
+    }
+
+    h1.section-title {
+      font-size: 16pt;
+      font-weight: 700;
+      border-bottom: 2.5px solid var(--teal);
+      padding-bottom: 5px;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    h1.section-title .sec-num {
+      color: var(--teal);
+      font-family: 'Consolas', monospace;
+      font-size: 14pt;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 7px;
+      padding-left: 8px;
+      border-left: 3.5px solid var(--teal);
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin: 12px 0 5px;
+    }
+
+    p {
+      margin: 0 0 8px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.8pt;
+      background: var(--tint);
+      border: 1px solid var(--slate-200);
+      border-radius: 3px;
+      padding: 0.5px 4px;
+      color: var(--navy);
+    }
+
+    pre {
+      background: var(--navy);
+      color: #E2E8F0;
+      border-left: 4px solid var(--teal);
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    pre .kw { color: #5EEAD4; font-weight: 600; }
+    pre .ty { color: #93C5FD; }
+    pre .cm { color: #94A3B8; font-style: italic; }
+    pre .st { color: #FDE68A; }
+
+    /* Cover Styling */
+    .cover-header {
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .cover-uni {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .cover-uni span {
+      display: block;
+      font-weight: 400;
+      color: var(--slate-600);
+      font-size: 9.5pt;
+    }
+
+    .cover-course {
+      text-align: right;
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: var(--teal-dark);
+      line-height: 1.4;
+    }
+
+    .cover-hero {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 26px 28px;
+      border-bottom: 6px solid var(--teal);
+      margin: 18px 0;
+    }
+
+    .cover-hero .eyebrow {
+      font-family: 'Consolas', monospace;
+      font-size: 9pt;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 8px;
+    }
+
+    .cover-hero h1 {
+      color: #FFFFFF;
+      font-size: 24pt;
+      line-height: 1.18;
+      margin: 0 0 10px;
+    }
+
+    .cover-hero p {
+      color: #CBD5E1;
+      font-size: 10.5pt;
+      margin: 0;
+      text-align: left;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .metric-card {
+      background: var(--tint);
+      border: 1px solid var(--slate-300);
+      border-top: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .metric-lbl {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-top: 3px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 700;
+      border: 1px solid var(--navy);
+    }
+
+    td {
+      padding: 6.5px 9px;
+      border: 1px solid var(--slate-300);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--tint);
+    }
+
+    .table-caption {
+      font-size: 8.7pt;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin: 10px 0 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-block;
+      font-family: 'Consolas', monospace;
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+    }
+
+    .badge-navy {
+      background: #E2E8F0;
+      color: var(--navy);
+      border-color: var(--slate-300);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .callout {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: #FDE68A;
+      border-left-color: var(--amber-border);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    /* TOC */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 8px;
+      border-bottom: 1px dotted var(--slate-300);
+      font-size: 10pt;
+    }
+
+    .toc-item a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .toc-item .toc-sub {
+      font-size: 8.6pt;
+      color: var(--slate-600);
+      font-weight: 400;
+    }
+
+    /* Pattern Cards */
+    .pattern-card {
+      border: 1px solid var(--slate-300);
+      border-top: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pattern-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pattern-hdr h3 {
+      margin: 0;
+      font-size: 10.8pt;
+      color: var(--navy);
+    }
+
+    /* UML Landscape Figure Layout */
+    .uml-page-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--teal);
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+
+    .uml-page-hdr h3 {
+      margin: 0;
+      font-size: 12pt;
+      color: var(--navy);
+    }
+
+    .uml-page-hdr .uml-tag {
+      font-family: 'Consolas', monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .uml-img-wrap {
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      padding: 4px;
+    }
+
+    .uml-img-wrap img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 150mm;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .uml-caption {
+      margin-top: 6px;
+      font-size: 8.8pt;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    .uml-caption strong {
+      color: var(--navy);
+    }
+
+    /* GUI Screenshot Figure Layout */
+    .screenshot-figure {
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 10px 0 14px;
+      background: var(--tint);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .screenshot-figure img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 106mm;
+      width: auto;
+      height: auto;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #FFFFFF;
+    }
+
+    .screenshot-caption {
+      margin-top: 7px;
+      font-size: 8.8pt;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    .screenshot-caption strong {
+      color: var(--navy);
+    }
+
+    .cover-footer {
+      border-top: 1.5px solid var(--slate-300);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.8pt;
+      color: var(--slate-600);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-container">
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover-page">
+    <div>
+      <div class="cover-header">
+        <div class="cover-uni">
+          Alexandria University — Faculty of Engineering
+          <span>Computer and Communications Engineering (Specialized Scientific Programs)</span>
+          <span>Term 5 • December 2026</span>
+        </div>
+        <div class="cover-course">
+          Programming II — Final Project<br />
+          Fall 2026<br />
+          <span style="font-weight:400; color:#475569;">Instructors: Dr. Mervat Mikhail &amp; Dr. Ahmed Elsayed</span>
+        </div>
+      </div>
+
+      <div class="cover-hero">
+        <div class="eyebrow">Final Technical Report &amp; Architecture Documentation</div>
+        <h1>CareFlow Smart Hospital Management System</h1>
+        <p>
+          A modular, role-based JavaFX 21 desktop application engineered with layered OOP architecture,
+          eight Gang-of-Four &amp; enterprise design patterns, compensating multi-service transactions,
+          and atomic JSON file persistence (<code>org.careflow.hospital</code>).
+        </p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">93</div>
+          <div class="metric-lbl">Java Source Files</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">17</div>
+          <div class="metric-lbl">Exported Packages</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">15</div>
+          <div class="metric-lbl">JavaFX Controllers</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">11</div>
+          <div class="metric-lbl">JSON Data Stores</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">8</div>
+          <div class="metric-lbl">Design Patterns</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">12</div>
+          <div class="metric-lbl">UML Diagrams</div>
+        </div>
+      </div>
+
+      <div class="table-caption">Project Team Roster &amp; Primary Module Ownership</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Student Name</th>
+            <th style="width: 14%;">Student ID</th>
+            <th style="width: 24%;">Primary Packages</th>
+            <th style="width: 32%;">Core Responsibilities &amp; Patterns</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mohamad Mostafa Kotb</strong></td>
+            <td><code>10009</code></td>
+            <td><code>service.auth</code>, <code>facade</code></td>
+            <td>Authentication, RBAC, User/Doctor/Department management, ActivityLogService, <code>HospitalFacade</code> orchestration &amp; rollbacks</td>
+          </tr>
+          <tr>
+            <td><strong>Mohamed Yasser Mohamed</strong></td>
+            <td><code>10014</code></td>
+            <td><code>service.clinical</code>, <code>observer</code></td>
+            <td><code>ClinicalService</code>, <code>ConsultationBuilder</code> (Builder), <code>EventPublisher</code> / <code>HospitalEventListener</code> (Observer)</td>
+          </tr>
+          <tr>
+            <td><strong>Karim Emad Adel</strong></td>
+            <td><code>9963</code></td>
+            <td><code>service.reception</code></td>
+            <td><code>PatientService</code>, <code>AppointmentService</code> (State pattern), <code>QueueService</code> (Strategy pattern)</td>
+          </tr>
+          <tr>
+            <td><strong>Adham Ashraf Ahmed</strong></td>
+            <td><code>9826</code></td>
+            <td><code>service.finance</code></td>
+            <td><code>PharmacyService</code>, <code>BillingService</code>, <code>ReportService</code>, Command pattern (undoable stock/payment), Decorator billing chain</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-top: 10px;">
+        <div class="callout-title">Collaborative Deliverables</div>
+        <p style="margin: 0; font-size: 9pt;">
+          The JavaFX 21 presentation layer (<code>ui.controller</code>, <code>ui.util</code>, 15 FXML layouts, <code>styles.css</code>),
+          domain modeling, persistence wiring, and the 12-diagram UML documentation suite were developed collaboratively across all four team members.
+        </p>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div><strong>Module:</strong> <code>org.careflow.hospital</code> (Java 25 / JavaFX 21.0.6 / Gson 2.15.0)</div>
+      <div><strong>Submission Date:</strong> December 2026 (Week 14)</div>
+    </div>
+  </section>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <section>
+    <h1 class="section-title"><span class="sec-num">00</span> Table of Contents</h1>
+    <ul class="toc-list">
+      <li class="toc-item"><a href="#sec1">1. Executive Summary, Problem Statement &amp; Team Work Distribution</a><span class="toc-sub">Objectives • Scope • Detailed Contributions</span></li>
+      <li class="toc-item"><a href="#sec2">2. System Requirements &amp; Role-Based Access Control (RBAC) Matrix</a><span class="toc-sub">5 Roles • Navigation • Guard Enforcement</span></li>
+      <li class="toc-item"><a href="#sec3">3. Layered Architecture, Package Organization &amp; SOLID / OOP Principles</a><span class="toc-sub">6 Tiers • 17 Packages • SOLID in Code</span></li>
+      <li class="toc-item"><a href="#sec4">4. Core Business Rules, Invariants, Exception Handling &amp; Resilience</a><span class="toc-sub">Guards • Rollbacks • Scenarios 1 &amp; 2</span></li>
+      <li class="toc-item"><a href="#sec5">5. Design Patterns Implemented &amp; Tradeoff Justifications</a><span class="toc-sub">8 Patterns (0 Singleton) • Real Code Excerpts</span></li>
+      <li class="toc-item"><a href="#sec6">6. Persistence Layer, Seed Data Integrity &amp; Verification Strategy</a><span class="toc-sub">Atomic FileRepository • DevDataSeeder • 11 JSON Stores</span></li>
+      <li class="toc-item"><a href="#sec7">7. Complete UML Documentation (12 Landscape Figures)</a><span class="toc-sub">Use Case • Package • 3 Class • 3 Seq • Activity • 2 State • Object</span></li>
+      <li class="toc-item"><a href="#sec8">8. Application GUI Walkthrough (11 Verified Screenshots)</a><span class="toc-sub">Admin • Reception • Doctor • Pharmacy • Billing</span></li>
+      <li class="toc-item"><a href="#sec9">9. Engineering Challenges, Verified Implementation Notes &amp; Future Work</a><span class="toc-sub">Discrepancies • Packaging Note • Roadmap</span></li>
+      <li class="toc-item"><a href="#sec10">10. Setup, Build &amp; Run Instructions</a><span class="toc-sub">Maven / JavaFX 21 • Demo Accounts</span></li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <section id="sec1" class="page-break">
+    <h1 class="section-title"><span class="sec-num">01</span> Executive Summary, Problem Statement &amp; Team Work Distribution</h1>
+
+    <h2>1.1 Problem Statement &amp; Project Overview</h2>
+    <p>
+      Daily hospital operations span tightly coupled workflows across reception desks, clinical examination rooms, pharmacy counters,
+      accounting offices, and administrative oversight. Paper-based or loosely structured systems frequently suffer from double-booked
+      doctor time slots, premature consultation starts for uncalled patients, uncoordinated stock deductions during partial prescription
+      fulfillment, and stale invoice totals when medications are dispensed after an initial visit bill has already been paid.
+    </p>
+    <p>
+      <strong>CareFlow Smart Hospital Management System</strong> addresses these challenges as a desktop Java 25 / JavaFX 21 application
+      designed around strict object-oriented separation of concerns. Every domain workflow is coordinated through a unified
+      <code>HospitalFacade</code> backed by 11 domain services, generic JSON repositories with atomic disk persistence, and an
+      Observer-driven audit and live-UI refresh bus.
+    </p>
+
+    <h2>1.2 Core Engineering Objectives</h2>
+    <ul>
+      <li><strong>Strict Workflow Integrity:</strong> Enforce legal appointment state transitions, today-only check-in/start guards, and <code>CALLED</code>-only visit initiation so invalid state mutations cannot occur.</li>
+      <li><strong>Zero-Singleton Modularity:</strong> Wire the entire dependency graph inside an instance-based composition root (<code>AppContext</code>), ensuring testability and clean separation between business logic and JavaFX controllers.</li>
+      <li><strong>Meaningful Design Patterns:</strong> Apply 8 patterns (Builder, Facade, Decorator, Repository, State, Strategy, Command, Observer) to solve concrete operational problems—without inflating counts via Singleton.</li>
+      <li><strong>Crash-Safe File Persistence:</strong> Store all 11 hospital datasets in human-readable JSON using synchronized in-memory caching and atomic <code>.tmp</code> file replacement, coupled with compensating rollbacks across multi-service operations.</li>
+      <li><strong>Role-Tailored Desktop UI:</strong> Deliver a clean, consistent JavaFX interface with role-filtered navigation, real-time KPI charts, low-stock badges, allergy warning banners, and user-friendly exception dialogs.</li>
+    </ul>
+
+    <h2>1.3 Team Contributions &amp; Work Distribution</h2>
+    <div class="table-caption">Table 1 — Verified Team Work Distribution Across Backend Modules, Patterns, GUI &amp; UML</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Team Member (ID)</th>
+          <th style="width: 22%;">Owned Backend Packages</th>
+          <th style="width: 24%;">Key Classes &amp; Patterns</th>
+          <th style="width: 30%;">Shared &amp; Collaborative Work</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mohamad Mostafa Kotb</strong><br />ID: <code>10009</code></td>
+          <td><code>service.auth</code><br /><code>facade</code></td>
+          <td><code>AuthService</code>, <code>DepartmentService</code>, <code>DoctorService</code>, <code>ActivityLogService</code>, <code>HospitalFacade</code> (Facade &amp; rollbacks)</td>
+          <td rowspan="4" style="vertical-align: middle; background: #F0FDFA;">
+            <strong>Shared Across All 4 Members:</strong><br />
+            • JavaFX 21 UI (<code>ui.controller</code>, <code>ui.util</code>, 15 FXML screens, <code>styles.css</code>)<br />
+            • Domain model (<code>model/*</code>), exceptions &amp; <code>FileRepository&lt;T&gt;</code><br />
+            • <code>AppContext</code> &amp; <code>DevDataSeeder</code><br />
+            • Complete 12-diagram UML suite &amp; final report
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Mohamed Yasser Mohamed</strong><br />ID: <code>10014</code></td>
+          <td><code>service.clinical</code><br /><code>observer</code></td>
+          <td><code>ClinicalService</code>, <code>ConsultationBuilder</code> (Builder), <code>EventPublisher</code>, <code>HospitalEvent</code>, <code>HospitalEventListener</code>, <code>EventType</code> (Observer)</td>
+        </tr>
+        <tr>
+          <td><strong>Karim Emad Adel</strong><br />ID: <code>9963</code></td>
+          <td><code>service.reception</code><br /><code>.state</code>, <code>.strategy</code></td>
+          <td><code>PatientService</code>, <code>AppointmentService</code> (6-state <code>AppointmentState</code> hierarchy), <code>QueueService</code> (<code>FIFO</code>, <code>Priority</code>, <code>AgingPriority</code> strategies)</td>
+        </tr>
+        <tr>
+          <td><strong>Adham Ashraf Ahmed</strong><br />ID: <code>9826</code></td>
+          <td><code>service.finance</code><br /><code>.command</code>, <code>.decorator</code></td>
+          <td><code>PharmacyService</code>, <code>BillingService</code>, <code>ReportService</code>, <code>DispenseMedicationCommand</code>, <code>RecordPaymentCommand</code>, <code>Billable</code> decorator chain</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <section id="sec2" class="page-break">
+    <h1 class="section-title"><span class="sec-num">02</span> System Requirements &amp; Role-Based Access Control (RBAC) Matrix</h1>
+
+    <h2>2.1 Functional Requirements Coverage</h2>
+    <p>
+      CareFlow implements every functional requirement specified in the Programming II project specification across five distinct
+      staff roles defined in <code>org.careflow.hospital.model.Role</code>:
+    </p>
+    <ul>
+      <li><strong>Patient Management:</strong> Registration with auto-generated IDs (<code>P-1001+</code>), duplicate phone detection, profile editing, allergy tracking, and multi-field search (ID, name, phone).</li>
+      <li><strong>Doctor &amp; Department Administration:</strong> Department CRUD with referential deletion guards, atomic doctor onboarding with linked login accounts (<code>createDoctorWithAccount</code>), working-day/shift configuration, and dynamic slot generation.</li>
+      <li><strong>Appointment Scheduling &amp; Lifecycle:</strong> Booking strictly within active doctor shift slots, future-date validation, slot collision prevention, rescheduling of <code>BOOKED</code> visits, cancellation, and enforced 6-state lifecycle transitions.</li>
+      <li><strong>Live Queue Management:</strong> Token generation (<code>A-001+</code>), priority triage (<code>NORMAL</code>, <code>HIGH</code>, <code>URGENT</code>), runtime-switchable ordering strategies (FIFO, Priority, Aging Priority), patient calling, and no-show handling.</li>
+      <li><strong>Clinical Consultation Workspace:</strong> Doctor-owned schedule filtering, allergy alert banners, past medical history review, vital-sign range validation, catalog/custom lab test ordering, and prescription creation.</li>
+      <li><strong>Pharmacy &amp; Inventory Control:</strong> Pending/partial prescription queue, per-item stock availability badges, full or partial dispensing with automatic stock deduction, pending prescription rejection, restocking, and low/out-of-stock alerts.</li>
+      <li><strong>Billing, Discounts &amp; Financial Reporting:</strong> Composable consultation/lab/medication invoicing, percentage or fixed-amount discounts, partial and full payment installments, payment history, and date-range revenue analytics.</li>
+    </ul>
+
+    <h2>2.2 Role-Based Access Control (RBAC) Matrix</h2>
+    <p>
+      Authentication is handled by <code>AuthService.login(username, password)</code>, which rejects blank credentials and deactivated
+      accounts. Once signed in, <code>MainLayoutController.navItemsForRole(Role)</code> dynamically constructs the sidebar navigation
+      and opens the role's default landing view, while <code>HospitalFacade</code> enforces backend authorization via
+      <code>authService.requireRole(Role...)</code> on orchestrated workflows.
+    </p>
+
+    <div class="table-caption">Table 2 — Role-Based Navigation, Default Landing Screen &amp; Backend RBAC Enforcement</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">Role Enum</th>
+          <th style="width: 18%;">Default Landing View</th>
+          <th style="width: 34%;">Accessible Sidebar Modules (<code>MainLayoutController</code>)</th>
+          <th style="width: 33%;">Key Backend <code>requireRole(...)</code> Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-navy">ADMIN</span></td>
+          <td>Admin Dashboard (<code>admin-dashboard.fxml</code>)</td>
+          <td>Dashboard, Users &amp; Roles, Departments, Doctors, Patients, Appointments, Live Queue, Pharmacy (Inventory), Billing, Reports &amp; Activity Logs</td>
+          <td><code>createUser</code>, <code>activate/deactivate/deleteUser</code>, <code>createDoctorWithAccount</code>, <code>deleteDoctor</code>, <code>deleteDepartment</code>, plus supervisory access to all Facade workflows</td>
+        </tr>
+        <tr>
+          <td><span class="badge">RECEPTIONIST</span></td>
+          <td>Appointments (<code>reception-appointments.fxml</code>)</td>
+          <td>Appointments, Patients, Live Queue</td>
+          <td><code>checkInAppointment</code>, <code>cancelAppointment</code>, <code>markQueueNoShow</code> (plus Patient/Appointment/Queue service operations)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">DOCTOR</span></td>
+          <td>My Schedule &amp; Queue (<code>doctor-schedule.fxml</code>)</td>
+          <td>My Schedule &amp; Queue, Consultation Workspace</td>
+          <td><code>startConsultation</code>, <code>completeConsultation</code> (both additionally enforce <code>requireDoctorOwnsAppointment</code> for non-admin doctors)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">PHARMACIST</span></td>
+          <td>Pending Prescriptions (<code>pharmacy-prescriptions.fxml</code>)</td>
+          <td>Pending Prescriptions, Pharmacy Inventory</td>
+          <td><code>dispensePrescriptionAndBill</code> (plus <code>rejectPrescription</code> and <code>addOrRestockMedication</code> via pharmacy views)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">ACCOUNTANT</span></td>
+          <td>Invoices &amp; Payments (<code>billing-invoices.fxml</code>)</td>
+          <td>Invoices &amp; Payments, Billing Reports</td>
+          <td><code>applyDiscount</code>, <code>processPayment</code>, revenue &amp; invoice breakdown analytics via <code>BillingService</code> and <code>ReportService</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 3 ==================== -->
+  <section id="sec3" class="page-break">
+    <h1 class="section-title"><span class="sec-num">03</span> Layered Architecture, Package Organization &amp; SOLID / OOP Principles</h1>
+
+    <h2>3.1 Six-Tier Architectural Overview</h2>
+    <p>
+      CareFlow enforces a clean downward dependency flow across <strong>17 exported Java packages</strong> declared in
+      <code>module-info.java</code>. Business logic never imports JavaFX classes; controllers communicate exclusively through
+      <code>AppContext</code> and <code>HospitalFacade</code>.
+    </p>
+
+    <div class="table-caption">Table 3 — Architectural Tiers &amp; Exported Package Responsibilities</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">Tier</th>
+          <th style="width: 28%;">Packages</th>
+          <th style="width: 58%;">Architectural Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tier 1: Bootstrap</strong></td>
+          <td><code>org.careflow.hospital</code></td>
+          <td><code>Launcher</code>, <code>HelloApplication</code> (JavaFX lifecycle), <code>AppContext</code> (non-Singleton composition root wiring 11 repositories, <code>EventPublisher</code>, 11 services, and <code>HospitalFacade</code>), and <code>DevDataSeeder</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 2: Presentation</strong></td>
+          <td><code>ui.controller</code>, <code>ui.util</code></td>
+          <td>15 JavaFX controllers (including <code>MainLayoutController</code> managing role routing and view-scoped listener cleanup) plus <code>DisplayLookup</code>, <code>LabTestCatalog</code>, <code>UiDialogs</code>, and <code>UiErrorHandler</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 3: Facade</strong></td>
+          <td><code>facade</code></td>
+          <td><code>HospitalFacade</code> — coordinates multi-service operations, RBAC checks, today-only/ownership guards, billing decorator assembly, and compensating rollbacks.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 4: Services &amp; Patterns</strong></td>
+          <td><code>service.auth</code>, <code>service.reception</code> (+<code>.state</code>, <code>.strategy</code>), <code>service.clinical</code>, <code>service.finance</code> (+<code>.command</code>, <code>.decorator</code>), <code>observer</code></td>
+          <td>Encapsulates all hospital business logic, state transitions, queue prioritization, consultation building, undoable commands, composable billing, reporting, and the Observer event bus.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 5: Persistence</strong></td>
+          <td><code>repository</code> + <code>data/*.json</code></td>
+          <td>Generic <code>DataRepository&lt;T extends Identifiable&gt;</code> interface and Gson-backed <code>FileRepository&lt;T&gt;</code> persisting 11 local JSON files atomically.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 6: Foundation</strong></td>
+          <td><code>model</code>, <code>exception</code>, <code>util</code></td>
+          <td>21 domain entities/value objects/enums, <code>HospitalException</code> + 5 runtime subclasses, and <code>IdGenerator</code> for sequential prefix IDs (<code>USR-1001</code>, <code>APT-1001</code>, etc.).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.2 Object-Oriented Concepts &amp; Generics Demonstrated</h2>
+    <ul>
+      <li><strong>Encapsulation:</strong> All domain entities keep fields <code>private</code> with controlled accessors and domain helper methods (<code>Patient.getAge()</code>, <code>Medication.isLowStock()</code>, <code>Invoice.getRemainingBalance()</code>); <code>ConsultationBuilder.build()</code> defensively copies <code>VitalSigns</code> and <code>requestedTests</code>.</li>
+      <li><strong>Abstraction &amp; Interfaces:</strong> Contracts such as <code>Identifiable</code>, <code>DataRepository&lt;T&gt;</code>, <code>AppointmentState</code>, <code>QueueOrderingStrategy</code>, <code>HospitalCommand</code>, <code>Billable</code>, and <code>HospitalEventListener</code> decouple callers from concrete implementations.</li>
+      <li><strong>Inheritance &amp; Polymorphism:</strong> <code>BaseAppointmentState</code> factors default rejection behavior for all 6 appointment states; <code>BillDecorator</code> factors delegation for all 3 billing decorators; <code>HospitalException</code> roots 5 specialized domain exceptions mapped polymorphically in <code>UiErrorHandler</code>.</li>
+      <li><strong>Bounded Generics:</strong> <code>DataRepository&lt;T extends Identifiable&gt;</code> and <code>FileRepository&lt;T extends Identifiable&gt;</code> eliminate boilerplate across all 11 entity stores using Gson's <code>TypeToken.getParameterized(List.class, clazz)</code>.</li>
+    </ul>
+
+    <h2>3.3 SOLID Principles Demonstrated in Actual Code</h2>
+    <div class="table-caption">Table 4 — Concrete Evidence of All Five SOLID Principles in CareFlow</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20%;">Principle</th>
+          <th style="width: 32%;">CareFlow Implementation</th>
+          <th style="width: 48%;">Concrete Engineering Benefit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S</strong> — Single Responsibility</td>
+          <td><code>AuthService</code>, <code>PatientService</code>, <code>BillingService</code>, <code>FileRepository</code>, <code>UiErrorHandler</code></td>
+          <td>Persistence (<code>FileRepository</code>), UI error formatting (<code>UiErrorHandler</code>), ID generation (<code>IdGenerator</code>), and each clinical/financial domain live in separate focused classes.</td>
+        </tr>
+        <tr>
+          <td><strong>O</strong> — Open / Closed</td>
+          <td><code>QueueOrderingStrategy</code>, <code>BillDecorator</code>, <code>AppointmentState</code></td>
+          <td>Adding a new queue policy (e.g., <code>AgingPriorityStrategy</code>) or new bill charge/discount decorator extends the interface without editing <code>QueueService</code> or <code>BillingService</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>L</strong> — Liskov Substitution</td>
+          <td>All 3 <code>QueueOrderingStrategy</code> impls; all <code>Billable</code> components &amp; decorators; all 6 <code>AppointmentState</code> subclasses</td>
+          <td>Any <code>QueueOrderingStrategy</code> can be swapped at runtime via <code>setOrderingStrategy()</code>; any <code>Billable</code> decorator chain can be passed interchangeably to <code>generateInvoice()</code> or <code>addChargesToInvoice()</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>I</strong> — Interface Segregation</td>
+          <td><code>Identifiable</code> (1 method), <code>HospitalEventListener</code> (1 method), <code>HospitalCommand</code> (2 methods), <code>Billable</code> (2 methods)</td>
+          <td>Fine-grained, role-specific interfaces prevent classes from implementing unused methods (e.g., UI controllers implement <code>HospitalEventListener</code> as a single-method lambda).</td>
+        </tr>
+        <tr>
+          <td><strong>D</strong> — Dependency Inversion</td>
+          <td>All 11 services depend on <code>DataRepository&lt;T&gt;</code>; <code>AppContext</code> injects <code>FileRepository&lt;T&gt;</code></td>
+          <td>High-level services never instantiate <code>FileRepository</code> directly; swapping JSON storage for SQLite or an in-memory test double requires changing only <code>AppContext</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <section id="sec4" class="page-break">
+    <h1 class="section-title"><span class="sec-num">04</span> Core Business Rules, Invariants, Exception Handling &amp; Resilience</h1>
+
+    <h2>4.1 Critical Domain Invariants &amp; Safety Guards</h2>
+    <ul>
+      <li><strong>Today-Only Check-In &amp; Consultation Start:</strong> <code>HospitalFacade.requireAppointmentIsToday(apt)</code> rejects check-in or consultation start for past or future appointments, guiding staff to reschedule the appointment to today first.</li>
+      <li><strong><code>CALLED</code>-Only Queue Guard Before State Mutation:</strong> <code>HospitalFacade.startConsultation(aptId)</code> verifies both doctor ownership (<code>requireDoctorOwnsAppointment</code>) and that the linked active queue entry is strictly in <code>QueueStatus.CALLED</code> <em>before</em> mutating the appointment from <code>CHECKED_IN</code> to <code>IN_PROGRESS</code>.</li>
+      <li><strong>Strict Consultation &amp; Vital-Sign Validation:</strong> <code>ConsultationBuilder.build()</code> requires a non-blank diagnosis and validates vital-sign physiological bounds (heart rate 1–300 bpm, temperature 30.0–45.0 °C, SpO<sub>2</sub> 0–100%).</li>
+      <li><strong>Pharmacy Stock &amp; Partial Dispensing Rules:</strong> <code>PharmacyService.dispensePrescriptionWithResult(id, allowPartial)</code> throws <code>InsufficientStockException</code> when <code>allowPartial == false</code> and any item lacks full stock, transitions to <code>PARTIALLY_DISPENSED</code> when partial stock is available, and restricts <code>rejectPrescription()</code> strictly to <code>PENDING</code> prescriptions.</li>
+      <li><strong>Invoice Reopening (<code>PAID → PARTIALLY_PAID</code>):</strong> When a pharmacist dispenses medication for an already-paid consultation, <code>BillingService.addChargesToInvoice()</code> appends medication items and recomputes status via <code>statusFor(invoice)</code>. Because <code>paidAmount &gt; 0</code> and <code>remainingBalance &gt;= 0.005</code>, the invoice cleanly transitions from <code>PAID</code> back to <code>PARTIALLY_PAID</code>.</li>
+      <li><strong>Compensating Multi-Service Rollbacks:</strong> Every multi-step orchestration in <code>HospitalFacade</code> wraps downstream calls in <code>try/catch</code> rollback blocks (<code>runRollback</code>): e.g., failing to enqueue reverts <code>Appointment</code> to <code>BOOKED</code>; failing to bill a dispensed prescription calls <code>pharmacyService.undoDispense(dispenseResult)</code>; failing to save an invoice payment invokes <code>RecordPaymentCommand.undo()</code>.</li>
+    </ul>
+
+    <h2>4.2 Exception Hierarchy &amp; Scenario Resilience (Scenarios 1 &amp; 2)</h2>
+    <p>
+      All domain failures extend unchecked <code>HospitalException</code> (<code>org.careflow.hospital.exception</code>) and are
+      translated centrally by <code>UiErrorHandler</code> into clean, actionable JavaFX alerts or inline banners without crashing the UI:
+      <code>UnauthorizedAccessException</code>, <code>InvalidStateTransitionException</code>, <code>InsufficientStockException</code>,
+      <code>InvalidOperationException</code>, and <code>DataPersistenceException</code>.
+    </p>
+
+    <div class="table-caption">Table 5 — Handling of Required Invalid Operation (Scenario 1) &amp; Unexpected Failure (Scenario 2) Cases</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Test Scenario</th>
+          <th style="width: 24%;">Exception Thrown</th>
+          <th style="width: 48%;">Enforced Guard &amp; Recovery Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Booking for inactive patient / inactive doctor / outside shift hours</td>
+          <td><code>InvalidOperationException</code></td>
+          <td><code>AppointmentService.bookAppointment</code> checks active flags, future timestamp, <code>DoctorService.generateDailySlots</code> membership, and slot occupancy.</td>
+        </tr>
+        <tr>
+          <td>Cancelling a <code>COMPLETED</code> or <code>IN_PROGRESS</code> appointment</td>
+          <td><code>InvalidStateTransitionException</code></td>
+          <td><code>CompletedState</code> and <code>InProgressState</code> inherit <code>BaseAppointmentState.cancel()</code>, calling <code>reject("cancel")</code>.</td>
+        </tr>
+        <tr>
+          <td>Dispensing unavailable medication (full mode) or over-dispensing</td>
+          <td><code>InsufficientStockException</code></td>
+          <td><code>PharmacyService</code> validates stock before execution; <code>DispenseMedicationCommand.execute()</code> re-verifies bounds; partial failures undo all prior commands.</td>
+        </tr>
+        <tr>
+          <td>Invalid payment (&le; 0 or exceeding remaining balance)</td>
+          <td><code>InvalidOperationException</code></td>
+          <td><code>RecordPaymentCommand</code> rejects non-positive amounts, settled invoices (<code>remaining &lt; 0.005</code>), and overpayments exceeding <code>remaining + 0.005</code>.</td>
+        </tr>
+        <tr>
+          <td>Unauthorized role action or accessing another doctor's visit</td>
+          <td><code>UnauthorizedAccessException</code></td>
+          <td><code>AuthService.requireRole</code> and <code>HospitalFacade.requireDoctorOwnsAppointment</code> block unauthorized calls with a warning alert.</td>
+        </tr>
+        <tr>
+          <td>Corrupted JSON file or I/O failure during save</td>
+          <td><code>DataPersistenceException</code></td>
+          <td><code>FileRepository</code> writes to <code>*.json.tmp</code> before atomic <code>Files.move(..., REPLACE_EXISTING)</code>; services restore in-memory state (or call <code>Command.undo()</code>) on write failure.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <section id="sec5" class="page-break">
+    <h1 class="section-title"><span class="sec-num">05</span> Design Patterns Implemented &amp; Tradeoff Justifications</h1>
+    <p>
+      CareFlow implements <strong>8 distinct design patterns</strong> (1 Creational, 3 Structural, 4 Behavioral — exceeding the course
+      minimum of 5 patterns with <strong>zero Singletons</strong>). Each pattern solves a concrete architectural requirement in the hospital domain.
+    </p>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>1. Builder Pattern — <code>ConsultationBuilder</code></h3>
+        <span class="badge">Creational • service.clinical</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> A medical consultation combines mandatory identifiers (appointment, patient, doctor, diagnosis)
+        with optional vital signs, symptoms, clinical notes, lab tests, and prescription links. Telescoping constructors would be error-prone.
+        <code>ConsultationBuilder</code> provides a fluent API and enforces physiological range checks and defensive copying inside <code>build()</code>.
+        <em>Tradeoff:</em> Adds a dedicated builder class, but prevents half-populated or invalid <code>Consultation</code> instances from reaching persistence.
+      </p>
+<pre><span class="ty">ConsultationBuilder</span> builder = <span class="kw">new</span> <span class="ty">ConsultationBuilder</span>(apt.getId(), pat.getId(), doc.getId())
+    .withSymptoms(symptoms).withVitalSigns(vitals).withDiagnosis(diagnosis)
+    .withNotes(notes).withRequestedTests(requestedTests);</pre>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>2. Facade Pattern — <code>HospitalFacade</code></h3>
+        <span class="badge">Structural • facade</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Workflows like completing a consultation or dispensing a prescription span 3–5 services.
+        <code>HospitalFacade</code> exposes high-level transactional entry points (<code>checkInAppointment</code>, <code>startConsultation</code>,
+        <code>completeConsultation</code>, <code>dispensePrescriptionAndBill</code>, <code>createDoctorWithAccount</code>) that centralize
+        RBAC checks and compensating rollbacks, shielding JavaFX controllers from multi-service coordination.
+        <em>Tradeoff:</em> Can grow large if every single-service CRUD method is duplicated, so CareFlow exposes orchestrated workflows directly on the facade and provides typed getters for read/single-service queries.
+      </p>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>3. Decorator Pattern — <code>Billable</code> &amp; <code>BillDecorator</code> Chain</h3>
+        <span class="badge">Structural • service.finance.decorator</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Hospital charges combine dynamically across visits: base consultation fee (<code>BaseConsultationBill</code>)
+        or zero-fee extension root (<code>EmptyBill</code>), wrapped by <code>LabTestBillDecorator</code>, <code>MedicationBillDecorator</code>, and
+        <code>DiscountDecorator</code> (<code>FIXED_AMOUNT</code> / <code>PERCENTAGE</code>). Subclassing every combination would cause class explosion.
+        <em>Tradeoff:</em> Wrapping chains require extracting net discount via <code>discountOf(items, chainTotal)</code> when flattening into persisted <code>Invoice</code> records.
+      </p>
+<pre><span class="ty">Billable</span> bill = <span class="kw">new</span> <span class="ty">BaseConsultationBill</span>(doctor);
+<span class="kw">for</span> (<span class="ty">String</span> testName : savedConsultation.getRequestedTests()) {
+    bill = <span class="kw">new</span> <span class="ty">LabTestBillDecorator</span>(bill, testName, normalizedLabPrices.get(testName));
+}
+billingService.generateInvoice(savedConsultation.getPatientId(), savedConsultation.getId(), bill);</pre>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>4. Repository Pattern — <code>DataRepository&lt;T&gt;</code> &amp; <code>FileRepository&lt;T&gt;</code></h3>
+        <span class="badge">Structural / Enterprise • repository</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Decouples all 11 domain services from JSON file I/O and Gson serialization details behind a
+        uniform <code>DataRepository&lt;T extends Identifiable&gt;</code> contract (<code>save</code>, <code>findById</code>, <code>findAll</code>, <code>deleteById</code>).
+        <em>Tradeoff:</em> Full-list JSON rewrites are ideal for clinic-scale datasets but would be replaced by an indexed RDBMS implementation for multi-hospital scale.
+      </p>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>5. State Pattern — <code>AppointmentState</code> Hierarchy</h3>
+        <span class="badge">Behavioral • service.reception.state</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Replaces fragile nested <code>switch</code>/<code>if</code> blocks across 6 appointment statuses with
+        <code>AppointmentState</code>, package-private <code>BaseAppointmentState</code> (defaulting all transitions to <code>InvalidStateTransitionException</code>),
+        and 6 concrete state classes (<code>BookedState</code>, <code>CheckedInState</code>, <code>InProgressState</code>, <code>CompletedState</code>,
+        <code>CancelledState</code>, <code>NoShowState</code>) resolved via <code>AppointmentService.stateFor(status)</code>.
+      </p>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>6. Strategy Pattern — <code>QueueOrderingStrategy</code></h3>
+        <span class="badge">Behavioral • service.reception.strategy</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Receptionists can switch queue selection algorithms at runtime without restarting the app via
+        <code>QueueService.setOrderingStrategy(...)</code>: <code>FifoQueueStrategy</code> (check-in time), <code>PriorityQueueStrategy</code>
+        (weight descending, then FIFO), and <code>AgingPriorityStrategy</code> (adds +1 priority weight per 30 minutes waited, capped at <code>URGENT</code>, preventing starvation).
+      </p>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>7. Command Pattern — <code>HospitalCommand</code> (Undoable Stock &amp; Payments)</h3>
+        <span class="badge">Behavioral • service.finance.command</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Stock deduction (<code>DispenseMedicationCommand</code>) and payment recording (<code>RecordPaymentCommand</code>)
+        encapsulate both <code>execute()</code> and exact state-restoring <code>undo()</code>. If persistence fails or billing throws an exception after
+        dispensing, <code>PharmacyService.undoDispense()</code> and <code>BillingService.processPayment()</code> cleanly roll back every mutation.
+      </p>
+<pre><span class="ty">RecordPaymentCommand</span> command = <span class="kw">new</span> <span class="ty">RecordPaymentCommand</span>(invoice, paymentId, amount, method);
+command.execute();
+<span class="kw">try</span> { invoiceRepo.save(invoice); }
+<span class="kw">catch</span> (<span class="ty">RuntimeException</span> e) { command.undo(); <span class="kw">throw</span> e; }</pre>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-hdr">
+        <h3>8. Observer Pattern — <code>EventPublisher</code> &amp; <code>HospitalEventListener</code></h3>
+        <span class="badge">Behavioral • observer</span>
+      </div>
+      <p>
+        <strong>Problem &amp; Rationale:</strong> Domain services publish 9 typed <code>EventType</code> events via <code>EventPublisher.publish(HospitalEvent)</code>
+        without knowing who listens. <code>ActivityLogService</code> subscribes permanently in <code>AppContext</code> to persist audit records,
+        while JavaFX screens subscribe through <code>MainLayoutController.registerViewListener()</code>—which automatically unsubscribes previous
+        views on navigation/logout to eliminate listener memory leaks.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6 ==================== -->
+  <section id="sec6" class="page-break">
+    <h1 class="section-title"><span class="sec-num">06</span> Persistence Layer, Seed Data Integrity &amp; Verification Strategy</h1>
+
+    <h2>6.1 Atomic JSON File Persistence (<code>FileRepository&lt;T&gt;</code>)</h2>
+    <p>
+      Each of the 11 hospital collections is managed by a dedicated <code>FileRepository&lt;T extends Identifiable&gt;</code> instance
+      created inside <code>AppContext.create(Path, QueueOrderingStrategy)</code>. Key reliability mechanisms include:
+    </p>
+    <ul>
+      <li><strong>Synchronized In-Memory Cache:</strong> All CRUD operations (<code>save</code>, <code>findById</code>, <code>findAll</code>, <code>deleteById</code>) are <code>synchronized</code>; <code>findAll()</code> returns a defensive copy (<code>new ArrayList&lt;&gt;(cache)</code>) to prevent external mutation.</li>
+      <li><strong>Java Time Serialization:</strong> Custom Gson serializers/deserializers support <code>LocalDate</code>, <code>LocalTime</code>, and <code>LocalDateTime</code> cleanly in ISO-8601 format.</li>
+      <li><strong>Atomic Write-and-Move:</strong> <code>persistToFile()</code> serializes JSON in memory, writes to <code>&lt;file&gt;.json.tmp</code>, and atomically replaces the target via <code>Files.move(tempFile, filePath, StandardCopyOption.REPLACE_EXISTING)</code> so power/IO failures never corrupt live data.</li>
+      <li><strong>Sequential ID Generation:</strong> <code>IdGenerator.nextId(prefix, existingItems)</code> scans numeric suffixes and generates monotonic IDs starting at <code>1001</code> (e.g., <code>P-1001</code>, <code>APT-1001</code>, <code>INV-1001</code>), safely ignoring legacy/custom suffixes.</li>
+    </ul>
+
+    <h2>6.2 Seeded Dataset Summary &amp; <code>DevDataSeeder.verifyIntegrity()</code></h2>
+    <p>
+      <code>DevDataSeeder</code> populates all 11 <code>data/*.json</code> files exclusively through real <code>AppContext</code>,
+      <code>HospitalFacade</code>, and domain service calls, then reloads a fresh <code>AppContext</code> from disk and runs
+      <code>verifyIntegrity()</code>—asserting cross-entity foreign keys, chronological timestamp ordering
+      (<code>Appointment &le; Consultation &le; Prescription</code> and <code>Consultation &le; Invoice &le; Payment</code>), single active
+      queue entry per appointment, and zero future timestamps on historical records.
+    </p>
+
+    <div class="table-caption">Table 6 — Real Seeded Dataset Inventory Across All 11 JSON Stores (<code>data/*.json</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">JSON File</th>
+          <th style="width: 12%;">Records</th>
+          <th style="width: 64%;">Seeded Coverage &amp; Representative Scenarios</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users.json</code></td><td>10</td><td>All 5 roles active (<code>admin</code>, <code>reception</code>, <code>pharmacist</code>, <code>accountant</code>, 5 doctors) + 1 deactivated account (<code>reception_old</code>)</td></tr>
+        <tr><td><code>departments.json</code></td><td>5</td><td>Cardiology, Pediatrics, Orthopedics, Dermatology + 1 unassigned department (Neurology) for safe deletion testing</td></tr>
+        <tr><td><code>doctors.json</code></td><td>5</td><td>4 active doctors (fees \$100–\$150, 30-min slots) + 1 deactivated doctor (<code>DOC-1005</code>)</td></tr>
+        <tr><td><code>patients.json</code></td><td>10</td><td><code>P-1001</code>–<code>P-1010</code> with realistic DOBs, contacts, and allergy flags (Penicillin, Peanuts, Sulfa drugs, Aspirin &amp; Ibuprofen)</td></tr>
+        <tr><td><code>appointments.json</code></td><td>20</td><td>Past <code>COMPLETED</code> visits, today's full lifecycle mix (<code>COMPLETED</code>, <code>IN_PROGRESS</code>, <code>CHECKED_IN</code>, <code>NO_SHOW</code>, <code>CANCELLED</code>), plus future <code>BOOKED</code> slots</td></tr>
+        <tr><td><code>queue_entries.json</code></td><td>15</td><td>Tokens <code>A-001</code>–<code>A-015</code> spanning <code>WAITING</code> (NORMAL/HIGH/URGENT), <code>CALLED</code>, <code>IN_CONSULTATION</code>, <code>COMPLETED</code>, and <code>NO_SHOW</code></td></tr>
+        <tr><td><code>consultations.json</code></td><td>9</td><td><code>CON-1001</code>–<code>CON-1009</code> with embedded <code>VitalSigns</code>, diagnoses, clinical notes, lab test requests, and linked prescriptions</td></tr>
+        <tr><td><code>prescriptions.json</code></td><td>9</td><td><code>RX-1001</code>–<code>RX-1009</code> covering <code>DISPENSED</code> (6), <code>PENDING</code> (2), and <code>REJECTED</code> (1)</td></tr>
+        <tr><td><code>medications.json</code></td><td>12</td><td>In-stock (6), Low-stock (4, e.g., <code>MED-1010</code> Aspirin 81mg: 6/12), and Out-of-stock (2: Insulin Glargine, Amlodipine)</td></tr>
+        <tr><td><code>invoices.json</code></td><td>9</td><td><code>INV-1001</code>–<code>INV-1009</code> covering <code>PAID</code> (5), <code>PARTIALLY_PAID</code> (2, including discounted <code>INV-1002</code>), and <code>UNPAID</code> (2)</td></tr>
+        <tr><td><code>activity_logs.json</code></td><td>135+</td><td>Real-time Observer audit records covering all 9 <code>EventType</code> values with <code>[Ref: ID]</code> traceability</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6.3 Testing &amp; Verification Strategy</h2>
+    <p>
+      During development, domain services, state transitions, queue strategies, command undo paths, billing decorator chains, and
+      facade rollback scenarios were verified against normal flows, boundary conditions (e.g., <code>TOLERANCE = 0.005</code> settlement,
+      30-minute aging boosts, stock depletion), and invalid inputs (Scenarios 1 &amp; 2). In the final submission package, the
+      <code>src/test/</code> JUnit directory was removed as requested for clean delivery; end-to-end runtime and reload integrity remain
+      reproducibly verified via <code>DevDataSeeder.verifyIntegrity()</code> and live interactive walkthroughs across all 5 roles.
+    </p>
+  </section>
+</div>
+
+<!-- ==================== SECTION 7: ALL 12 UML DIAGRAMS (LANDSCAPE A4) ==================== -->
+<div class="landscape-section" id="sec7">
+
+  <!-- Figure 1: 01 Use Case -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Section 7 — Complete UML Documentation • Figure 1: Use Case Diagram</h3>
+      <span class="uml-tag">docs/uml/01_use_case_diagram.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/01_use_case_diagram.png" alt="CareFlow UML Use Case Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 1 — Use Case Diagram:</strong> Maps all 5 RBAC actors (<code>Administrator</code>, <code>Receptionist</code>, <code>Doctor</code>, <code>Pharmacist</code>, <code>Accountant</code>) to implemented hospital capabilities across authentication, administration, reception/queue, clinical workspace, pharmacy, and billing, with verified <code>&lt;&lt;include&gt;&gt;</code> and <code>&lt;&lt;extend&gt;&gt;</code> relationships.
+    </div>
+  </section>
+
+  <!-- Figure 2: 02 Package -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 2: Package &amp; Layered Architecture Diagram</h3>
+      <span class="uml-tag">docs/uml/02_package_diagram.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/02_package_diagram.png" alt="CareFlow UML Package Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 2 — Package &amp; Layered Architecture Diagram:</strong> Shows all 17 exported Java packages arranged in 6 horizontal tiers with strict downward dependencies from JavaFX Presentation through <code>HospitalFacade</code> and pattern subpackages down to <code>FileRepository&lt;T&gt;</code>, <code>data/*.json</code>, and the cross-cutting domain foundation.
+    </div>
+  </section>
+
+  <!-- Figure 3: 03a Domain Class -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 3: Class Diagram (Part A) — Core Domain Model</h3>
+      <span class="uml-tag">docs/uml/03a_class_diagram_domain_overview.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/03a_class_diagram_domain_overview.png" alt="CareFlow Domain Model Class Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 3 — Domain Model Class Diagram (<code>org.careflow.hospital.model</code>):</strong> Details all 21 domain types including <code>Identifiable</code>, 11 repository entities, 4 embedded value/record classes (composition), <code>Department o-- Doctor</code> aggregation, 6 enums, and exact ID-reference multiplicities.
+    </div>
+  </section>
+
+  <!-- Figure 4: 03b Facade Auth Reception Class -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 4: Class Diagram (Part B) — AppContext, Facade, Repository, Auth, Reception, State &amp; Strategy</h3>
+      <span class="uml-tag">docs/uml/03b_class_diagram_facade_auth_reception.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/03b_class_diagram_facade_auth_reception.png" alt="CareFlow Facade Auth Reception Class Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 4 — Facade, Auth &amp; Reception Class Diagram:</strong> Illustrates <code>AppContext</code> wiring, <code>HospitalFacade</code> orchestration, <code>DataRepository&lt;T&gt;</code> / <code>FileRepository&lt;T&gt;</code>, the 8-type <code>AppointmentState</code> hierarchy (State pattern), and the 4-type <code>QueueOrderingStrategy</code> family (Strategy pattern).
+    </div>
+  </section>
+
+  <!-- Figure 5: 03c Clinical Finance Observer Class -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 5: Class Diagram (Part C) — Clinical Builder, Finance, Command, Decorator &amp; Observer</h3>
+      <span class="uml-tag">docs/uml/03c_class_diagram_clinical_finance_observer.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/03c_class_diagram_clinical_finance_observer.png" alt="CareFlow Clinical Finance Observer Class Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 5 — Clinical, Finance &amp; Observer Class Diagram:</strong> Models <code>ClinicalService</code> + <code>ConsultationBuilder</code> (Builder), <code>PharmacyService</code> + <code>BillingService</code> + <code>ReportService</code>, undoable <code>HospitalCommand</code> implementations (Command), the <code>Billable</code> / <code>BillDecorator</code> hierarchy (Decorator), and <code>EventPublisher</code> / <code>ActivityLogService</code> (Observer).
+    </div>
+  </section>
+
+  <!-- Figure 6: 04a Sequence Check-In & Start Visit -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 6: Sequence Diagram — Patient Check-In, Strategy Queue Call &amp; Start Consultation</h3>
+      <span class="uml-tag">docs/uml/04a_sequence_checkin_and_start_visit.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/04a_sequence_checkin_and_start_visit.png" alt="CareFlow Sequence Diagram Check-In and Start Visit" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 6 — Sequence Diagram (Check-In &amp; Start Consultation):</strong> Traces <code>checkInAppointment</code> (<code>requireAppointmentIsToday</code> guard + <code>BookedState</code> + token generation), <code>QueueService.callNextPatient</code> (strategy dispatch), and <code>startConsultation</code> (enforcing <code>QueueStatus.CALLED</code> before mutating Appointment to <code>IN_PROGRESS</code>) with Observer audit logging.
+    </div>
+  </section>
+
+  <!-- Figure 7: 04b Sequence Consultation Dispense Billing -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 7: Sequence Diagram — Complete Consultation, Dispense Prescription &amp; Invoice Reopening</h3>
+      <span class="uml-tag">docs/uml/04b_sequence_consultation_dispense_billing.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/04b_sequence_consultation_dispense_billing.png" alt="CareFlow Sequence Diagram Consultation Dispense Billing" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 7 — Sequence Diagram (Consultation → Pharmacy → Billing):</strong> Shows consultation persistence, optional prescription creation, initial invoice assembly via <code>BaseConsultationBill</code> + <code>LabTestBillDecorator</code>, pharmacy stock deduction via <code>DispenseMedicationCommand</code>, and appending <code>MedicationBillDecorator(EmptyBill)</code> charges (including reopening <code>PAID → PARTIALLY_PAID</code>).
+    </div>
+  </section>
+
+  <!-- Figure 8: 04c Sequence Invoice Discount & Payment -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 8: Sequence Diagram — Apply Invoice Discount (Decorator) &amp; Record Payment (Command)</h3>
+      <span class="uml-tag">docs/uml/04c_sequence_invoice_payment_and_discount.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/04c_sequence_invoice_payment_and_discount.png" alt="CareFlow Sequence Diagram Invoice Payment and Discount" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 8 — Sequence Diagram (Discount &amp; Payment):</strong> Details <code>BillingService.applyDiscount</code> computing reductions via <code>DiscountDecorator</code> and <code>processPayment</code> executing <code>RecordPaymentCommand</code> with <code>undo()</code> rollback on storage failure, atomic JSON persistence, and <code>PAYMENT_RECEIVED</code> event publication.
+    </div>
+  </section>
+
+  <!-- Figure 9: 05 Activity Swimlanes -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 9: End-to-End Patient Visit Activity Diagram (5 Swimlanes)</h3>
+      <span class="uml-tag">docs/uml/05_activity_diagram_patient_visit.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/05_activity_diagram_patient_visit.png" alt="CareFlow Patient Visit Activity Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 9 — Swimlane Activity Diagram:</strong> Coordinates the complete hospital visit across <code>Receptionist</code>, <code>Doctor</code>, <code>Pharmacist</code>, <code>Accountant</code>, and <code>System / Observer</code>, highlighting exact code guards: today-only check-in/reschedule, <code>CALLED</code>/no-show branching, full/partial/reject stock fulfillment, and partial vs. settled payment loops.
+    </div>
+  </section>
+
+  <!-- Figure 10: 06a Appointment State -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 10: State Machine Diagram — Appointment Lifecycle (<code>AppointmentStatus</code>)</h3>
+      <span class="uml-tag">docs/uml/06a_state_diagram_appointment.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/06a_state_diagram_appointment.png" alt="CareFlow Appointment State Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 10 — Appointment State Machine:</strong> Maps all 6 <code>AppointmentStatus</code> values to their concrete <code>AppointmentState</code> classes, showing exact guards, self-rescheduling on <code>BOOKED</code>, queue cleanup on <code>CHECKED_IN → CANCELLED</code>, and terminal state rejection invariants.
+    </div>
+  </section>
+
+  <!-- Figure 11: 06b Prescription & Invoice States -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 11: State Machine Diagram — Prescription &amp; Invoice Lifecycles</h3>
+      <span class="uml-tag">docs/uml/06b_state_diagram_prescription_and_invoice.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/06b_state_diagram_prescription_and_invoice.png" alt="CareFlow Prescription and Invoice State Diagram" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 11 — Prescription &amp; Invoice State Machines:</strong> Side-by-side lifecycles for <code>PrescriptionStatus</code> (enforcing <code>PENDING</code>-only rejection and partial dispense re-entry) and <code>InvoiceStatus</code> (including zero-total direct settlement and <code>PAID → PARTIALLY_PAID</code> reopening upon new medication charges).
+    </div>
+  </section>
+
+  <!-- Figure 12: 07 Object Diagram -->
+  <section class="landscape-diagram">
+    <div class="uml-page-hdr">
+      <h3>Figure 12: Object Diagram — Real Runtime Snapshot from <code>data/*.json</code></h3>
+      <span class="uml-tag">docs/uml/07_object_diagram_snapshot.png</span>
+    </div>
+    <div class="uml-img-wrap">
+      <img src="../uml/07_object_diagram_snapshot.png" alt="CareFlow Object Diagram Snapshot" />
+    </div>
+    <div class="uml-caption">
+      <strong>Figure 12 — Runtime Object Snapshot:</strong> Captures 15 real persisted objects from <code>data/*.json</code> for patient <code>P-1002</code> (Mahmoud Adel): Cardiology visit <code>APT-1002</code> with Dr. Karim Hassan (<code>DOC-1001</code> / <code>USR-1006</code>), token <code>A-002</code>, <code>CON-1002</code> + <code>VitalSigns</code>, dispensed <code>RX-1002</code> triggering low-stock alert <code>LOG-1032</code> on <code>MED-1010</code>, and discounted partially paid invoice <code>INV-1002</code> (discount \$20.50, paid \$92.25, balance \$92.25).
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== SECTIONS 8–10 (PORTRAIT A4) ==================== -->
+<div class="report-container">
+
+  <!-- ==================== SECTION 8: GUI WALKTHROUGH ==================== -->
+  <section id="sec8">
+    <h1 class="section-title"><span class="sec-num">08</span> Application GUI Walkthrough (11 Verified Screenshots)</h1>
+    <p>
+      The JavaFX 21 client uses a unified CareFlow light design system (<code>styles.css</code>) with consistent slate-navy navigation,
+      teal primary actions, semantic status badges, confirmation prompts for destructive actions, and live Observer-driven updates.
+      All 11 screenshots below were captured directly from the running application against the seeded <code>data/*.json</code> dataset.
+    </p>
+
+    <h2>8.1 Authentication &amp; Administration Workspace</h2>
+    <div class="screenshot-figure">
+      <img src="../screenshots/01_login.png" alt="CareFlow Staff Login Screen" />
+      <div class="screenshot-caption">
+        <strong>Figure 13 — Staff Login Screen (<code>01_login.png</code>):</strong> Handled by <code>LoginController</code>. Validates required fields inline, authenticates against <code>AuthService.login()</code>, blocks deactivated accounts, and dispatches the user into <code>MainLayoutController</code> with role-filtered sidebar navigation.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/02_admin_dashboard.png" alt="Admin Dashboard KPIs and Charts" />
+      <div class="screenshot-caption">
+        <strong>Figure 14 — Admin KPI Dashboard (<code>02_admin_dashboard.png</code>):</strong> Powered by <code>AdminDashboardController</code> and <code>ReportService</code>. Displays live KPI cards (total patients, waiting queue, completed consultations, monthly/today revenue, outstanding balance), daily revenue bar chart, appointment status pie chart, department distribution, low-stock alerts, and live Observer activity feed.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/03_admin_activityLog.png" alt="Admin Real-Time Activity Logs" />
+      <div class="screenshot-caption">
+        <strong>Figure 15 — System Activity Logs (<code>03_admin_activityLog.png</code>):</strong> Managed by <code>AdminActivityLogsController</code>. Lists newest-first audit entries persisted by <code>ActivityLogService</code> with <code>EventType</code> filter dropdown, keyword search, color-coded event badges, and automatic refresh via view-scoped Observer subscription.
+      </div>
+    </div>
+
+    <h2>8.2 Reception, Scheduling &amp; Live Queue Management</h2>
+    <div class="screenshot-figure">
+      <img src="../screenshots/04_reception_appointments.png" alt="Reception Appointments Management" />
+      <div class="screenshot-caption">
+        <strong>Figure 16 — Reception Appointments Schedule (<code>04_reception_appointments.png</code>):</strong> Controlled by <code>ReceptionAppointmentsController</code>. Supports date/doctor/status filtering, dynamic slot loading from <code>AppointmentService.getAvailableSlots()</code>, check-in with priority assignment, rescheduling, and cancellation with automatic queue cleanup.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/05_reception_queue.png" alt="Reception Live Queue and Strategy Selector" />
+      <div class="screenshot-caption">
+        <strong>Figure 17 — Live Queue &amp; Runtime Strategy Selector (<code>05_reception_queue.png</code>):</strong> Managed by <code>ReceptionQueueController</code>. Displays the "Now Calling" banner, doctor filter, live Strategy selector (<code>FIFO</code> / <code>Priority</code> / <code>Aging Priority</code>), priority/status badges, <em>Call Next Patient</em> button, and <em>No-Show</em> action.
+      </div>
+    </div>
+
+    <h2>8.3 Doctor Schedule, Patient Call &amp; Consultation Workspace</h2>
+    <div class="screenshot-figure">
+      <img src="../screenshots/06_doctor_schedule.png" alt="Doctor Daily Schedule and Active Queue" />
+      <div class="screenshot-caption">
+        <strong>Figure 18 — Doctor Schedule &amp; Queue (<code>06_doctor_schedule.png</code>):</strong> Controlled by <code>DoctorScheduleController</code>. Resolves the logged-in doctor's profile via <code>getDoctorByUserId()</code>, displays daily schedule KPIs and active queue, and enables <em>Start Visit</em> strictly when the appointment is today and the patient's queue status is <code>CALLED</code>.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/07_call_patient.png" alt="Calling Next Patient in Queue" />
+      <div class="screenshot-caption">
+        <strong>Figure 19 — Patient Called State Transition (<code>07_call_patient.png</code>):</strong> Demonstrates calling the next waiting patient via <code>QueueService.callNextPatient()</code>, publishing <code>EventType.PATIENT_CALLED</code> and updating both the reception queue display and the doctor's schedule in real time.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/08_doctor_consultation.png" alt="Doctor Consultation Workspace" />
+      <div class="screenshot-caption">
+        <strong>Figure 20 — Doctor Consultation Workspace (<code>08_doctor_consultation.png</code>):</strong> Controlled by <code>DoctorConsultationController</code>. Features patient demographics, prominent allergy warning banner, vital signs validation, symptoms/diagnosis/notes, high-contrast preset &amp; custom lab test catalog (<code>LabTestCatalog</code>), prescription builder with live stock badges, medical history sidebar, and live visit total preview.
+      </div>
+    </div>
+
+    <h2>8.4 Pharmacy Fulfillment, Inventory &amp; Financial Billing</h2>
+    <div class="screenshot-figure">
+      <img src="../screenshots/09_pharmacy_prescriptions.png" alt="Pharmacy Pending Prescriptions" />
+      <div class="screenshot-caption">
+        <strong>Figure 21 — Pharmacy Pending Prescriptions (<code>09_pharmacy_prescriptions.png</code>):</strong> Controlled by <code>PharmacyPrescriptionsController</code>. Shows prescribed vs. dispensed quantities, live stock availability badges (<code>OK</code>, <code>Low</code>, <code>Insufficient</code>, <code>Fulfilled</code>), linked invoice balance, and Full Dispense / Partial Dispense / Reject controls.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/10_pharmacy_inventory.png" alt="Pharmacy Inventory Management" />
+      <div class="screenshot-caption">
+        <strong>Figure 22 — Pharmacy Inventory &amp; Low-Stock Monitoring (<code>10_pharmacy_inventory.png</code>):</strong> Controlled by <code>PharmacyInventoryController</code>. Tracks stock quantity against reorder thresholds with <code>In Stock</code>, <code>Low Stock</code>, and <code>Out of Stock</code> badges, summary alert counter, and add/restock dialogs.
+      </div>
+    </div>
+
+    <div class="screenshot-figure">
+      <img src="../screenshots/11_billing_inovices.png" alt="Billing Invoices Discounts and Payments" />
+      <div class="screenshot-caption">
+        <strong>Figure 23 — Billing Invoices, Discounts &amp; Payments (<code>11_billing_inovices.png</code>):</strong> Controlled by <code>BillingInvoicesController</code>. Displays searchable invoices with status badges, itemized consultation/lab/medication/discount breakdown (e.g., <code>INV-1002</code> with \$20.50 discount and \$92.25 partial Cash payment), payment history, and Apply Discount / Record Payment dialogs.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 9: CHALLENGES & NOTES ==================== -->
+  <section id="sec9" class="page-break">
+    <h1 class="section-title"><span class="sec-num">09</span> Engineering Challenges, Verified Implementation Notes &amp; Future Work</h1>
+
+    <h2>9.1 Key Engineering Challenges &amp; Solutions</h2>
+    <ul>
+      <li><strong>Cross-Service Consistency Without a Database Engine:</strong> Without SQL transactions, partial failures across multiple JSON files could leave orphaned consultations or deducted stock without billing. <em>Solution:</em> Paired atomic <code>.tmp</code> file moves in <code>FileRepository</code> with explicit compensating rollbacks in <code>HospitalFacade</code> and reversible <code>HospitalCommand.undo()</code> implementations.</li>
+      <li><strong>Post-Payment Medication Dispensing:</strong> Patients occasionally settle consultation/lab fees before visiting the pharmacy. <em>Solution:</em> <code>BillingService.addChargesToInvoice()</code> recalculates invoice status via <code>statusFor(invoice)</code>, cleanly reopening <code>PAID</code> invoices to <code>PARTIALLY_PAID</code>, while <code>BillingInvoicesController</code> warns accountants beforehand whenever a pending prescription exists.</li>
+      <li><strong>Preventing JavaFX Observer Memory Leaks:</strong> Subscribing screens directly to a long-lived <code>EventPublisher</code> causes stale closed views to retain references and fire updates. <em>Solution:</em> <code>MainLayoutController.registerViewListener()</code> tracks active view listeners and automatically unsubscribes them on every route change, logout, and window close.</li>
+    </ul>
+
+    <h2>9.2 Verified Implementation Notes &amp; Known Minor Discrepancies</h2>
+    <div class="callout callout-warn">
+      <div class="callout-title">Transparent Code-Inspection Audit</div>
+      <p style="margin-bottom: 6px; font-size: 9pt;">
+        In keeping with strict engineering accuracy, the following minor discrepancies observed in the final submitted codebase are documented explicitly:
+      </p>
+      <ul style="margin: 0; font-size: 8.9pt;">
+        <li><strong>Duplicate <code>"Dr. "</code> Prefix in Invoice Items:</strong> <code>BaseConsultationBill(Doctor)</code> prepends <code>"Consultation - Dr. "</code> even when <code>Doctor.getFullName()</code> already begins with <code>"Dr. "</code>, producing descriptions such as <code>"Consultation - Dr. Dr. Karim Hassan"</code> in <code>data/invoices.json</code>.</li>
+        <li><strong>Default Queue Strategy Override on UI Load:</strong> <code>AppContext.create()</code> initializes <code>QueueService</code> with <code>PriorityQueueStrategy</code>, whereas <code>ReceptionQueueController.init()</code> initializes its UI combo box to <code>FIFO</code> and sets <code>FifoQueueStrategy</code> on the service when the Live Queue tab opens.</li>
+        <li><strong><code>model → observer</code> Package Reference:</strong> <code>org.careflow.hospital.model.ActivityLog</code> imports <code>org.careflow.hospital.observer.EventType</code>, creating a minor cross-package dependency from the domain model to the observer package.</li>
+        <li><strong>Unpublished Audit Events on Discount &amp; Rejection:</strong> <code>BillingService.applyDiscount()</code> and <code>PharmacyService.rejectPrescription()</code> persist directly to their repositories without publishing a <code>HospitalEvent</code> (unlike <code>processPayment()</code> and <code>dispensePrescriptionWithResult()</code>).</li>
+        <li><strong>Maven GroupId Spelling:</strong> <code>pom.xml</code> declares <code>&lt;groupId&gt;org.coreflow&lt;/groupId&gt;</code> while all Java packages and <code>module-info.java</code> use <code>org.careflow.hospital</code>.</li>
+        <li><strong>Submission Packaging Note:</strong> JUnit test files under <code>src/test/</code> were removed during final submission packaging as requested; cross-entity runtime and reload integrity are verified via <code>DevDataSeeder.verifyIntegrity()</code>.</li>
+      </ul>
+    </div>
+
+    <h2>9.3 Future Enhancements</h2>
+    <ul>
+      <li>Hash user passwords with BCrypt/Argon2 instead of plain-text storage in <code>users.json</code>, and extend <code>authService.requireRole(...)</code> consistently to single-service mutating methods.</li>
+      <li>Add a relational database repository implementation (<code>JdbcRepository&lt;T&gt;</code>) behind <code>DataRepository&lt;T&gt;</code> for concurrent multi-workstation hospital deployments.</li>
+      <li>Add PDF receipt/prescription export and dedicated <code>EventType</code> constants for invoice discounts and prescription rejections.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 10: SETUP & RUN ==================== -->
+  <section id="sec10" class="page-break">
+    <h1 class="section-title"><span class="sec-num">10</span> Setup, Build &amp; Run Instructions</h1>
+
+    <h2>10.1 Prerequisites</h2>
+    <ul>
+      <li><strong>Java Development Kit:</strong> JDK 25 (configured in <code>pom.xml</code> <code>maven-compiler-plugin</code> source/target <code>25</code>).</li>
+      <li><strong>Apache Maven:</strong> Maven 3.9+ (manages JavaFX 21.0.6 and Gson 2.15.0 dependencies automatically).</li>
+    </ul>
+
+    <h2>10.2 Build, Seed &amp; Launch Commands</h2>
+<pre><span class="cm"># 1. Compile the project and verify module packaging</span>
+mvn clean compile
+
+<span class="cm"># 2. Launch the CareFlow JavaFX 21 desktop application</span>
+mvn javafx:run
+
+<span class="cm"># 3. (Optional) Reset data/*.json to a fresh, verified realistic demo dataset</span>
+mvn exec:java -Dexec.mainClass="org.careflow.hospital.DevDataSeeder"</pre>
+
+    <div class="callout">
+      <div class="callout-title">Seed Data &amp; Automatic Bootstrap</div>
+      <p style="margin: 0; font-size: 9pt;">
+        The repository ships with a pre-seeded, integrity-verified <code>data/*.json</code> dataset ready for immediate launch.
+        If <code>data/users.json</code> is ever deleted or empty, <code>AuthService</code> automatically bootstraps the default
+        administrator account (<code>admin</code> / <code>admin123</code>) on startup.
+      </p>
+    </div>
+
+    <h2>10.3 Demo Login Credentials (Verified from <code>data/users.json</code>)</h2>
+    <div class="table-caption">Table 7 — Pre-Seeded Staff Accounts for Live Demonstration Across All 5 Roles</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Role</th>
+          <th style="width: 18%;">Username</th>
+          <th style="width: 15%;">Password</th>
+          <th style="width: 25%;">Full Name (User ID)</th>
+          <th style="width: 24%;">Account Status / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-navy">ADMIN</span></td>
+          <td><code>admin</code></td>
+          <td><code>admin123</code></td>
+          <td>System Administrator (<code>USR-1001</code>)</td>
+          <td>Active — full dashboard &amp; RBAC oversight</td>
+        </tr>
+        <tr>
+          <td><span class="badge">RECEPTIONIST</span></td>
+          <td><code>reception</code></td>
+          <td><code>pass123</code></td>
+          <td>Mona El-Masry (<code>USR-1002</code>)</td>
+          <td>Active — appointments, patients, live queue</td>
+        </tr>
+        <tr>
+          <td><span class="badge">DOCTOR</span></td>
+          <td><code>dr.karim</code></td>
+          <td><code>pass123</code></td>
+          <td>Dr. Karim Hassan (<code>USR-1006</code>)</td>
+          <td>Active — Cardiology (<code>DOC-1001</code>)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">DOCTOR</span></td>
+          <td><code>dr.nadia</code></td>
+          <td><code>pass123</code></td>
+          <td>Dr. Nadia Mansour (<code>USR-1007</code>)</td>
+          <td>Active — Pediatrics (<code>DOC-1002</code>)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">DOCTOR</span></td>
+          <td><code>dr.tarek</code></td>
+          <td><code>pass123</code></td>
+          <td>Dr. Tarek El-Sayed (<code>USR-1008</code>)</td>
+          <td>Active — Orthopedics (<code>DOC-1003</code>)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">PHARMACIST</span></td>
+          <td><code>pharmacist</code></td>
+          <td><code>pass123</code></td>
+          <td>Youssef Abdelrahman (<code>USR-1003</code>)</td>
+          <td>Active — pending Rx &amp; inventory</td>
+        </tr>
+        <tr>
+          <td><span class="badge">ACCOUNTANT</span></td>
+          <td><code>accountant</code></td>
+          <td><code>pass123</code></td>
+          <td>Hana Mostafa (<code>USR-1004</code>)</td>
+          <td>Active — invoices, discounts &amp; reports</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-amber">INACTIVE</span></td>
+          <td><code>reception_old</code></td>
+          <td><code>pass123</code></td>
+          <td>Rami Fawzy (<code>USR-1005</code>)</td>
+          <td>Deactivated — tests login rejection</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+</body>
+</html>
