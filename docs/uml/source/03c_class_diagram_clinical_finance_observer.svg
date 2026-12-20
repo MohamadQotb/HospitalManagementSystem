@@ -1,0 +1,466 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1480" viewBox="0 0 2180 1480">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .pkg-label { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0D9488; }
+      .cls-stereo { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .cls-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.8px; font-weight: 700; fill: #0F172A; }
+      .cls-name-it { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.8px; font-weight: 700; font-style: italic; fill: #0F172A; }
+      .member { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.1px; fill: #1E293B; }
+      .method { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.1px; fill: #0F172A; }
+      .enum-val { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.1px; font-weight: 600; fill: #0F766E; }
+      .rel-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .mult { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.2px; font-weight: 700; fill: #0F172A; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .note-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+    </style>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-dep" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-inherit-solid" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="11.5" markerHeight="10" orient="auto">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-realize" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="11.5" markerHeight="10" orient="auto">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#0F172A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="2180" height="1480" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="2180" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="2180" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Hospital — Class Diagram (Part C: Clinical, Pharmacy, Billing, Command, Decorator &amp; Observer)</text>
+  <text x="36" y="56" class="subtitle">Builder Pattern (ConsultationBuilder) • Command Pattern (Undoable Stock &amp; Payment) • Decorator Pattern (Billable Chain) • Observer Event Bus</text>
+  <text x="2144" y="46" text-anchor="end" class="subtitle">Diagram 03c • Clinical, Finance &amp; Observer</text>
+
+  <!-- ==================== TIER 1 LEFT: service.clinical (BUILDER PATTERN, x=32..575, y=114..605) ==================== -->
+  <rect x="32" y="94" width="175" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="119" y="108" text-anchor="middle" class="pkg-label">service.clinical</text>
+  <rect x="32" y="114" width="540" height="492" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- ClinicalService (x=50, y=130, w=504, h=238) -->
+  <rect x="50" y="130" width="504" height="238" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="50" y="130" width="504" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="50" y1="164" x2="554" y2="164" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="302" y="152" text-anchor="middle" class="cls-name">ClinicalService</text>
+  <text x="64" y="183" class="member">- consultationRepo : DataRepository&lt;Consultation&gt;</text>
+  <text x="64" y="199" class="member">- prescriptionRepo : DataRepository&lt;Prescription&gt;</text>
+  <text x="64" y="215" class="member">- eventPublisher : EventPublisher</text>
+  <line x1="50" y1="225" x2="554" y2="225" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="64" y="244" class="method">+ saveConsultation(builder : ConsultationBuilder) : Consultation</text>
+  <text x="64" y="261" class="method">+ createPrescription(conId, patId, docId, items) : Prescription</text>
+  <text x="64" y="278" class="method">+ getPatientMedicalHistory(patientId) : List&lt;Consultation&gt;</text>
+  <text x="64" y="295" class="method">+ getPatientPrescriptions(patientId) : List&lt;Prescription&gt;</text>
+  <text x="64" y="312" class="method">+ getConsultationById(id) / + getConsultationByAppointmentId(aptId)</text>
+  <text x="64" y="329" class="method">+ getPrescriptionById(id) / + updatePrescription(Prescription)</text>
+  <text x="64" y="346" class="method">+ deleteConsultation(id) / + deletePrescription(id)</text>
+
+  <!-- ConsultationBuilder (x=50, y=406, w=504, h=184) -->
+  <rect x="50" y="406" width="504" height="184" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="50" y="406" width="504" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="50" y1="444" x2="554" y2="444" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="302" y="421" text-anchor="middle" class="cls-stereo">&lt;&lt;Builder Pattern&gt;&gt;</text>
+  <text x="302" y="437" text-anchor="middle" class="cls-name">ConsultationBuilder</text>
+  <text x="64" y="463" class="member">- consultation : Consultation</text>
+  <line x1="50" y1="473" x2="554" y2="473" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="64" y="492" class="method">+ ConsultationBuilder(appointmentId, patientId, doctorId)</text>
+  <text x="64" y="509" class="method">+ withId(id) / + withSymptoms(s) / + withVitalSigns(VitalSigns)</text>
+  <text x="64" y="526" class="method">+ withDiagnosis(d) / + withNotes(n) / + withPrescriptionId(rxId)</text>
+  <text x="64" y="543" class="method">+ withRequestedTests(tests : List&lt;String&gt;) : ConsultationBuilder</text>
+  <text x="64" y="560" class="method">+ build() : Consultation  [validates diagnosis &amp; vital ranges]</text>
+
+  <!-- ClinicalService ..> ConsultationBuilder -->
+  <line x1="302" y1="368" x2="302" y2="404" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <text x="312" y="391" class="rel-lbl">&lt;&lt;builds via&gt;&gt;</text>
+
+  <!-- ==================== TIER 1 CENTER/RIGHT: service.finance (x=606..2148, y=114..605) ==================== -->
+  <rect x="606" y="94" width="170" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="691" y="108" text-anchor="middle" class="pkg-label">service.finance</text>
+  <rect x="606" y="114" width="1542" height="492" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- PharmacyService (x=624, y=130, w=486, h=256) -->
+  <rect x="624" y="130" width="486" height="256" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="624" y="130" width="486" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="624" y1="164" x2="1110" y2="164" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="867" y="152" text-anchor="middle" class="cls-name">PharmacyService</text>
+  <text x="638" y="183" class="member">- medicationRepo : DataRepository&lt;Medication&gt;</text>
+  <text x="638" y="199" class="member">- prescriptionRepo : DataRepository&lt;Prescription&gt;</text>
+  <text x="638" y="215" class="member">- eventPublisher : EventPublisher</text>
+  <line x1="624" y1="225" x2="1110" y2="225" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="638" y="244" class="method">+ addOrRestockMedication(med : Medication) : Medication</text>
+  <text x="638" y="261" class="method">+ dispensePrescription(rxId, allowPartial) : double</text>
+  <text x="638" y="278" class="method">+ dispensePrescriptionWithResult(rxId, allowPartial) : DispenseResult</text>
+  <text x="638" y="295" class="method">+ undoDispense(result : DispenseResult) : void</text>
+  <text x="638" y="312" class="method">+ rejectPrescription(rxId) : Prescription  [PENDING only]</text>
+  <text x="638" y="329" class="method">+ getPendingPrescriptions() : List&lt;Prescription&gt;</text>
+  <text x="638" y="346" class="method">+ getLowStockMedications() / + getAllMedications()</text>
+  <text x="638" y="363" class="method">- undoAll(List&lt;DispenseMedicationCommand&gt;) : void</text>
+
+  <!-- PharmacyService.DispenseResult (x=624, y=420, w=486, h=170) -->
+  <rect x="624" y="420" width="486" height="170" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="624" y="420" width="486" height="36" rx="4" fill="#F0FDFA"/>
+  <line x1="624" y1="456" x2="1110" y2="456" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="867" y="434" text-anchor="middle" class="cls-stereo">&lt;&lt;static final inner class&gt;&gt;</text>
+  <text x="867" y="450" text-anchor="middle" class="cls-name">PharmacyService.DispenseResult</text>
+  <text x="638" y="476" class="member">- prescription : Prescription   - previousStatus : PrescriptionStatus</text>
+  <text x="638" y="493" class="member">- executedCommands : List&lt;DispenseMedicationCommand&gt;</text>
+  <text x="638" y="510" class="member">- invoiceItems : List&lt;InvoiceItem&gt;   - totalCost : double</text>
+  <line x1="624" y1="520" x2="1110" y2="520" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="638" y="540" class="method">+ getPrescription() / + getPreviousStatus() / + getTotalCost()</text>
+  <text x="638" y="557" class="method">+ getExecutedCommands() / + getInvoiceItems()</text>
+
+  <!-- PharmacyService ..> DispenseResult -->
+  <line x1="867" y1="386" x2="867" y2="418" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-dep)"/>
+  <text x="877" y="407" class="rel-lbl">&lt;&lt;returns&gt;&gt;</text>
+
+  <!-- BillingService (x=1136, y=130, w=500, h=256) -->
+  <rect x="1136" y="130" width="500" height="256" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1136" y="130" width="500" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1136" y1="164" x2="1636" y2="164" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1386" y="152" text-anchor="middle" class="cls-name">BillingService</text>
+  <text x="1150" y="183" class="member">- TOLERANCE : double = 0.005</text>
+  <text x="1150" y="199" class="member">- invoiceRepo : DataRepository&lt;Invoice&gt;</text>
+  <text x="1150" y="215" class="member">- eventPublisher : EventPublisher</text>
+  <line x1="1136" y1="225" x2="1636" y2="225" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1150" y="244" class="method">+ generateInvoice(patId, conId, billable : Billable) : Invoice</text>
+  <text x="1150" y="261" class="method">+ addChargesToInvoice(invId, extraCharges : Billable) : Invoice</text>
+  <text x="1150" y="278" class="method">+ processPayment(invId, amount, method) : Invoice</text>
+  <text x="1150" y="295" class="method">+ applyDiscount(invId, val, DiscountType, reason) : Invoice</text>
+  <text x="1150" y="312" class="method">+ getInvoiceById(id) : Invoice</text>
+  <text x="1150" y="329" class="method">+ getInvoiceByConsultationId(conId) : Optional&lt;Invoice&gt;</text>
+  <text x="1150" y="346" class="method">+ getPatientInvoices(patId) / + getAllInvoices()</text>
+  <text x="1150" y="363" class="method">- statusFor(Invoice) : InvoiceStatus   - discountOf(items, total)</text>
+
+  <!-- DataRepository reference box inside finance row (x=1136, y=420, w=500, h=170) -->
+  <rect x="1136" y="420" width="500" height="170" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.7"/>
+  <rect x="1136" y="420" width="500" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="1136" y1="458" x2="1636" y2="458" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1386" y="435" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • repository.DataRepository&gt;&gt;</text>
+  <text x="1386" y="451" text-anchor="middle" class="cls-name-it">DataRepository&lt;T extends Identifiable&gt;</text>
+  <text x="1150" y="480" class="method">+ save(entity : T) : void</text>
+  <text x="1150" y="498" class="method">+ findById(id : String) : Optional&lt;T&gt;</text>
+  <text x="1150" y="516" class="method">+ findAll() : List&lt;T&gt;   + deleteById(id : String) : boolean</text>
+  <line x1="1136" y1="528" x2="1636" y2="528" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1150" y="548" class="member">Injected into ClinicalService, PharmacyService, BillingService,</text>
+  <text x="1150" y="565" class="member">ReportService (5 repos) &amp; ActivityLogService (FileRepository&lt;T&gt;).</text>
+
+  <!-- ReportService (x=1662, y=130, w=468, h=460) -->
+  <rect x="1662" y="130" width="468" height="460" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1662" y="130" width="468" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1662" y1="164" x2="2130" y2="164" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1896" y="152" text-anchor="middle" class="cls-name">ReportService</text>
+  <text x="1676" y="184" class="member">- patientRepo : DataRepository&lt;Patient&gt;</text>
+  <text x="1676" y="201" class="member">- appointmentRepo : DataRepository&lt;Appointment&gt;</text>
+  <text x="1676" y="218" class="member">- queueRepo : DataRepository&lt;QueueEntry&gt;</text>
+  <text x="1676" y="235" class="member">- consultationRepo : DataRepository&lt;Consultation&gt;</text>
+  <text x="1676" y="252" class="member">- invoiceRepo : DataRepository&lt;Invoice&gt;</text>
+  <text x="1676" y="269" class="member">- pharmacyService : PharmacyService</text>
+  <text x="1676" y="286" class="member">- activityLogService : ActivityLogService</text>
+  <line x1="1662" y1="298" x2="2130" y2="298" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1676" y="320" class="method">+ getTotalRevenueBetween(start, end) : double</text>
+  <text x="1676" y="340" class="method">+ getDailyRevenueBetween(start, end) : Map&lt;LocalDate, Double&gt;</text>
+  <text x="1676" y="360" class="method">+ getTotalOutstandingBalance() : double</text>
+  <text x="1676" y="380" class="method">+ getInvoiceStatusCounts() : Map&lt;InvoiceStatus, Long&gt;</text>
+  <text x="1676" y="400" class="method">+ getAppointmentStatsForDate(date) : Map&lt;String, Long&gt;</text>
+  <text x="1676" y="420" class="method">+ getAppointmentCountsByDepartmentId() : Map&lt;String, Long&gt;</text>
+  <text x="1676" y="440" class="method">+ getTotalPatients() : long</text>
+  <text x="1676" y="460" class="method">+ getWaitingPatientsCount() : long</text>
+  <text x="1676" y="480" class="method">+ getCompletedConsultationsCount(date) : long</text>
+  <text x="1676" y="500" class="method">+ getLowStockMedications() : List&lt;Medication&gt;</text>
+  <text x="1676" y="520" class="method">+ getRecentActivities(limit : int) : List&lt;ActivityLog&gt;</text>
+
+  <!-- ==================== TIER 2 LEFT: observer + ActivityLogService (x=32..620, y=656..1396) ==================== -->
+  <rect x="32" y="636" width="245" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="154" y="650" text-anchor="middle" class="pkg-label">observer + ActivityLogService</text>
+  <rect x="32" y="656" width="585" height="740" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- EventPublisher (x=50, y=674, w=320, h=144) -->
+  <rect x="50" y="674" width="320" height="144" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="50" y="674" width="320" height="36" rx="4" fill="#F8FAFC"/>
+  <line x1="50" y1="710" x2="370" y2="710" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="210" y="688" text-anchor="middle" class="cls-stereo">&lt;&lt;Subject • Observer Pattern&gt;&gt;</text>
+  <text x="210" y="704" text-anchor="middle" class="cls-name">EventPublisher</text>
+  <text x="64" y="730" class="member">- listeners : List&lt;HospitalEventListener&gt;</text>
+  <line x1="50" y1="741" x2="370" y2="741" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="64" y="761" class="method">+ subscribe(HospitalEventListener) : void</text>
+  <text x="64" y="780" class="method">+ unsubscribe(HospitalEventListener) : void</text>
+  <text x="64" y="799" class="method">+ publish(event : HospitalEvent) : void</text>
+
+  <!-- EventType Enum (x=388, y=674, w=212, h=222) -->
+  <rect x="388" y="674" width="212" height="222" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="388" y="674" width="212" height="36" rx="4" fill="#F0FDFA"/>
+  <line x1="388" y1="710" x2="600" y2="710" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="494" y="688" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="494" y="704" text-anchor="middle" class="cls-name">EventType</text>
+  <text x="398" y="728" class="enum-val">PATIENT_REGISTERED</text>
+  <text x="398" y="746" class="enum-val">APPOINTMENT_BOOKED</text>
+  <text x="398" y="764" class="enum-val">APPOINTMENT_UPDATED</text>
+  <text x="398" y="782" class="enum-val">QUEUE_UPDATED</text>
+  <text x="398" y="800" class="enum-val">PATIENT_CALLED</text>
+  <text x="398" y="818" class="enum-val">CONSULTATION_COMPLETED</text>
+  <text x="398" y="836" class="enum-val">PRESCRIPTION_DISPENSED</text>
+  <text x="398" y="854" class="enum-val">LOW_STOCK_ALERT</text>
+  <text x="398" y="872" class="enum-val">PAYMENT_RECEIVED</text>
+
+  <!-- HospitalEvent (x=50, y=842, w=320, h=148) -->
+  <rect x="50" y="842" width="320" height="148" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="50" y="842" width="320" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="50" y1="874" x2="370" y2="874" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="210" y="863" text-anchor="middle" class="cls-name">HospitalEvent</text>
+  <text x="64" y="893" class="member">- type : EventType</text>
+  <text x="64" y="909" class="member">- message : String</text>
+  <text x="64" y="925" class="member">- referenceId : String</text>
+  <text x="64" y="941" class="member">- timestamp : LocalDateTime</text>
+  <line x1="50" y1="951" x2="370" y2="951" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="64" y="972" class="method">+ HospitalEvent(type, msg, refId) / + getters</text>
+
+  <!-- HospitalEventListener Interface (x=50, y=1030, w=550, h=86) -->
+  <rect x="50" y="1030" width="550" height="86" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="50" y="1030" width="550" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="50" y1="1068" x2="600" y2="1068" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="325" y="1045" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • Observer Listener&gt;&gt;</text>
+  <text x="325" y="1061" text-anchor="middle" class="cls-name-it">HospitalEventListener</text>
+  <text x="64" y="1095" class="method">+ onEvent(event : HospitalEvent) : void</text>
+
+  <!-- ActivityLogService (x=50, y=1164, w=550, h=144) -->
+  <rect x="50" y="1164" width="550" height="144" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="50" y="1164" width="550" height="36" rx="4" fill="#F8FAFC"/>
+  <line x1="50" y1="1200" x2="600" y2="1200" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="325" y="1178" text-anchor="middle" class="cls-stereo">&lt;&lt;service.auth.ActivityLogService&gt;&gt;</text>
+  <text x="325" y="1194" text-anchor="middle" class="cls-name">ActivityLogService</text>
+  <text x="64" y="1220" class="member">- logRepo : DataRepository&lt;ActivityLog&gt;</text>
+  <line x1="50" y1="1230" x2="600" y2="1230" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="64" y="1250" class="method">+ onEvent(HospitalEvent) : void  [persists ActivityLog with [Ref: ID]]</text>
+  <text x="64" y="1269" class="method">+ getRecentActivities(limit) / + getAllActivities() / + getActivitiesByType(type)</text>
+
+  <!-- UI View Listeners Note (x=50, y=1322, w=550, h=58) -->
+  <rect x="50" y="1322" width="550" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+  <text x="64" y="1343" class="note-bold">View-Scoped UI Listeners (MainLayoutController.registerViewListener):</text>
+  <text x="64" y="1363" class="note-txt">ReceptionQueue, DoctorSchedule, Pharmacy*, Billing*, AdminDashboard &amp; Logs auto-refresh.</text>
+
+  <!-- Observer internal connectors -->
+  <line x1="210" y1="818" x2="210" y2="840" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-dep)"/>
+  <line x1="370" y1="880" x2="386" y2="880" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-dep)"/>
+  <polyline points="50,745 38,745 38,1073 48,1073" fill="none" stroke="#0F172A" stroke-width="1.6" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="58" y="1022" class="mult">0..*</text>
+  <line x1="325" y1="1164" x2="325" y2="1118" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- ==================== TIER 2 CENTER: service.finance.command (COMMAND PATTERN, x=645..1195, y=656..1396) ==================== -->
+  <rect x="645" y="636" width="235" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="762" y="650" text-anchor="middle" class="pkg-label">service.finance.command</text>
+  <rect x="645" y="656" width="550" height="740" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- HospitalCommand Interface (x=715, y=678, w=410, h=104) -->
+  <rect x="715" y="678" width="410" height="104" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="715" y="678" width="410" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="715" y1="716" x2="1125" y2="716" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="920" y="693" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • Command Pattern&gt;&gt;</text>
+  <text x="920" y="709" text-anchor="middle" class="cls-name-it">HospitalCommand</text>
+  <text x="730" y="741" class="method">+ execute() : void</text>
+  <text x="730" y="762" class="method">+ undo() : void</text>
+
+  <!-- DispenseMedicationCommand (x=665, y=836, w=510, h=238) -->
+  <rect x="665" y="836" width="510" height="238" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="665" y="836" width="510" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="665" y1="870" x2="1175" y2="870" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="920" y="858" text-anchor="middle" class="cls-name">DispenseMedicationCommand</text>
+  <text x="679" y="891" class="member">- medication : Medication</text>
+  <text x="679" y="908" class="member">- item : PrescriptionItem</text>
+  <text x="679" y="925" class="member">- quantityToDispense : int</text>
+  <text x="679" y="942" class="member">- executed : boolean = false</text>
+  <line x1="665" y1="953" x2="1175" y2="953" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="679" y="973" class="method">+ DispenseMedicationCommand(Medication, PrescriptionItem, qty)</text>
+  <text x="679" y="992" class="method">+ execute() : void  [deducts stockQuantity &amp; adds quantityDispensed]</text>
+  <text x="679" y="1011" class="method">+ undo() : void     [restores stockQuantity &amp; quantityDispensed]</text>
+  <text x="679" y="1030" class="method">+ getMedication() : Medication</text>
+  <text x="679" y="1049" class="method">+ getQuantityToDispense() : int</text>
+
+  <!-- RecordPaymentCommand (x=665, y=1118, w=510, h=256) -->
+  <rect x="665" y="1118" width="510" height="256" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="665" y="1118" width="510" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="665" y1="1152" x2="1175" y2="1152" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="920" y="1140" text-anchor="middle" class="cls-name">RecordPaymentCommand</text>
+  <text x="679" y="1173" class="member">- TOLERANCE : double = 0.005</text>
+  <text x="679" y="1190" class="member">- invoice : Invoice   - paymentId : String</text>
+  <text x="679" y="1207" class="member">- amount : double     - method : String</text>
+  <text x="679" y="1224" class="member">- executed : boolean  - payment : Payment</text>
+  <text x="679" y="1241" class="member">- previousPaidAmount : double   - previousStatus : InvoiceStatus</text>
+  <line x1="665" y1="1252" x2="1175" y2="1252" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="679" y="1272" class="method">+ RecordPaymentCommand(Invoice, paymentId, amount, method)</text>
+  <text x="679" y="1291" class="method">+ execute() : void  [appends Payment &amp; sets PARTIALLY_PAID / PAID]</text>
+  <text x="679" y="1310" class="method">+ undo() : void     [removes Payment &amp; restores previous status]</text>
+  <text x="679" y="1329" class="method">+ getInvoice() : Invoice   + getPayment() : Payment</text>
+
+  <!-- Command realizations -->
+  <line x1="920" y1="836" x2="920" y2="784" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+  <polyline points="665,1240 653,1240 653,730 713,730" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- ==================== TIER 2 RIGHT: service.finance.decorator (DECORATOR PATTERN, x=1225..2148, y=656..1396) ==================== -->
+  <rect x="1225" y="636" width="250" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1350" y="650" text-anchor="middle" class="pkg-label">service.finance.decorator</text>
+  <rect x="1225" y="656" width="923" height="740" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- Billable Interface (x=1470, y=676, w=430, h=104) -->
+  <rect x="1470" y="676" width="430" height="104" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.9"/>
+  <rect x="1470" y="676" width="430" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="1470" y1="714" x2="1900" y2="714" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1685" y="691" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • Component (Decorator Pattern)&gt;&gt;</text>
+  <text x="1685" y="707" text-anchor="middle" class="cls-name-it">Billable</text>
+  <text x="1485" y="739" class="method">+ calculateTotal() : double</text>
+  <text x="1485" y="760" class="method">+ getItems() : List&lt;InvoiceItem&gt;</text>
+
+  <!-- BaseConsultationBill (x=1245, y=836, w=320, h=172) -->
+  <rect x="1245" y="836" width="320" height="172" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1245" y="836" width="320" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1245" y1="868" x2="1565" y2="868" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1405" y="857" text-anchor="middle" class="cls-name">BaseConsultationBill</text>
+  <text x="1257" y="888" class="member">- description : String</text>
+  <text x="1257" y="905" class="member">- consultationFee : double</text>
+  <line x1="1245" y1="916" x2="1565" y2="916" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1257" y="936" class="method">+ BaseConsultationBill(Doctor)</text>
+  <text x="1257" y="953" class="method">+ BaseConsultationBill(desc, fee)</text>
+  <text x="1257" y="970" class="method">+ calculateTotal() / + getItems()</text>
+
+  <!-- EmptyBill (x=1580, y=836, w=205, h=172) -->
+  <rect x="1580" y="836" width="205" height="172" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1580" y="836" width="205" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1580" y1="868" x2="1785" y2="868" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1682" y="857" text-anchor="middle" class="cls-name">EmptyBill</text>
+  <text x="1592" y="896" class="method">+ calculateTotal() : 0.0</text>
+  <text x="1592" y="916" class="method">+ getItems() : []</text>
+  <text x="1592" y="948" class="member">  Zero-fee root for</text>
+  <text x="1592" y="965" class="member">  extra Rx charges</text>
+
+  <!-- BillDecorator Abstract Class (x=1800, y=836, w=330, h=172) -->
+  <rect x="1800" y="836" width="330" height="172" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1800" y="836" width="330" height="38" rx="4" fill="#EFF6FF"/>
+  <line x1="1800" y1="874" x2="2130" y2="874" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1965" y="851" text-anchor="middle" class="cls-stereo">&lt;&lt;abstract • Decorator&gt;&gt;</text>
+  <text x="1965" y="867" text-anchor="middle" class="cls-name-it">BillDecorator</text>
+  <text x="1814" y="894" class="member"># wrappedBill : Billable</text>
+  <line x1="1800" y1="905" x2="2130" y2="905" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1814" y="925" class="method"># BillDecorator(wrappedBill : Billable)</text>
+  <text x="1814" y="944" class="method">+ calculateTotal() : double</text>
+  <text x="1814" y="963" class="method">+ getItems() : List&lt;InvoiceItem&gt;</text>
+  <text x="1814" y="982" class="method">+ getWrappedBill() : Billable</text>
+
+  <!-- Realizations to Billable + BillDecorator o-- Billable -->
+  <line x1="1405" y1="836" x2="1405" y2="808" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1682" y1="836" x2="1682" y2="808" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1920" y1="836" x2="1920" y2="808" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1405" y1="808" x2="1920" y2="808" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1685" y1="808" x2="1685" y2="782" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- BillDecorator o-- "1" Billable (wrappedBill) -->
+  <polyline points="2045,836 2045,728 1902,728" fill="none" stroke="#0F172A" stroke-width="1.6" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="2055" y="822" class="mult">1</text>
+  <text x="1914" y="720" class="mult">1</text>
+  <text x="1975" y="720" text-anchor="middle" class="rel-lbl">wrappedBill</text>
+
+  <!-- 3 Concrete Decorators (y=1062..1374) -->
+  <!-- LabTestBillDecorator (x=1245, y=1062, w=275, h=190) -->
+  <rect x="1245" y="1062" width="275" height="190" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1245" y="1062" width="275" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1245" y1="1094" x2="1520" y2="1094" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1382" y="1083" text-anchor="middle" class="cls-name">LabTestBillDecorator</text>
+  <text x="1257" y="1114" class="member">- labTestItems : List&lt;InvoiceItem&gt;</text>
+  <line x1="1245" y1="1126" x2="1520" y2="1126" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1257" y="1146" class="method">+ LabTestBillDecorator(bill,</text>
+  <text x="1257" y="1163" class="method">    testName, [qty], price)</text>
+  <text x="1257" y="1182" class="method">+ LabTestBillDecorator(bill, list)</text>
+  <text x="1257" y="1202" class="method">+ calculateTotal() : double</text>
+  <text x="1257" y="1220" class="method">+ getItems() : List&lt;InvoiceItem&gt;</text>
+
+  <!-- MedicationBillDecorator (x=1535, y=1062, w=285, h=190) -->
+  <rect x="1535" y="1062" width="285" height="190" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1535" y="1062" width="285" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1535" y1="1094" x2="1820" y2="1094" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1677" y="1083" text-anchor="middle" class="cls-name">MedicationBillDecorator</text>
+  <text x="1547" y="1114" class="member">- medicationItems : List&lt;InvoiceItem&gt;</text>
+  <line x1="1535" y1="1126" x2="1820" y2="1126" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1547" y="1146" class="method">+ MedicationBillDecorator(bill,</text>
+  <text x="1547" y="1163" class="method">    Medication, qty)</text>
+  <text x="1547" y="1182" class="method">+ MedicationBillDecorator(bill, list)</text>
+  <text x="1547" y="1202" class="method">+ calculateTotal() : double</text>
+  <text x="1547" y="1220" class="method">+ getItems() : List&lt;InvoiceItem&gt;</text>
+
+  <!-- DiscountDecorator (x=1835, y=1062, w=295, h=218) -->
+  <rect x="1835" y="1062" width="295" height="218" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1835" y="1062" width="295" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1835" y1="1094" x2="2130" y2="1094" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1982" y="1083" text-anchor="middle" class="cls-name">DiscountDecorator</text>
+  <text x="1847" y="1113" class="member">- discountValue : double</text>
+  <text x="1847" y="1129" class="member">- discountType : DiscountType</text>
+  <text x="1847" y="1145" class="member">- reason : String</text>
+  <line x1="1835" y1="1156" x2="2130" y2="1156" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1847" y="1175" class="method">+ {static} fixedAmount(bill, amt)</text>
+  <text x="1847" y="1193" class="method">+ {static} percentage(bill, pct)</text>
+  <text x="1847" y="1211" class="method">+ calculateTotal() : double</text>
+  <text x="1847" y="1229" class="method">+ getDiscountAmount() : double</text>
+  <text x="1847" y="1247" class="method">+ getDiscountType() / + getReason()</text>
+
+  <!-- DiscountType nested enum (x=1835, y=1298, w=295, h=82) -->
+  <rect x="1835" y="1298" width="295" height="82" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="1835" y="1298" width="295" height="32" rx="4" fill="#F0FDFA"/>
+  <line x1="1835" y1="1330" x2="2130" y2="1330" stroke="#0D9488" stroke-width="1.1"/>
+  <text x="1982" y="1319" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt; DiscountDecorator.DiscountType</text>
+  <text x="1849" y="1352" class="enum-val">FIXED_AMOUNT,  PERCENTAGE</text>
+
+  <line x1="1982" y1="1280" x2="1982" y2="1296" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-dep)"/>
+
+  <!-- Decorator summary note (x=1245, y=1274, w=575, h=106) -->
+  <rect x="1245" y="1274" width="575" height="106" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="1261" y="1296" class="note-bold">Decorator Chains in Production Workflows:</text>
+  <text x="1261" y="1316" class="note-txt">1. Complete Visit:  new LabTestBillDecorator*(new BaseConsultationBill(doctor))</text>
+  <text x="1261" y="1336" class="note-txt">2. Dispense Rx:     new MedicationBillDecorator(new EmptyBill(), dispenseItems)</text>
+  <text x="1261" y="1356" class="note-txt">3. Apply Discount:  new DiscountDecorator(new BaseConsultationBill(..., netTotal), ...)</text>
+
+  <!-- Inheritance tree from 3 Concrete Decorators up to BillDecorator -->
+  <line x1="1382" y1="1062" x2="1382" y2="1034" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1677" y1="1062" x2="1677" y2="1034" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1982" y1="1062" x2="1982" y2="1034" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1382" y1="1034" x2="1982" y2="1034" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1965" y1="1034" x2="1965" y2="1010" stroke="#0F172A" stroke-width="1.6" marker-end="url(#uml-inherit-solid)"/>
+
+  <!-- ==================== CROSS-PACKAGE DEPENDENCIES BETWEEN TIER 1 & TIER 2 ==================== -->
+  <!-- ClinicalService, PharmacyService, BillingService -> EventPublisher (clean bus at y=620) -->
+  <line x1="180" y1="368" x2="180" y2="672" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <polyline points="624,215 590,215 590,620 210,620 210,672" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+
+  <!-- PharmacyService ..> DispenseMedicationCommand -->
+  <polyline points="1110,360 1122,360 1122,620 920,620 920,676" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <text x="1020" y="613" text-anchor="middle" class="rel-lbl">&lt;&lt;executes / undoes&gt;&gt;</text>
+
+  <!-- BillingService ..> RecordPaymentCommand & Billable (ReportService does NOT consume Billable) -->
+  <polyline points="1200,386 1200,628 1040,628 1040,676" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <polyline points="1610,386 1610,404 1648,404 1648,622 1685,622 1685,674" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <rect x="1488" y="611" width="150" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="1563" y="625" text-anchor="middle" class="rel-lbl">&lt;&lt;consumes Billable&gt;&gt;</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="32" y="1414" width="2116" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="56" y="1443" class="note-bold">UML Legend:</text>
+  <line x1="165" y1="1438" x2="225" y2="1438" stroke="#0F172A" stroke-width="1.6" marker-end="url(#uml-inherit-solid)"/>
+  <text x="237" y="1443" class="note-txt">Inheritance (extends)</text>
+
+  <line x1="415" y1="1438" x2="475" y2="1438" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+  <text x="487" y="1443" class="note-txt">Interface Realization (implements)</text>
+
+  <line x1="725" y1="1438" x2="785" y2="1438" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="797" y="1443" class="note-txt">Aggregation (Decorator wrap / Listener list)</text>
+
+  <line x1="1105" y1="1438" x2="1165" y2="1438" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <text x="1177" y="1443" class="note-txt">Dependency (&lt;&lt;creates&gt;&gt; / &lt;&lt;executes&gt;&gt; / &lt;&lt;consumes&gt;&gt;)</text>
+</svg>

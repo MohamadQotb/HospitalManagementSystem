@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1480" viewBox="0 0 2180 1480">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .pkg-label { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0D9488; }
+      .cls-stereo { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .cls-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.8px; font-weight: 700; fill: #0F172A; }
+      .cls-name-it { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.8px; font-weight: 700; font-style: italic; fill: #0F172A; }
+      .member { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.1px; fill: #1E293B; }
+      .method { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.1px; fill: #0F172A; }
+      .rel-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .mult { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.2px; font-weight: 700; fill: #0F172A; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .note-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+    </style>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-dep" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-inherit-solid" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="11.5" markerHeight="10" orient="auto">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-realize" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="11.5" markerHeight="10" orient="auto">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#0F172A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="2180" height="1480" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="2180" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="2180" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Hospital — Class Diagram (Part B: AppContext, Facade, Auth, Reception, State &amp; Strategy)</text>
+  <text x="36" y="56" class="subtitle">Composition Root • Facade Pattern • Repository Pattern • Appointment State Pattern (8 types) • Queue Strategy Pattern (4 types)</text>
+  <text x="2144" y="46" text-anchor="end" class="subtitle">Diagram 03b • Facade, Auth &amp; Reception</text>
+
+  <!-- ==================== TIER 1: APPCONTEXT, FACADE & REPOSITORY ==================== -->
+  <!-- Package: org.careflow.hospital (AppContext) -->
+  <rect x="32" y="94" width="190" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="127" y="108" text-anchor="middle" class="pkg-label">org.careflow.hospital</text>
+  <rect x="32" y="114" width="470" height="270" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <rect x="48" y="128" width="438" height="240" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.7"/>
+  <rect x="48" y="128" width="438" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="48" y1="168" x2="486" y2="168" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="267" y="144" text-anchor="middle" class="cls-stereo">&lt;&lt;final • Composition Root&gt;&gt;</text>
+  <text x="267" y="161" text-anchor="middle" class="cls-name">AppContext</text>
+  <text x="62" y="186" class="member">- DEFAULT_DATA_DIRECTORY : Path = Path.of("data")</text>
+  <text x="62" y="202" class="member">- dataDirectory : Path</text>
+  <text x="62" y="218" class="member">- eventPublisher : EventPublisher</text>
+  <text x="62" y="234" class="member">- facade : HospitalFacade</text>
+  <line x1="48" y1="244" x2="486" y2="244" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="62" y="262" class="method">- AppContext(Path, EventPublisher, HospitalFacade)</text>
+  <text x="62" y="278" class="method">+ {static} create() : AppContext</text>
+  <text x="62" y="294" class="method">+ {static} create(Path) : AppContext</text>
+  <text x="62" y="310" class="method">+ {static} create(Path, QueueOrderingStrategy) : AppContext</text>
+  <text x="62" y="326" class="method">+ getDataDirectory() : Path</text>
+  <text x="62" y="342" class="method">+ getEventPublisher() : EventPublisher</text>
+  <text x="62" y="358" class="method">+ getFacade() : HospitalFacade</text>
+
+  <!-- Package: facade (HospitalFacade) -->
+  <rect x="556" y="94" width="115" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="613" y="108" text-anchor="middle" class="pkg-label">facade</text>
+  <rect x="556" y="114" width="940" height="270" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <rect x="574" y="128" width="904" height="240" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.0"/>
+  <rect x="574" y="128" width="904" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="574" y1="168" x2="1478" y2="168" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="1026" y="144" text-anchor="middle" class="cls-stereo">&lt;&lt;Facade Pattern&gt;&gt;</text>
+  <text x="1026" y="161" text-anchor="middle" class="cls-name">HospitalFacade</text>
+  <!-- Left attributes, Right methods inside HospitalFacade for ultra-compact readability -->
+  <text x="588" y="186" class="member">- authService : AuthService</text>
+  <text x="588" y="202" class="member">- doctorService : DoctorService</text>
+  <text x="588" y="218" class="member">- departmentService : DepartmentService</text>
+  <text x="588" y="234" class="member">- activityLogService : ActivityLogService</text>
+  <text x="588" y="250" class="member">- patientService : PatientService</text>
+  <text x="588" y="266" class="member">- appointmentService : AppointmentService</text>
+  <text x="588" y="282" class="member">- queueService : QueueService</text>
+  <text x="588" y="298" class="member">- clinicalService : ClinicalService</text>
+  <text x="588" y="314" class="member">- pharmacyService / billingService / reportService</text>
+  <line x1="928" y1="168" x2="928" y2="368" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="942" y="186" class="method">+ login(username, password) : User   + logout() : void</text>
+  <text x="942" y="203" class="method">+ checkInAppointment(aptId, priority) : QueueEntry</text>
+  <text x="942" y="220" class="method">+ cancelAppointment(aptId) : void</text>
+  <text x="942" y="237" class="method">+ startConsultation(aptId) : Appointment</text>
+  <text x="942" y="254" class="method">+ markQueueNoShow(queueEntryId) : void</text>
+  <text x="942" y="271" class="method">+ completeConsultation(aptId, builder, rxItems, labPrices) : Consultation</text>
+  <text x="942" y="288" class="method">+ dispensePrescriptionAndBill(rxId, [invId], allowPartial) : Invoice</text>
+  <text x="942" y="305" class="method">+ createDoctorWithAccount(user, doc) : Doctor</text>
+  <text x="942" y="322" class="method">+ deleteDoctor(docId) : void   + deleteDepartment(deptId) : void</text>
+  <text x="942" y="339" class="method">+ get{Auth,Doctor,Department,Patient,Appointment,Queue,...}Service()</text>
+  <text x="942" y="356" class="method">- requireAppointmentIsToday(apt)   - requireDoctorOwnsAppointment(apt)</text>
+
+  <!-- Package: repository (DataRepository & FileRepository) -->
+  <rect x="1548" y="94" width="140" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="1618" y="108" text-anchor="middle" class="pkg-label">repository</text>
+  <rect x="1548" y="114" width="600" height="310" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <rect x="1566" y="128" width="564" height="122" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="1566" y="128" width="564" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1566" y1="168" x2="2130" y2="168" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1848" y="144" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • Repository Pattern&gt;&gt;</text>
+  <text x="1848" y="161" text-anchor="middle" class="cls-name-it">DataRepository&lt;T extends Identifiable&gt;</text>
+  <text x="1580" y="188" class="method">+ save(entity : T) : void</text>
+  <text x="1580" y="205" class="method">+ findById(id : String) : Optional&lt;T&gt;</text>
+  <text x="1580" y="222" class="method">+ findAll() : List&lt;T&gt;          + deleteById(id : String) : boolean</text>
+
+  <rect x="1566" y="282" width="564" height="128" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1566" y="282" width="564" height="36" rx="4" fill="#F8FAFC"/>
+  <line x1="1566" y1="318" x2="2130" y2="318" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1848" y="305" text-anchor="middle" class="cls-name">FileRepository&lt;T extends Identifiable&gt;</text>
+  <text x="1580" y="337" class="member">- filePath : Path   - listType : Type   - gson : Gson   - cache : List&lt;T&gt;</text>
+  <line x1="1566" y1="347" x2="2130" y2="347" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1580" y="366" class="method">+ FileRepository(filePath : String, clazz : Class&lt;T&gt;)</text>
+  <text x="1580" y="383" class="method">+ {synchronized} save / findById / findAll / deleteById</text>
+  <text x="1580" y="399" class="method">- createGson() : Gson   - loadFromFile() : List&lt;T&gt;   - persistToFile() : void</text>
+
+  <!-- FileRepository ..|> DataRepository -->
+  <line x1="1848" y1="282" x2="1848" y2="252" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- AppContext *-- HospitalFacade & instantiates FileRepository -->
+  <line x1="486" y1="234" x2="572" y2="234" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="507" y="225" class="mult">1</text>
+  <text x="562" y="225" text-anchor="end" class="mult">1</text>
+
+  <polyline points="267,128 267,86 1848,86 1848,126" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <rect x="975" y="77" width="210" height="18" fill="#FFFFFF"/>
+  <text x="1080" y="90" text-anchor="middle" class="rel-lbl">&lt;&lt;instantiates 11 FileRepositories&gt;&gt;</text>
+
+  <!-- ==================== TIER 2 LEFT: service.auth (x=32..795, y=440..935) ==================== -->
+  <rect x="32" y="424" width="145" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="104" y="438" text-anchor="middle" class="pkg-label">service.auth</text>
+  <rect x="32" y="444" width="765" height="492" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- AuthService (x=48, y=462, w=355, h=222) -->
+  <rect x="48" y="462" width="355" height="222" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="48" y="462" width="355" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="48" y1="496" x2="403" y2="496" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="225" y="484" text-anchor="middle" class="cls-name">AuthService</text>
+  <text x="62" y="515" class="member">- userRepo : DataRepository&lt;User&gt;</text>
+  <text x="62" y="531" class="member">- currentUser : User</text>
+  <line x1="48" y1="541" x2="403" y2="541" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="62" y="559" class="method">+ AuthService(DataRepository&lt;User&gt;)</text>
+  <text x="62" y="575" class="method">+ login(username, password) : User</text>
+  <text x="62" y="591" class="method">+ logout() : void   + isLoggedIn() : boolean</text>
+  <text x="62" y="607" class="method">+ getCurrentUser() : User</text>
+  <text x="62" y="623" class="method">+ requireRole(allowedRoles : Role...) : void</text>
+  <text x="62" y="639" class="method">+ createUser(User) : User</text>
+  <text x="62" y="655" class="method">+ activateUser / deactivateUser / deleteUser</text>
+  <text x="62" y="671" class="method">+ getAllUsers() : List&lt;User&gt;</text>
+
+  <!-- DepartmentService (x=428, y=462, w=352, h=188) -->
+  <rect x="428" y="462" width="352" height="188" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="428" y="462" width="352" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="428" y1="496" x2="780" y2="496" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="604" y="484" text-anchor="middle" class="cls-name">DepartmentService</text>
+  <text x="442" y="515" class="member">- departmentRepo : DataRepository&lt;Department&gt;</text>
+  <line x1="428" y1="526" x2="780" y2="526" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="442" y="545" class="method">+ addDepartment(name, desc) : Department</text>
+  <text x="442" y="562" class="method">+ updateDepartment(id, name, desc) : Department</text>
+  <text x="442" y="579" class="method">+ deleteDepartment(id) : void</text>
+  <text x="442" y="596" class="method">+ getDepartmentById(id) : Department</text>
+  <text x="442" y="613" class="method">+ getAllDepartments() : List&lt;Department&gt;</text>
+  <text x="442" y="630" class="method">+ departmentExists(id) : boolean</text>
+
+  <!-- ActivityLogService (x=48, y=710, w=355, h=208) -->
+  <rect x="48" y="710" width="355" height="208" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="48" y="710" width="355" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="48" y1="748" x2="403" y2="748" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="225" y="725" text-anchor="middle" class="cls-stereo">&lt;&lt;implements HospitalEventListener&gt;&gt;</text>
+  <text x="225" y="741" text-anchor="middle" class="cls-name">ActivityLogService</text>
+  <text x="62" y="768" class="member">- logRepo : DataRepository&lt;ActivityLog&gt;</text>
+  <line x1="48" y1="780" x2="403" y2="780" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="62" y="800" class="method">+ ActivityLogService(DataRepository&lt;ActivityLog&gt;)</text>
+  <text x="62" y="818" class="method">+ onEvent(event : HospitalEvent) : void</text>
+  <text x="62" y="836" class="method">+ getRecentActivities(limit : int) : List&lt;ActivityLog&gt;</text>
+  <text x="62" y="854" class="method">+ getAllActivities() : List&lt;ActivityLog&gt;</text>
+  <text x="62" y="872" class="method">+ getActivitiesByType(EventType) : List&lt;ActivityLog&gt;</text>
+
+  <!-- DoctorService (x=428, y=684, w=352, h=234) -->
+  <rect x="428" y="684" width="352" height="234" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="428" y="684" width="352" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="428" y1="718" x2="780" y2="718" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="604" y="706" text-anchor="middle" class="cls-name">DoctorService</text>
+  <text x="442" y="736" class="member">- doctorRepo : DataRepository&lt;Doctor&gt;</text>
+  <text x="442" y="752" class="member">- departmentService : DepartmentService</text>
+  <text x="442" y="768" class="member">- userRepo : DataRepository&lt;User&gt;</text>
+  <line x1="428" y1="778" x2="780" y2="778" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="442" y="797" class="method">+ addDoctor(Doctor) : Doctor   + updateDoctor(Doctor)</text>
+  <text x="442" y="814" class="method">+ activateDoctor(id) / + deactivateDoctor(id)</text>
+  <text x="442" y="831" class="method">+ deleteDoctor(id) : void</text>
+  <text x="442" y="848" class="method">+ getDoctorById(id) / + getDoctorByUserId(userId)</text>
+  <text x="442" y="865" class="method">+ getDoctorsByDepartment(deptId) : List&lt;Doctor&gt;</text>
+  <text x="442" y="882" class="method">+ generateDailySlots(docId, date) : List&lt;LocalTime&gt;</text>
+  <text x="442" y="899" class="method">+ getAllDoctors() : List&lt;Doctor&gt;</text>
+
+  <!-- DoctorService -> DepartmentService -->
+  <line x1="604" y1="684" x2="604" y2="652" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <text x="613" y="672" class="mult">1</text>
+
+  <!-- ==================== TIER 2 RIGHT: service.reception (x=835..2148, y=444..758) ==================== -->
+  <rect x="835" y="424" width="175" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="922" y="438" text-anchor="middle" class="pkg-label">service.reception</text>
+  <rect x="835" y="444" width="1313" height="316" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- PatientService (x=855, y=462, w=380, h=220) -->
+  <rect x="855" y="462" width="380" height="220" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="855" y="462" width="380" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="855" y1="496" x2="1235" y2="496" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1045" y="484" text-anchor="middle" class="cls-name">PatientService</text>
+  <text x="869" y="516" class="member">- patientRepo : DataRepository&lt;Patient&gt;</text>
+  <text x="869" y="533" class="member">- eventPublisher : EventPublisher</text>
+  <line x1="855" y1="544" x2="1235" y2="544" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="869" y="564" class="method">+ PatientService(repo, [eventPublisher])</text>
+  <text x="869" y="582" class="method">+ registerPatient(Patient) : Patient</text>
+  <text x="869" y="600" class="method">+ updatePatient(Patient) : void</text>
+  <text x="869" y="618" class="method">+ getPatientById(id) : Patient</text>
+  <text x="869" y="636" class="method">+ searchPatients(keyword) : List&lt;Patient&gt;</text>
+  <text x="869" y="654" class="method">+ getAllPatients() : List&lt;Patient&gt;</text>
+
+  <!-- AppointmentService (x=1265, y=462, w=430, h=282) -->
+  <rect x="1265" y="462" width="430" height="282" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1265" y="462" width="430" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1265" y1="496" x2="1695" y2="496" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1480" y="484" text-anchor="middle" class="cls-name">AppointmentService</text>
+  <text x="1279" y="515" class="member">- appointmentRepo : DataRepository&lt;Appointment&gt;</text>
+  <text x="1279" y="531" class="member">- patientService : PatientService</text>
+  <text x="1279" y="547" class="member">- doctorService : DoctorService</text>
+  <text x="1279" y="563" class="member">- eventPublisher : EventPublisher</text>
+  <line x1="1265" y1="573" x2="1695" y2="573" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1279" y="592" class="method">+ bookAppointment(patId, docId, date, slot, notes)</text>
+  <text x="1279" y="609" class="method">+ rescheduleAppointment(aptId, newDate, newSlot)</text>
+  <text x="1279" y="626" class="method">+ cancelAppointment(aptId) : void</text>
+  <text x="1279" y="643" class="method">+ transitionStatus(aptId, action) : void</text>
+  <text x="1279" y="660" class="method">+ revertStatus(aptId, AppointmentStatus) : void</text>
+  <text x="1279" y="677" class="method">+ getAvailableSlots(docId, date) : List&lt;LocalTime&gt;</text>
+  <text x="1279" y="694" class="method">+ getDoctorSchedule(docId, date) : List&lt;Appointment&gt;</text>
+  <text x="1279" y="711" class="method">+ getAppointmentById / getAllAppointments / ByDate / ByPatient</text>
+  <text x="1279" y="728" class="method">- stateFor(AppointmentStatus) : AppointmentState</text>
+
+  <!-- QueueService (x=1722, y=462, w=410, h=282) -->
+  <rect x="1722" y="462" width="410" height="282" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1722" y="462" width="410" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1722" y1="496" x2="2132" y2="496" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1927" y="484" text-anchor="middle" class="cls-name">QueueService</text>
+  <text x="1736" y="515" class="member">- queueRepo : DataRepository&lt;QueueEntry&gt;</text>
+  <text x="1736" y="531" class="member">- eventPublisher : EventPublisher</text>
+  <text x="1736" y="547" class="member">- orderingStrategy : QueueOrderingStrategy</text>
+  <line x1="1722" y1="558" x2="2132" y2="558" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1736" y="577" class="method">+ setOrderingStrategy(QueueOrderingStrategy) : void</text>
+  <text x="1736" y="594" class="method">+ checkInPatient(aptId, patId, docId, prio) : QueueEntry</text>
+  <text x="1736" y="611" class="method">+ callNextPatient(doctorId) : QueueEntry</text>
+  <text x="1736" y="628" class="method">+ startConsultation(queueEntryId) : QueueEntry</text>
+  <text x="1736" y="645" class="method">+ completeQueueEntry(queueEntryId) : QueueEntry</text>
+  <text x="1736" y="662" class="method">+ handleNoResponse(queueEntryId) : void</text>
+  <text x="1736" y="679" class="method">+ removeQueueEntry(id) / + restoreStatus(id, status)</text>
+  <text x="1736" y="696" class="method">+ getDoctorQueue(docId) / + getActiveDoctorQueue(docId)</text>
+  <text x="1736" y="713" class="method">+ getQueueEntryByAppointmentId(aptId) : Optional&lt;QueueEntry&gt;</text>
+  <text x="1736" y="730" class="method">- nextToken(entries) : String  [A-001, A-002...]</text>
+
+  <!-- AppointmentService -> PatientService & DoctorService -->
+  <line x1="1265" y1="560" x2="1237" y2="560" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <polyline points="1265,715 812,715 812,795 782,795" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <text x="794" y="787" class="mult">1</text>
+
+  <!-- HospitalFacade o-- Services (clean horizontal distribution bus at y=406) -->
+  <line x1="1026" y1="368" x2="1026" y2="406" stroke="#0F172A" stroke-width="1.6" marker-start="url(#uml-aggr)"/>
+  <line x1="225" y1="406" x2="1927" y2="406" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="225" y1="406" x2="225" y2="460" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <line x1="604" y1="406" x2="604" y2="460" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <line x1="1045" y1="406" x2="1045" y2="460" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <line x1="1480" y1="406" x2="1480" y2="460" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <line x1="1927" y1="406" x2="1927" y2="460" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+  <!-- Repository dependency indicator on right rail -->
+  <polyline points="1548,195 1522,195 1522,406" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1518" y="398" text-anchor="end" class="rel-lbl">All services depend on DataRepository&lt;T&gt;</text>
+
+  <!-- ==================== TIER 3 LEFT: service.reception.state (STATE PATTERN, x=32..1355, y=975..1392) ==================== -->
+  <rect x="32" y="955" width="235" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="149" y="969" text-anchor="middle" class="pkg-label">service.reception.state</text>
+  <rect x="32" y="975" width="1325" height="418" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- AppointmentState Interface (x=54, y=995, w=365, h=156) -->
+  <rect x="54" y="995" width="365" height="156" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="54" y="995" width="365" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="54" y1="1035" x2="419" y2="1035" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="236" y="1011" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • State Pattern&gt;&gt;</text>
+  <text x="236" y="1028" text-anchor="middle" class="cls-name-it">AppointmentState</text>
+  <text x="68" y="1054" class="method">+ checkIn(Appointment) : void</text>
+  <text x="68" y="1072" class="method">+ startConsultation(Appointment) : void</text>
+  <text x="68" y="1090" class="method">+ complete(Appointment) : void</text>
+  <text x="68" y="1108" class="method">+ cancel(Appointment) : void</text>
+  <text x="68" y="1126" class="method">+ markNoShow(Appointment) : void</text>
+
+  <!-- BaseAppointmentState Abstract Class (x=515, y=995, w=505, h=156) -->
+  <rect x="515" y="995" width="505" height="156" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="515" y="995" width="505" height="40" rx="4" fill="#EFF6FF"/>
+  <line x1="515" y1="1035" x2="1020" y2="1035" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="767" y="1011" text-anchor="middle" class="cls-stereo">&lt;&lt;abstract • package-private&gt;&gt;</text>
+  <text x="767" y="1028" text-anchor="middle" class="cls-name-it">~BaseAppointmentState</text>
+  <text x="529" y="1055" class="method"># transition(Appointment, AppointmentStatus) : void</text>
+  <text x="529" y="1074" class="method"># reject(action : String) : void  [throws InvalidStateTransitionException]</text>
+  <text x="529" y="1094" class="method">+ checkIn / startConsultation / complete / cancel / markNoShow</text>
+  <text x="529" y="1112" class="member">  (default implementations delegate to reject(action))</text>
+
+  <!-- BaseAppointmentState ..|> AppointmentState -->
+  <line x1="515" y1="1073" x2="421" y2="1073" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- 6 Concrete States in a clean horizontal row (y=1215..1375) -->
+  <!-- 1. BookedState (x=50, w=205) -->
+  <rect x="50" y="1215" width="205" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="50" y="1215" width="205" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="50" y1="1247" x2="255" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="152" y="1236" text-anchor="middle" class="cls-name">BookedState</text>
+  <text x="60" y="1268" class="method">+ checkIn(apt)</text>
+  <text x="60" y="1285" class="member">   -&gt; CHECKED_IN</text>
+  <text x="60" y="1305" class="method">+ cancel(apt) -&gt; CANCELLED</text>
+  <text x="60" y="1325" class="method">+ markNoShow(apt)</text>
+  <text x="60" y="1342" class="member">   -&gt; NO_SHOW</text>
+
+  <!-- 2. CheckedInState (x=270, w=215) -->
+  <rect x="270" y="1215" width="215" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="270" y="1215" width="215" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="270" y1="1247" x2="485" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="377" y="1236" text-anchor="middle" class="cls-name">CheckedInState</text>
+  <text x="280" y="1268" class="method">+ startConsultation(apt)</text>
+  <text x="280" y="1285" class="member">   -&gt; IN_PROGRESS</text>
+  <text x="280" y="1305" class="method">+ cancel(apt) -&gt; CANCELLED</text>
+  <text x="280" y="1325" class="method">+ markNoShow(apt)</text>
+  <text x="280" y="1342" class="member">   -&gt; NO_SHOW</text>
+
+  <!-- 3. InProgressState (x=500, w=205) -->
+  <rect x="500" y="1215" width="205" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="500" y="1215" width="205" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="500" y1="1247" x2="705" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="602" y="1236" text-anchor="middle" class="cls-name">InProgressState</text>
+  <text x="510" y="1268" class="method">+ complete(apt)</text>
+  <text x="510" y="1286" class="member">   -&gt; COMPLETED</text>
+  <text x="510" y="1318" class="member">  (all other actions</text>
+  <text x="510" y="1335" class="member">   rejected)</text>
+
+  <!-- 4. CompletedState (x=720, w=195) -->
+  <rect x="720" y="1215" width="195" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="720" y="1215" width="195" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="720" y1="1247" x2="915" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="817" y="1236" text-anchor="middle" class="cls-name">CompletedState</text>
+  <text x="732" y="1276" class="member">(Terminal state:</text>
+  <text x="732" y="1294" class="member"> inherits all reject()</text>
+  <text x="732" y="1312" class="member"> methods from base)</text>
+
+  <!-- 5. CancelledState (x=930, w=195) -->
+  <rect x="930" y="1215" width="195" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="930" y="1215" width="195" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="930" y1="1247" x2="1125" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1027" y="1236" text-anchor="middle" class="cls-name">CancelledState</text>
+  <text x="942" y="1276" class="member">(Terminal state:</text>
+  <text x="942" y="1294" class="member"> inherits all reject()</text>
+  <text x="942" y="1312" class="member"> methods from base)</text>
+
+  <!-- 6. NoShowState (x=1140, w=195) -->
+  <rect x="1140" y="1215" width="195" height="158" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1140" y="1215" width="195" height="32" rx="4" fill="#F8FAFC"/>
+  <line x1="1140" y1="1247" x2="1335" y2="1247" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1237" y="1236" text-anchor="middle" class="cls-name">NoShowState</text>
+  <text x="1152" y="1276" class="member">(Terminal state:</text>
+  <text x="1152" y="1294" class="member"> inherits all reject()</text>
+  <text x="1152" y="1312" class="member"> methods from base)</text>
+
+  <!-- Inheritance tree from 6 Concrete States up to BaseAppointmentState -->
+  <line x1="152" y1="1215" x2="152" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="377" y1="1215" x2="377" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="602" y1="1215" x2="602" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="817" y1="1215" x2="817" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1027" y1="1215" x2="1027" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="1237" y1="1215" x2="1237" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="152" y1="1182" x2="1237" y2="1182" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="767" y1="1182" x2="767" y2="1153" stroke="#0F172A" stroke-width="1.6" marker-end="url(#uml-inherit-solid)"/>
+
+  <!-- AppointmentService ..> AppointmentState (stateFor factory method) -->
+  <polyline points="1330,744 1330,945 236,945 236,993" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <rect x="815" y="936" width="240" height="18" fill="#FFFFFF"/>
+  <text x="935" y="949" text-anchor="middle" class="rel-lbl">&lt;&lt;delegates via stateFor(status)&gt;&gt;</text>
+
+  <!-- ==================== TIER 3 RIGHT: service.reception.strategy (STRATEGY PATTERN, x=1395..2148, y=810..1392) ==================== -->
+  <rect x="1395" y="790" width="255" height="20" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1522" y="804" text-anchor="middle" class="pkg-label">service.reception.strategy</text>
+  <rect x="1395" y="810" width="753" height="583" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- QueueOrderingStrategy Interface (x=1535, y=832, w=475, h=116) -->
+  <rect x="1535" y="832" width="475" height="116" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="1535" y="832" width="475" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1535" y1="872" x2="2010" y2="872" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1772" y="848" text-anchor="middle" class="cls-stereo">&lt;&lt;interface • Strategy Pattern&gt;&gt;</text>
+  <text x="1772" y="865" text-anchor="middle" class="cls-name-it">QueueOrderingStrategy</text>
+  <text x="1549" y="896" class="method">+ selectNext(waiting : List&lt;QueueEntry&gt;) : Optional&lt;QueueEntry&gt;</text>
+  <text x="1549" y="918" class="method">+ sortQueue(waiting : List&lt;QueueEntry&gt;) : List&lt;QueueEntry&gt;</text>
+
+  <!-- QueueService o-- QueueOrderingStrategy -->
+  <polyline points="1927,744 1927,830" fill="none" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="1937" y="764" class="mult">1</text>
+  <text x="1937" y="823" class="mult">1</text>
+  <text x="1920" y="786" text-anchor="end" class="rel-lbl">orderingStrategy</text>
+
+  <!-- 3 Concrete Strategies -->
+  <!-- FifoQueueStrategy (x=1415, y=1020, w=230, h=150) -->
+  <rect x="1415" y="1020" width="230" height="150" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1415" y="1020" width="230" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1415" y1="1054" x2="1645" y2="1054" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1530" y="1042" text-anchor="middle" class="cls-name">FifoQueueStrategy</text>
+  <text x="1427" y="1078" class="method">+ selectNext(waiting)</text>
+  <text x="1427" y="1098" class="method">+ sortQueue(waiting)</text>
+  <text x="1427" y="1124" class="member">  Orders strictly by</text>
+  <text x="1427" y="1141" class="member">  checkInTime ascending</text>
+
+  <!-- PriorityQueueStrategy (x=1660, y=1020, w=235, h=150) -->
+  <rect x="1660" y="1020" width="235" height="150" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1660" y="1020" width="235" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1660" y1="1054" x2="1895" y2="1054" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="1777" y="1042" text-anchor="middle" class="cls-name">PriorityQueueStrategy</text>
+  <text x="1672" y="1078" class="method">+ selectNext(waiting)</text>
+  <text x="1672" y="1098" class="method">+ sortQueue(waiting)</text>
+  <text x="1672" y="1118" class="method">- priorityWeight(prio) : int</text>
+  <text x="1672" y="1141" class="member">  Weight desc, then FIFO</text>
+
+  <!-- AgingPriorityStrategy (x=1415, y=1205, w=712, h=166) -->
+  <rect x="1910" y="1020" width="222" height="150" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1910" y="1020" width="222" height="34" rx="4" fill="#F8FAFC"/>
+  <line x1="1910" y1="1054" x2="2132" y2="1054" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="2021" y="1042" text-anchor="middle" class="cls-name">AgingPriorityStrategy</text>
+  <text x="1920" y="1074" class="member">- MINUTES_PER_LEVEL = 30</text>
+  <text x="1920" y="1094" class="method">+ selectNext(waiting)</text>
+  <text x="1920" y="1112" class="method">+ sortQueue(waiting)</text>
+  <text x="1920" y="1130" class="method">- effectivePriority(e,now)</text>
+  <text x="1920" y="1150" class="member">  Capped at URGENT (3)</text>
+
+  <!-- Realization tree for 3 Strategies -->
+  <line x1="1530" y1="1020" x2="1530" y2="984" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1777" y1="1020" x2="1777" y2="984" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="2021" y1="1020" x2="2021" y2="984" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1530" y1="984" x2="2021" y2="984" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1772" y1="984" x2="1772" y2="950" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+
+  <!-- Strategy Runtime Note Box inside strategy package -->
+  <rect x="1415" y="1205" width="717" height="166" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="1433" y="1230" class="note-bold">Design Pattern Highlights (Part B):</text>
+  <text x="1433" y="1253" class="note-txt">• Composition Root (AppContext): Non-Singleton factory wiring 11 FileRepositories, EventPublisher, 11 Services &amp; HospitalFacade.</text>
+  <text x="1433" y="1275" class="note-txt">• Facade Pattern (HospitalFacade): Enforces RBAC (authService.requireRole), today-only guards &amp; multi-step rollback blocks.</text>
+  <text x="1433" y="1297" class="note-txt">• State Pattern (AppointmentState): Encapsulates valid status transitions; illegal transitions throw InvalidStateTransitionException.</text>
+  <text x="1433" y="1319" class="note-txt">• Strategy Pattern (QueueOrderingStrategy): Swappable at runtime via QueueService.setOrderingStrategy(...) from Live Queue UI.</text>
+  <text x="1433" y="1341" class="note-txt">• Repository Pattern (DataRepository&lt;T&gt;): Decouples all services from Gson serialization &amp; atomic .tmp file persistence.</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="32" y="1412" width="2116" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="56" y="1441" class="note-bold">UML Legend:</text>
+  <line x1="165" y1="1436" x2="225" y2="1436" stroke="#0F172A" stroke-width="1.6" marker-end="url(#uml-inherit-solid)"/>
+  <text x="237" y="1441" class="note-txt">Inheritance (extends)</text>
+
+  <line x1="415" y1="1436" x2="475" y2="1436" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-realize)"/>
+  <text x="487" y="1441" class="note-txt">Realization (implements)</text>
+
+  <line x1="685" y1="1436" x2="745" y2="1436" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="757" y="1441" class="note-txt">Composition</text>
+
+  <line x1="885" y1="1436" x2="945" y2="1436" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="957" y="1441" class="note-txt">Aggregation</text>
+
+  <line x1="1080" y1="1436" x2="1140" y2="1436" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+  <text x="1152" y="1441" class="note-txt">Dependency (&lt;&lt;uses&gt;&gt; / &lt;&lt;creates&gt;&gt;)</text>
+
+  <text x="1450" y="1441" class="note-txt">Visibility:  + public   # protected   ~ package-private   - private</text>
+</svg>

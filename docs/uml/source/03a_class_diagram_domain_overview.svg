@@ -1,0 +1,518 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1500" viewBox="0 0 2180 1500">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .pkg-label { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0D9488; }
+      .cls-stereo { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .cls-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .cls-name-it { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; font-style: italic; fill: #0F172A; }
+      .member { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.3px; fill: #1E293B; }
+      .method { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.3px; fill: #0F172A; }
+      .enum-val { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.2px; font-weight: 600; fill: #0F766E; }
+      .rel-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+      .mult { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .note-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+    </style>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-inherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="11.5" markerHeight="10" orient="auto">
+      <polygon points="1,1 15,7 1,13" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#0F172A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="13" markerHeight="8.8" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="2180" height="1500" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="2180" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="2180" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Hospital — Class Diagram (Part A: Core Domain Model)</text>
+  <text x="36" y="56" class="subtitle">Package org.careflow.hospital.model — All 21 Domain Types (Identifiable, 11 Entities, 4 Value/Embedded Classes, 6 Enums) &amp; Multiplicities</text>
+  <text x="2144" y="46" text-anchor="end" class="subtitle">Diagram 03a • Domain Model</text>
+
+  <!-- Outer Package Frame -->
+  <rect x="28" y="94" width="185" height="22" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="120" y="109" text-anchor="middle" class="pkg-label">org.careflow.hospital.model</text>
+  <rect x="28" y="116" width="2124" height="1296" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- ==================== TOP CONTRACT ROW: Identifiable + Note + ActivityLog ==================== -->
+  <!-- Identifiable Interface (x=830, y=134, w=290, h=74) -->
+  <rect x="830" y="134" width="290" height="74" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.0"/>
+  <rect x="830" y="134" width="290" height="42" rx="4" fill="#F0FDFA"/>
+  <line x1="830" y1="176" x2="1120" y2="176" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="975" y="151" text-anchor="middle" class="cls-stereo">&lt;&lt;interface&gt;&gt;</text>
+  <text x="975" y="169" text-anchor="middle" class="cls-name-it">Identifiable</text>
+  <text x="844" y="196" class="method">+ getId() : String</text>
+
+  <!-- Identifiable Contract Note (x=1160, y=134, w=500, h=74) -->
+  <rect x="1160" y="134" width="500" height="74" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+  <text x="1176" y="154" class="note-bold">Realization Contract (&lt;&lt;implements Identifiable&gt;&gt;):</text>
+  <text x="1176" y="173" class="note-txt">Implemented by all 11 root repository entities: User, Department, Doctor, Patient,</text>
+  <text x="1176" y="191" class="note-txt">Appointment, QueueEntry, Consultation, Prescription, Medication, Invoice, ActivityLog.</text>
+  <line x1="1160" y1="171" x2="1122" y2="171" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- ActivityLog (x=1710, y=134, w=414, h=148) -->
+  <rect x="1710" y="134" width="414" height="148" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1710" y="134" width="414" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1710" y1="174" x2="2124" y2="174" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1917" y="150" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="1917" y="167" text-anchor="middle" class="cls-name">ActivityLog</text>
+  <text x="1724" y="192" class="member">- id : String</text>
+  <text x="1724" y="208" class="member">- eventType : observer.EventType</text>
+  <text x="1724" y="224" class="member">- description : String</text>
+  <text x="1724" y="240" class="member">- timestamp : LocalDateTime</text>
+  <line x1="1710" y1="249" x2="2124" y2="249" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1724" y="268" class="method">+ ActivityLog(id, type, desc, ts) / + getters &amp; setters</text>
+
+  <!-- ==================== TIER 1: STAFF, ROLES & DEPARTMENTS (y=236..516) ==================== -->
+  <!-- Role Enum (x=54, y=250, w=205, h=154) -->
+  <rect x="54" y="250" width="205" height="154" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="54" y="250" width="205" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="54" y1="290" x2="259" y2="290" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="156" y="266" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="156" y="283" text-anchor="middle" class="cls-name">Role</text>
+  <text x="68" y="310" class="enum-val">ADMIN</text>
+  <text x="68" y="328" class="enum-val">RECEPTIONIST</text>
+  <text x="68" y="346" class="enum-val">DOCTOR</text>
+  <text x="68" y="364" class="enum-val">PHARMACIST</text>
+  <text x="68" y="382" class="enum-val">ACCOUNTANT</text>
+
+  <!-- User (x=320, y=236, w=340, h=202) -->
+  <rect x="320" y="236" width="340" height="202" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="320" y="236" width="340" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="320" y1="276" x2="660" y2="276" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="490" y="252" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="490" y="269" text-anchor="middle" class="cls-name">User</text>
+  <text x="334" y="295" class="member">- id : String</text>
+  <text x="334" y="312" class="member">- username : String</text>
+  <text x="334" y="329" class="member">- password : String</text>
+  <text x="334" y="346" class="member">- fullName : String</text>
+  <text x="334" y="363" class="member">- role : Role</text>
+  <text x="334" y="380" class="member">- active : boolean</text>
+  <line x1="320" y1="390" x2="660" y2="390" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="334" y="408" class="method">+ User(id, username, pwd, fullName, role)</text>
+  <text x="334" y="425" class="method">+ getId() / + isActive() / + getters &amp; setters</text>
+
+  <!-- Doctor (x=765, y=236, w=420, h=284) -->
+  <rect x="765" y="236" width="420" height="284" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="765" y="236" width="420" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="765" y1="276" x2="1185" y2="276" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="975" y="252" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="975" y="269" text-anchor="middle" class="cls-name">Doctor</text>
+  <text x="779" y="294" class="member">- id : String</text>
+  <text x="779" y="310" class="member">- userId : String</text>
+  <text x="779" y="326" class="member">- fullName : String</text>
+  <text x="779" y="342" class="member">- phone : String</text>
+  <text x="779" y="358" class="member">- departmentId : String</text>
+  <text x="779" y="374" class="member">- specialty : String</text>
+  <text x="779" y="390" class="member">- workingDays : Set&lt;DayOfWeek&gt;</text>
+  <text x="779" y="406" class="member">- shiftStart : LocalTime</text>
+  <text x="779" y="422" class="member">- shiftEnd : LocalTime</text>
+  <text x="779" y="438" class="member">- slotDurationMinutes : int</text>
+  <text x="779" y="454" class="member">- consultationFee : double</text>
+  <text x="779" y="470" class="member">- active : boolean</text>
+  <line x1="765" y1="479" x2="1185" y2="479" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="779" y="497" class="method">+ Doctor(id, userId, ..., fee)</text>
+  <text x="779" y="512" class="method">+ getId() / + isActive() / + getters &amp; setters</text>
+
+  <!-- Department (x=1305, y=284, w=345, h=154) -->
+  <rect x="1305" y="284" width="345" height="154" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1305" y="284" width="345" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1305" y1="324" x2="1650" y2="324" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1477" y="300" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="1477" y="317" text-anchor="middle" class="cls-name">Department</text>
+  <text x="1319" y="343" class="member">- id : String</text>
+  <text x="1319" y="360" class="member">- name : String</text>
+  <text x="1319" y="377" class="member">- description : String</text>
+  <line x1="1305" y1="388" x2="1650" y2="388" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1319" y="407" class="method">+ Department(id, name, description)</text>
+  <text x="1319" y="424" class="method">+ getId() / + getters &amp; setters</text>
+
+  <!-- Identifiable realization lines to top entities -->
+  <line x1="975" y1="236" x2="975" y2="210" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#uml-inherit)"/>
+  <polyline points="490,236 490,222 890,222 890,210" fill="none" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uml-inherit)"/>
+  <polyline points="1477,284 1477,222 1060,222 1060,210" fill="none" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uml-inherit)"/>
+
+  <!-- ==================== TIER 2: PATIENT, APPOINTMENT & QUEUE (y=585..875) ==================== -->
+  <!-- Patient (x=54, y=585, w=380, h=250) -->
+  <rect x="54" y="585" width="380" height="250" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="54" y="585" width="380" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="54" y1="625" x2="434" y2="625" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="244" y="601" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="244" y="618" text-anchor="middle" class="cls-name">Patient</text>
+  <text x="68" y="644" class="member">- id : String</text>
+  <text x="68" y="661" class="member">- fullName : String</text>
+  <text x="68" y="678" class="member">- phone : String</text>
+  <text x="68" y="695" class="member">- address : String</text>
+  <text x="68" y="712" class="member">- dateOfBirth : LocalDate</text>
+  <text x="68" y="729" class="member">- emergencyContact : String</text>
+  <text x="68" y="746" class="member">- allergies : String</text>
+  <text x="68" y="763" class="member">- active : boolean</text>
+  <line x1="54" y1="773" x2="434" y2="773" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="68" y="792" class="method">+ Patient(id, fullName, phone, ...)</text>
+  <text x="68" y="809" class="method">+ getAge() : int</text>
+  <text x="68" y="825" class="method">+ getId() / + isActive() / + getters &amp; setters</text>
+
+  <!-- AppointmentStatus Enum (x=500, y=585, w=200, h=172) -->
+  <rect x="500" y="585" width="200" height="172" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="500" y="585" width="200" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="500" y1="625" x2="700" y2="625" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="600" y="601" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="600" y="618" text-anchor="middle" class="cls-name">AppointmentStatus</text>
+  <text x="514" y="644" class="enum-val">BOOKED</text>
+  <text x="514" y="662" class="enum-val">CHECKED_IN</text>
+  <text x="514" y="680" class="enum-val">IN_PROGRESS</text>
+  <text x="514" y="698" class="enum-val">COMPLETED</text>
+  <text x="514" y="716" class="enum-val">CANCELLED</text>
+  <text x="514" y="734" class="enum-val">NO_SHOW</text>
+
+  <!-- Appointment (x=765, y=585, w=420, h=242) -->
+  <rect x="765" y="585" width="420" height="242" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="765" y="585" width="420" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="765" y1="625" x2="1185" y2="625" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="975" y="601" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="975" y="618" text-anchor="middle" class="cls-name">Appointment</text>
+  <text x="779" y="644" class="member">- id : String</text>
+  <text x="779" y="661" class="member">- patientId : String</text>
+  <text x="779" y="678" class="member">- doctorId : String</text>
+  <text x="779" y="695" class="member">- departmentId : String</text>
+  <text x="779" y="712" class="member">- date : LocalDate</text>
+  <text x="779" y="729" class="member">- timeSlot : LocalTime</text>
+  <text x="779" y="746" class="member">- status : AppointmentStatus</text>
+  <text x="779" y="763" class="member">- notes : String</text>
+  <line x1="765" y1="774" x2="1185" y2="774" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="779" y="793" class="method">+ Appointment(id, patientId, doctorId, deptId, ...)</text>
+  <text x="779" y="810" class="method">+ getId() / + getStatus() / + getters &amp; setters</text>
+
+  <!-- QueueEntry (x=1305, y=585, w=415, h=242) -->
+  <rect x="1305" y="585" width="415" height="242" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1305" y="585" width="415" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1305" y1="625" x2="1720" y2="625" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1512" y="601" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="1512" y="618" text-anchor="middle" class="cls-name">QueueEntry</text>
+  <text x="1319" y="644" class="member">- id : String</text>
+  <text x="1319" y="661" class="member">- appointmentId : String</text>
+  <text x="1319" y="678" class="member">- patientId : String</text>
+  <text x="1319" y="695" class="member">- doctorId : String</text>
+  <text x="1319" y="712" class="member">- token : String</text>
+  <text x="1319" y="729" class="member">- priority : PriorityLevel</text>
+  <text x="1319" y="746" class="member">- checkInTime : LocalDateTime</text>
+  <text x="1319" y="763" class="member">- status : QueueStatus</text>
+  <line x1="1305" y1="774" x2="1720" y2="774" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1319" y="793" class="method">+ QueueEntry(id, aptId, patId, docId, token, prio)</text>
+  <text x="1319" y="810" class="method">+ getId() / + getToken() / + getters &amp; setters</text>
+
+  <!-- QueueStatus Enum (x=1795, y=545, w=220, h=154) -->
+  <rect x="1795" y="545" width="220" height="154" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="1795" y="545" width="220" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1795" y1="585" x2="2015" y2="585" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1905" y="561" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="1905" y="578" text-anchor="middle" class="cls-name">QueueStatus</text>
+  <text x="1809" y="604" class="enum-val">WAITING</text>
+  <text x="1809" y="622" class="enum-val">CALLED</text>
+  <text x="1809" y="640" class="enum-val">IN_CONSULTATION</text>
+  <text x="1809" y="658" class="enum-val">COMPLETED</text>
+  <text x="1809" y="676" class="enum-val">NO_SHOW</text>
+
+  <!-- PriorityLevel Enum (x=1795, y=715, w=260, h=152) -->
+  <rect x="1795" y="715" width="260" height="152" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="1795" y="715" width="260" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1795" y1="755" x2="2055" y2="755" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1925" y="731" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="1925" y="748" text-anchor="middle" class="cls-name">PriorityLevel</text>
+  <text x="1809" y="773" class="enum-val">NORMAL(1), HIGH(2), URGENT(3)</text>
+  <line x1="1795" y1="784" x2="2055" y2="784" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1809" y="803" class="member">- weight : int</text>
+  <line x1="1795" y1="813" x2="2055" y2="813" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1809" y="833" class="method">+ getWeight() : int</text>
+
+  <!-- ==================== TIER 3: CLINICAL, PHARMACY & BILLING (y=930..1390) ==================== -->
+  <!-- VitalSigns Value Object (x=54, y=955, w=295, h=176) -->
+  <rect x="54" y="955" width="295" height="176" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="54" y="955" width="295" height="40" rx="4" fill="#F8FAFC"/>
+  <line x1="54" y1="995" x2="349" y2="995" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="201" y="971" text-anchor="middle" class="cls-stereo">&lt;&lt;value object&gt;&gt;</text>
+  <text x="201" y="988" text-anchor="middle" class="cls-name">VitalSigns</text>
+  <text x="68" y="1014" class="member">- bloodPressure : String</text>
+  <text x="68" y="1031" class="member">- heartRate : int</text>
+  <text x="68" y="1048" class="member">- temperature : double</text>
+  <text x="68" y="1065" class="member">- oxygenSaturation : int</text>
+  <line x1="54" y1="1076" x2="349" y2="1076" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="68" y="1096" class="method">+ VitalSigns(bp, hr, temp, spo2)</text>
+  <text x="68" y="1113" class="method">+ getters &amp; setters</text>
+
+  <!-- Consultation (x=405, y=925, w=390, h=282) -->
+  <rect x="405" y="925" width="390" height="282" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="405" y="925" width="390" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="405" y1="965" x2="795" y2="965" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="600" y="941" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="600" y="958" text-anchor="middle" class="cls-name">Consultation</text>
+  <text x="419" y="984" class="member">- id : String</text>
+  <text x="419" y="1000" class="member">- appointmentId : String</text>
+  <text x="419" y="1016" class="member">- patientId : String</text>
+  <text x="419" y="1032" class="member">- doctorId : String</text>
+  <text x="419" y="1048" class="member">- consultationDate : LocalDateTime</text>
+  <text x="419" y="1064" class="member">- symptoms : String</text>
+  <text x="419" y="1080" class="member">- vitalSigns : VitalSigns</text>
+  <text x="419" y="1096" class="member">- diagnosis : String</text>
+  <text x="419" y="1112" class="member">- clinicalNotes : String</text>
+  <text x="419" y="1128" class="member">- requestedTests : List&lt;String&gt;</text>
+  <text x="419" y="1144" class="member">- prescriptionId : String</text>
+  <line x1="405" y1="1154" x2="795" y2="1154" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="419" y="1174" class="method">+ Consultation()  [built via ConsultationBuilder]</text>
+  <text x="419" y="1191" class="method">+ getId() / + getters &amp; setters</text>
+
+  <!-- PrescriptionStatus Enum (x=54, y=1185, w=235, h=140) -->
+  <rect x="54" y="1185" width="235" height="140" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="54" y="1185" width="235" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="54" y1="1225" x2="289" y2="1225" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="171" y="1201" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="171" y="1218" text-anchor="middle" class="cls-name">PrescriptionStatus</text>
+  <text x="68" y="1244" class="enum-val">PENDING</text>
+  <text x="68" y="1262" class="enum-val">PARTIALLY_DISPENSED</text>
+  <text x="68" y="1280" class="enum-val">DISPENSED</text>
+  <text x="68" y="1298" class="enum-val">REJECTED</text>
+
+  <!-- Prescription (x=925, y=925, w=380, h=222) -->
+  <rect x="925" y="925" width="380" height="222" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="925" y="925" width="380" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="925" y1="965" x2="1305" y2="965" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1115" y="941" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="1115" y="958" text-anchor="middle" class="cls-name">Prescription</text>
+  <text x="939" y="984" class="member">- id : String</text>
+  <text x="939" y="1001" class="member">- consultationId : String</text>
+  <text x="939" y="1018" class="member">- patientId : String</text>
+  <text x="939" y="1035" class="member">- doctorId : String</text>
+  <text x="939" y="1052" class="member">- issuedAt : LocalDateTime</text>
+  <text x="939" y="1069" class="member">- status : PrescriptionStatus</text>
+  <text x="939" y="1086" class="member">- items : List&lt;PrescriptionItem&gt;</text>
+  <line x1="925" y1="1097" x2="1305" y2="1097" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="939" y="1116" class="method">+ Prescription(id, conId, patId, docId, items)</text>
+  <text x="939" y="1133" class="method">+ getId() / + getItems() / + getters &amp; setters</text>
+
+  <!-- PrescriptionItem (x=925, y=1195, w=380, h=202) -->
+  <rect x="925" y="1195" width="380" height="202" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="925" y="1195" width="380" height="38" rx="4" fill="#F8FAFC"/>
+  <line x1="925" y1="1233" x2="1305" y2="1233" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1115" y="1210" text-anchor="middle" class="cls-stereo">&lt;&lt;value object&gt;&gt;</text>
+  <text x="1115" y="1226" text-anchor="middle" class="cls-name">PrescriptionItem</text>
+  <text x="939" y="1250" class="member">- medicationId : String</text>
+  <text x="939" y="1266" class="member">- medicationName : String</text>
+  <text x="939" y="1282" class="member">- dosage / frequency : String</text>
+  <text x="939" y="1298" class="member">- durationDays : int</text>
+  <text x="939" y="1314" class="member">- quantityRequested : int</text>
+  <text x="939" y="1330" class="member">- quantityDispensed : int</text>
+  <text x="939" y="1346" class="member">- instructions : String</text>
+  <line x1="925" y1="1356" x2="1305" y2="1356" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="939" y="1378" class="method">+ PrescriptionItem(...) / + getters &amp; setters</text>
+
+  <!-- Medication (x=405, y=1236, w=390, h=162) -->
+  <rect x="405" y="1236" width="390" height="162" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="405" y="1236" width="390" height="38" rx="4" fill="#F0FDFA"/>
+  <line x1="405" y1="1274" x2="795" y2="1274" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="600" y="1251" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="600" y="1267" text-anchor="middle" class="cls-name">Medication</text>
+  <text x="419" y="1292" class="member">- id : String   - name : String   - category : String</text>
+  <text x="419" y="1309" class="member">- stockQuantity : int   - reorderLevel : int</text>
+  <text x="419" y="1326" class="member">- unitPrice : double</text>
+  <line x1="405" y1="1336" x2="795" y2="1336" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="419" y="1356" class="method">+ isLowStock() : boolean   + isOutOfStock() : boolean</text>
+  <text x="419" y="1374" class="method">+ Medication(...) / + getId() / + getters &amp; setters</text>
+
+  <!-- Invoice (x=1375, y=925, w=425, h=260) -->
+  <rect x="1375" y="925" width="425" height="260" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1375" y="925" width="425" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1375" y1="965" x2="1800" y2="965" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1587" y="941" text-anchor="middle" class="cls-stereo">&lt;&lt;entity • implements Identifiable&gt;&gt;</text>
+  <text x="1587" y="958" text-anchor="middle" class="cls-name">Invoice</text>
+  <text x="1389" y="984" class="member">- id : String</text>
+  <text x="1389" y="1000" class="member">- patientId : String</text>
+  <text x="1389" y="1016" class="member">- consultationId : String</text>
+  <text x="1389" y="1032" class="member">- createdAt : LocalDateTime</text>
+  <text x="1389" y="1048" class="member">- items : List&lt;InvoiceItem&gt;</text>
+  <text x="1389" y="1064" class="member">- discount : double   - paidAmount : double</text>
+  <text x="1389" y="1080" class="member">- status : InvoiceStatus</text>
+  <text x="1389" y="1096" class="member">- payments : List&lt;Payment&gt;</text>
+  <line x1="1375" y1="1107" x2="1800" y2="1107" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1389" y="1126" class="method">+ getSubtotal() : double   + getTotal() : double</text>
+  <text x="1389" y="1144" class="method">+ getRemainingBalance() : double</text>
+  <text x="1389" y="1162" class="method">+ Invoice(...) / + getId() / + getters &amp; setters</text>
+
+  <!-- InvoiceStatus Enum (x=1875, y=925, w=235, h=124) -->
+  <rect x="1875" y="925" width="235" height="124" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="1875" y="925" width="235" height="40" rx="4" fill="#F0FDFA"/>
+  <line x1="1875" y1="965" x2="2110" y2="965" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1992" y="941" text-anchor="middle" class="cls-stereo">&lt;&lt;enum&gt;&gt;</text>
+  <text x="1992" y="958" text-anchor="middle" class="cls-name">InvoiceStatus</text>
+  <text x="1889" y="984" class="enum-val">UNPAID</text>
+  <text x="1889" y="1002" class="enum-val">PARTIALLY_PAID</text>
+  <text x="1889" y="1020" class="enum-val">PAID</text>
+
+  <!-- InvoiceItem (x=1375, y=1236, w=330, h=160) -->
+  <rect x="1375" y="1236" width="330" height="160" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1375" y="1236" width="330" height="38" rx="4" fill="#F8FAFC"/>
+  <line x1="1375" y1="1274" x2="1705" y2="1274" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1540" y="1251" text-anchor="middle" class="cls-stereo">&lt;&lt;value object&gt;&gt;</text>
+  <text x="1540" y="1267" text-anchor="middle" class="cls-name">InvoiceItem</text>
+  <text x="1389" y="1293" class="member">- description : String</text>
+  <text x="1389" y="1310" class="member">- quantity : int</text>
+  <text x="1389" y="1327" class="member">- unitPrice : double</text>
+  <line x1="1375" y1="1338" x2="1705" y2="1338" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1389" y="1358" class="method">+ getAmount() : double</text>
+  <text x="1389" y="1376" class="method">+ InvoiceItem(desc, qty, price)</text>
+
+  <!-- Payment (x=1765, y=1236, w=345, h=160) -->
+  <rect x="1765" y="1236" width="345" height="160" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="1765" y="1236" width="345" height="38" rx="4" fill="#F8FAFC"/>
+  <line x1="1765" y1="1274" x2="2110" y2="1274" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1937" y="1251" text-anchor="middle" class="cls-stereo">&lt;&lt;embedded record&gt;&gt;</text>
+  <text x="1937" y="1267" text-anchor="middle" class="cls-name">Payment</text>
+  <text x="1779" y="1292" class="member">- id : String</text>
+  <text x="1779" y="1308" class="member">- amount : double</text>
+  <text x="1779" y="1324" class="member">- paymentMethod : String</text>
+  <text x="1779" y="1340" class="member">- paidAt : LocalDateTime</text>
+  <line x1="1765" y1="1350" x2="2110" y2="1350" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="1779" y="1372" class="method">+ Payment(id, amount, method) / + getters</text>
+
+  <!-- ==================== ORTHOGONAL UML ASSOCIATIONS, AGGREGATION & COMPOSITION ==================== -->
+  <!-- User -> Role -->
+  <line x1="320" y1="330" x2="261" y2="330" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="308" y="322" text-anchor="end" class="mult">*</text>
+  <text x="270" y="322" class="mult">1</text>
+
+  <!-- Doctor -> User (userId 0..1 -> 1) -->
+  <line x1="765" y1="340" x2="662" y2="340" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="754" y="332" text-anchor="end" class="mult">0..1</text>
+  <text x="672" y="332" class="mult">1</text>
+  <text x="713" y="356" text-anchor="middle" class="rel-lbl">userId</text>
+
+  <!-- Department o-- Doctor (Aggregation: Department 1 o-- 0..* Doctor) -->
+  <line x1="1305" y1="360" x2="1187" y2="360" stroke="#0F172A" stroke-width="1.6" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="1282" y="351" text-anchor="end" class="mult">1</text>
+  <text x="1198" y="351" class="mult">0..*</text>
+  <text x="1245" y="376" text-anchor="middle" class="rel-lbl">departmentId</text>
+
+  <!-- Appointment -> Patient (0..* -> 1, routed cleanly via bottom of Patient at x=244, y=855) -->
+  <polyline points="765,795 468,795 468,710 436,710" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="754" y="788" text-anchor="end" class="mult">0..*</text>
+  <text x="446" y="702" class="mult">1</text>
+  <text x="615" y="788" text-anchor="middle" class="rel-lbl">patientId</text>
+
+  <!-- Appointment -> AppointmentStatus -->
+  <line x1="765" y1="670" x2="702" y2="670" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="755" y="662" text-anchor="end" class="mult">*</text>
+  <text x="712" y="662" class="mult">1</text>
+
+  <!-- Appointment -> Doctor (0..* -> 1, straight vertical) -->
+  <line x1="975" y1="585" x2="975" y2="522" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="984" y="576" class="mult">0..*</text>
+  <text x="984" y="538" class="mult">1</text>
+  <text x="965" y="556" text-anchor="end" class="rel-lbl">doctorId</text>
+
+  <!-- Appointment -> Department (0..* -> 1, orthogonal via y=552, x=1477) -->
+  <polyline points="1120,585 1120,552 1477,552 1477,440" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="1129" y="577" class="mult">0..*</text>
+  <text x="1486" y="456" class="mult">1</text>
+  <text x="1300" y="545" text-anchor="middle" class="rel-lbl">departmentId</text>
+
+  <!-- QueueEntry -> Appointment (0..* -> 1, straight horizontal) -->
+  <line x1="1305" y1="700" x2="1187" y2="700" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="1294" y="692" text-anchor="end" class="mult">0..*</text>
+  <text x="1198" y="692" class="mult">1</text>
+  <text x="1246" y="716" text-anchor="middle" class="rel-lbl">appointmentId</text>
+
+  <!-- QueueEntry -> QueueStatus & PriorityLevel -->
+  <line x1="1720" y1="640" x2="1793" y2="640" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="1782" y="632" class="mult">1</text>
+  <line x1="1720" y1="760" x2="1793" y2="760" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="1782" y="752" class="mult">1</text>
+
+  <!-- Consultation -> Appointment (0..1 -> 1, orthogonal via y=876) -->
+  <polyline points="622,925 622,876 890,876 890,829" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="632" y="916" class="mult">0..1</text>
+  <text x="900" y="845" class="mult">1</text>
+  <text x="756" y="869" text-anchor="middle" class="rel-lbl">appointmentId</text>
+
+  <!-- Consultation -> Patient (0..* -> 1, orthogonal via x=385) -->
+  <polyline points="480,925 480,888 244,888 244,837" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="490" y="916" class="mult">0..*</text>
+  <text x="254" y="853" class="mult">1</text>
+  <text x="362" y="881" text-anchor="middle" class="rel-lbl">patientId</text>
+
+  <!-- Consultation *-- VitalSigns (Composition: Consultation 1 *-- 0..1 VitalSigns) -->
+  <line x1="405" y1="1042" x2="351" y2="1042" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="384" y="1032" class="mult">1</text>
+  <text x="357" y="1032" class="mult">0..1</text>
+
+  <!-- Consultation <-> Prescription (1 <-> 0..1, 130px wide channel!) -->
+  <line x1="795" y1="1025" x2="923" y2="1025" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="805" y="1017" class="mult">1</text>
+  <text x="913" y="1017" text-anchor="end" class="mult">0..1</text>
+  <text x="860" y="1042" text-anchor="middle" class="rel-lbl">prescriptionId /</text>
+  <text x="860" y="1056" text-anchor="middle" class="rel-lbl">consultationId</text>
+
+  <!-- Prescription -> PrescriptionStatus -->
+  <polyline points="925,1115 860,1115 860,1221 291,1221" fill="none" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="302" y="1214" class="mult">1</text>
+
+  <!-- Prescription *-- PrescriptionItem (Composition: 1 *-- 1..*) -->
+  <line x1="1115" y1="1147" x2="1115" y2="1193" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="1125" y="1166" class="mult">1</text>
+  <text x="1125" y="1188" class="mult">1..*</text>
+
+  <!-- PrescriptionItem -> Medication (0..* -> 1) -->
+  <line x1="925" y1="1315" x2="797" y2="1315" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="915" y="1307" text-anchor="end" class="mult">0..*</text>
+  <text x="807" y="1307" class="mult">1</text>
+  <text x="861" y="1331" text-anchor="middle" class="rel-lbl">medicationId</text>
+
+  <!-- Invoice -> Consultation (0..1 -> 1, routed via y=896 above Prescription!) -->
+  <polyline points="1500,925 1500,896 740,896 740,923" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="1510" y="917" class="mult">0..1</text>
+  <text x="750" y="917" class="mult">1</text>
+  <text x="1120" y="889" text-anchor="middle" class="rel-lbl">consultationId (1:0..1)</text>
+
+  <!-- Invoice -> InvoiceStatus -->
+  <line x1="1800" y1="985" x2="1873" y2="985" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="1862" y="977" class="mult">1</text>
+
+  <!-- Invoice *-- InvoiceItem (Composition: 1 *-- 1..*) -->
+  <line x1="1540" y1="1185" x2="1540" y2="1234" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="1550" y="1205" class="mult">1</text>
+  <text x="1550" y="1229" class="mult">1..*</text>
+
+  <!-- Invoice *-- Payment (Composition: 1 *-- 0..*) -->
+  <polyline points="1725,1185 1725,1212 1937,1212 1937,1234" fill="none" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="1735" y="1204" class="mult">1</text>
+  <text x="1947" y="1229" class="mult">0..*</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="28" y="1428" width="2124" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="52" y="1459" class="note-bold">UML Notation Legend:</text>
+
+  <line x1="215" y1="1454" x2="275" y2="1454" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#uml-inherit)"/>
+  <text x="287" y="1459" class="note-txt">Interface Realization</text>
+
+  <line x1="460" y1="1454" x2="525" y2="1454" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-comp)" marker-end="url(#arrow-open)"/>
+  <text x="537" y="1459" class="note-txt">Composition (Embedded Lifecycle)</text>
+
+  <line x1="785" y1="1454" x2="850" y2="1454" stroke="#0F172A" stroke-width="1.7" marker-start="url(#uml-aggr)" marker-end="url(#arrow-open)"/>
+  <text x="862" y="1459" class="note-txt">Aggregation (Shared Membership)</text>
+
+  <line x1="1115" y1="1454" x2="1180" y2="1454" stroke="#0F172A" stroke-width="1.6" marker-end="url(#arrow-open)"/>
+  <text x="1192" y="1459" class="note-txt">Directed ID-Reference Association</text>
+
+  <text x="1455" y="1459" class="note-txt">Note: QueueEntry, Prescription &amp; Invoice also carry patientId / doctorId foreign-key strings matching their linked Appointment/Consultation.</text>
+</svg>

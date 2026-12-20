@@ -3,816 +3,822 @@
     "id": "LOG-1001",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Amira Soliman [Ref: P-1001]",
-    "timestamp": "2026-12-20T00:42:04.001495"
+    "timestamp": "2026-12-20T03:16:41.388838800"
   },
   {
     "id": "LOG-1002",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Mahmoud Adel [Ref: P-1002]",
-    "timestamp": "2026-12-20T00:42:04.007849200"
+    "timestamp": "2026-12-20T03:16:41.396389600"
   },
   {
     "id": "LOG-1003",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Laila Ibrahim [Ref: P-1003]",
-    "timestamp": "2026-12-20T00:42:04.010356400"
+    "timestamp": "2026-12-20T03:16:41.399486800"
   },
   {
     "id": "LOG-1004",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Khaled Mansy [Ref: P-1004]",
-    "timestamp": "2026-12-20T00:42:04.014842800"
+    "timestamp": "2026-12-20T03:16:41.402521100"
   },
   {
     "id": "LOG-1005",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Dina Rashad [Ref: P-1005]",
-    "timestamp": "2026-12-20T00:42:04.017848600"
+    "timestamp": "2026-12-20T03:16:41.406520200"
   },
   {
     "id": "LOG-1006",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Sherif Fouad [Ref: P-1006]",
-    "timestamp": "2026-12-20T00:42:04.020914100"
+    "timestamp": "2026-12-20T03:16:41.409524"
   },
   {
     "id": "LOG-1007",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Nourhan Samir [Ref: P-1007]",
-    "timestamp": "2026-12-20T00:42:04.026434700"
+    "timestamp": "2026-12-20T03:16:41.412520800"
   },
   {
     "id": "LOG-1008",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Hassan Zaki [Ref: P-1008]",
-    "timestamp": "2026-12-20T00:42:04.030434800"
+    "timestamp": "2026-12-20T03:16:41.416445500"
   },
   {
     "id": "LOG-1009",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Yasmin Kamel [Ref: P-1009]",
-    "timestamp": "2026-12-20T00:42:04.034443700"
+    "timestamp": "2026-12-20T03:16:41.418448700"
   },
   {
     "id": "LOG-1010",
     "eventType": "PATIENT_REGISTERED",
     "description": "Patient registered: Adham Talaat [Ref: P-1010]",
-    "timestamp": "2026-12-20T00:42:04.037449700"
+    "timestamp": "2026-12-20T03:16:41.422443900"
   },
   {
     "id": "LOG-1011",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1001]",
-    "timestamp": "2026-12-20T00:42:04.067129200"
+    "timestamp": "2026-12-20T03:16:41.451516300"
   },
   {
     "id": "LOG-1012",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1001]",
-    "timestamp": "2026-12-20T00:42:04.073243800"
+    "timestamp": "2026-12-20T03:16:41.456451100"
   },
   {
     "id": "LOG-1013",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-001. [Ref: QUE-1001]",
-    "timestamp": "2026-12-20T00:42:04.082243500"
+    "timestamp": "2026-12-20T03:16:41.466652900"
   },
   {
     "id": "LOG-1014",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-001 has been called. [Ref: QUE-1001]",
-    "timestamp": "2026-12-20T00:42:04.087552400"
+    "timestamp": "2026-12-20T03:16:41.471625300"
   },
   {
     "id": "LOG-1015",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1001]",
-    "timestamp": "2026-12-20T00:42:04.090551400"
+    "timestamp": "2026-12-20T03:16:41.476678900"
   },
   {
     "id": "LOG-1016",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-001 started consultation. [Ref: QUE-1001]",
-    "timestamp": "2026-12-20T00:42:04.095621800"
+    "timestamp": "2026-12-20T03:16:41.479369700"
   },
   {
     "id": "LOG-1017",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1001. [Ref: CON-1001]",
-    "timestamp": "2026-12-20T00:42:04.105136600"
+    "timestamp": "2026-12-20T03:16:41.487060100"
   },
   {
     "id": "LOG-1018",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1001]",
-    "timestamp": "2026-12-20T00:42:04.113182100"
+    "timestamp": "2026-12-20T03:16:41.496562800"
   },
   {
     "id": "LOG-1019",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-001 completed consultation. [Ref: QUE-1001]",
-    "timestamp": "2026-12-20T00:42:04.117187500"
+    "timestamp": "2026-12-20T03:16:41.498664300"
   },
   {
     "id": "LOG-1020",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1001 dispensed. [Ref: RX-1001]",
-    "timestamp": "2026-12-20T00:42:04.136240500"
+    "timestamp": "2026-12-20T03:16:41.521957500"
   },
   {
     "id": "LOG-1021",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 1195.0 received for invoice INV-1001. [Ref: INV-1001]",
-    "timestamp": "2026-12-20T00:42:04.146464"
+    "timestamp": "2026-12-20T03:16:41.532406600"
   },
   {
     "id": "LOG-1022",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1002]",
-    "timestamp": "2026-12-20T00:42:04.149462"
+    "timestamp": "2026-12-20T03:16:41.534406"
   },
   {
     "id": "LOG-1023",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1002]",
-    "timestamp": "2026-12-20T00:42:04.152461700"
+    "timestamp": "2026-12-20T03:16:41.536448700"
   },
   {
     "id": "LOG-1024",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-002. [Ref: QUE-1002]",
-    "timestamp": "2026-12-20T00:42:04.156852400"
+    "timestamp": "2026-12-20T03:16:41.538434300"
   },
   {
     "id": "LOG-1025",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-002 has been called. [Ref: QUE-1002]",
-    "timestamp": "2026-12-20T00:42:04.159852100"
+    "timestamp": "2026-12-20T03:16:41.542113300"
   },
   {
     "id": "LOG-1026",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1002]",
-    "timestamp": "2026-12-20T00:42:04.164360600"
+    "timestamp": "2026-12-20T03:16:41.545464"
   },
   {
     "id": "LOG-1027",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-002 started consultation. [Ref: QUE-1002]",
-    "timestamp": "2026-12-20T00:42:04.168363800"
+    "timestamp": "2026-12-20T03:16:41.547980500"
   },
   {
     "id": "LOG-1028",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1002. [Ref: CON-1002]",
-    "timestamp": "2026-12-20T00:42:04.172363900"
+    "timestamp": "2026-12-20T03:16:41.550981700"
   },
   {
     "id": "LOG-1029",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1002]",
-    "timestamp": "2026-12-20T00:42:04.180428600"
+    "timestamp": "2026-12-20T03:16:41.556074700"
   },
   {
     "id": "LOG-1030",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-002 completed consultation. [Ref: QUE-1002]",
-    "timestamp": "2026-12-20T00:42:04.184441800"
+    "timestamp": "2026-12-20T03:16:41.560467"
   },
   {
     "id": "LOG-1031",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1002 dispensed. [Ref: RX-1002]",
-    "timestamp": "2026-12-20T00:42:04.190956900"
+    "timestamp": "2026-12-20T03:16:41.565790800"
   },
   {
     "id": "LOG-1032",
     "eventType": "LOW_STOCK_ALERT",
     "description": "Aspirin 81mg is low on stock (6 left). [Ref: MED-1010]",
-    "timestamp": "2026-12-20T00:42:04.192462300"
+    "timestamp": "2026-12-20T03:16:41.567296200"
   },
   {
     "id": "LOG-1033",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 92.25 received for invoice INV-1002. [Ref: INV-1002]",
-    "timestamp": "2026-12-20T00:42:04.201473600"
+    "timestamp": "2026-12-20T03:16:41.574746800"
   },
   {
     "id": "LOG-1034",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1003]",
-    "timestamp": "2026-12-20T00:42:04.204595900"
+    "timestamp": "2026-12-20T03:16:41.578756300"
   },
   {
     "id": "LOG-1035",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1003]",
-    "timestamp": "2026-12-20T00:42:04.207595800"
+    "timestamp": "2026-12-20T03:16:41.581778500"
   },
   {
     "id": "LOG-1036",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-003. [Ref: QUE-1003]",
-    "timestamp": "2026-12-20T00:42:04.210595700"
+    "timestamp": "2026-12-20T03:16:41.583789100"
   },
   {
     "id": "LOG-1037",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-003 has been called. [Ref: QUE-1003]",
-    "timestamp": "2026-12-20T00:42:04.215156100"
+    "timestamp": "2026-12-20T03:16:41.587790300"
   },
   {
     "id": "LOG-1038",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1003]",
-    "timestamp": "2026-12-20T00:42:04.218155300"
+    "timestamp": "2026-12-20T03:16:41.592091900"
   },
   {
     "id": "LOG-1039",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-003 started consultation. [Ref: QUE-1003]",
-    "timestamp": "2026-12-20T00:42:04.220661300"
+    "timestamp": "2026-12-20T03:16:41.596679"
   },
   {
     "id": "LOG-1040",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1003. [Ref: CON-1003]",
-    "timestamp": "2026-12-20T00:42:04.225171900"
+    "timestamp": "2026-12-20T03:16:41.601325500"
   },
   {
     "id": "LOG-1041",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1003]",
-    "timestamp": "2026-12-20T00:42:04.231172100"
+    "timestamp": "2026-12-20T03:16:41.606121700"
   },
   {
     "id": "LOG-1042",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-003 completed consultation. [Ref: QUE-1003]",
-    "timestamp": "2026-12-20T00:42:04.235209900"
+    "timestamp": "2026-12-20T03:16:41.611195900"
   },
   {
     "id": "LOG-1043",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1003 dispensed. [Ref: RX-1003]",
-    "timestamp": "2026-12-20T00:42:04.243356300"
+    "timestamp": "2026-12-20T03:16:41.618756500"
   },
   {
     "id": "LOG-1044",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 472.0 received for invoice INV-1003. [Ref: INV-1003]",
-    "timestamp": "2026-12-20T00:42:04.248357500"
+    "timestamp": "2026-12-20T03:16:41.624633300"
   },
   {
     "id": "LOG-1045",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1004]",
-    "timestamp": "2026-12-20T00:42:04.253367900"
+    "timestamp": "2026-12-20T03:16:41.628643200"
   },
   {
     "id": "LOG-1046",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1004]",
-    "timestamp": "2026-12-20T00:42:04.256373300"
+    "timestamp": "2026-12-20T03:16:41.630646200"
   },
   {
     "id": "LOG-1047",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-004. [Ref: QUE-1004]",
-    "timestamp": "2026-12-20T00:42:04.260377600"
+    "timestamp": "2026-12-20T03:16:41.633951"
   },
   {
     "id": "LOG-1048",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-004 has been called. [Ref: QUE-1004]",
-    "timestamp": "2026-12-20T00:42:04.263412500"
+    "timestamp": "2026-12-20T03:16:41.635959800"
   },
   {
     "id": "LOG-1049",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1004]",
-    "timestamp": "2026-12-20T00:42:04.267412800"
+    "timestamp": "2026-12-20T03:16:41.640726700"
   },
   {
     "id": "LOG-1050",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-004 started consultation. [Ref: QUE-1004]",
-    "timestamp": "2026-12-20T00:42:04.270417700"
+    "timestamp": "2026-12-20T03:16:41.644615800"
   },
   {
     "id": "LOG-1051",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1004. [Ref: CON-1004]",
-    "timestamp": "2026-12-20T00:42:04.274497300"
+    "timestamp": "2026-12-20T03:16:41.647614400"
   },
   {
     "id": "LOG-1052",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1004]",
-    "timestamp": "2026-12-20T00:42:04.280497"
+    "timestamp": "2026-12-20T03:16:41.653174300"
   },
   {
     "id": "LOG-1053",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-004 completed consultation. [Ref: QUE-1004]",
-    "timestamp": "2026-12-20T00:42:04.284509600"
+    "timestamp": "2026-12-20T03:16:41.658475700"
   },
   {
     "id": "LOG-1054",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1005]",
-    "timestamp": "2026-12-20T00:42:04.290609"
+    "timestamp": "2026-12-20T03:16:41.661907700"
   },
   {
     "id": "LOG-1055",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1005]",
-    "timestamp": "2026-12-20T00:42:04.294123300"
+    "timestamp": "2026-12-20T03:16:41.664877400"
   },
   {
     "id": "LOG-1056",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-005. [Ref: QUE-1005]",
-    "timestamp": "2026-12-20T00:42:04.297127900"
+    "timestamp": "2026-12-20T03:16:41.668596300"
   },
   {
     "id": "LOG-1057",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-005 has been called. [Ref: QUE-1005]",
-    "timestamp": "2026-12-20T00:42:04.300244300"
+    "timestamp": "2026-12-20T03:16:41.673103200"
   },
   {
     "id": "LOG-1058",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1005]",
-    "timestamp": "2026-12-20T00:42:04.304257500"
+    "timestamp": "2026-12-20T03:16:41.676099600"
   },
   {
     "id": "LOG-1059",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-005 started consultation. [Ref: QUE-1005]",
-    "timestamp": "2026-12-20T00:42:04.307263"
+    "timestamp": "2026-12-20T03:16:41.680545200"
   },
   {
     "id": "LOG-1060",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1006. [Ref: CON-1005]",
-    "timestamp": "2026-12-20T00:42:04.310766400"
+    "timestamp": "2026-12-20T03:16:41.683875400"
   },
   {
     "id": "LOG-1061",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1005]",
-    "timestamp": "2026-12-20T00:42:04.317318100"
+    "timestamp": "2026-12-20T03:16:41.690462100"
   },
   {
     "id": "LOG-1062",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-005 completed consultation. [Ref: QUE-1005]",
-    "timestamp": "2026-12-20T00:42:04.320829"
+    "timestamp": "2026-12-20T03:16:41.693674800"
   },
   {
     "id": "LOG-1063",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1005 dispensed. [Ref: RX-1005]",
-    "timestamp": "2026-12-20T00:42:04.329338800"
+    "timestamp": "2026-12-20T03:16:41.700339500"
   },
   {
     "id": "LOG-1064",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 500.0 received for invoice INV-1005. [Ref: INV-1005]",
-    "timestamp": "2026-12-20T00:42:04.338358500"
+    "timestamp": "2026-12-20T03:16:41.708405700"
   },
   {
     "id": "LOG-1065",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1006]",
-    "timestamp": "2026-12-20T00:42:04.341358400"
+    "timestamp": "2026-12-20T03:16:41.711406900"
   },
   {
     "id": "LOG-1066",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1006]",
-    "timestamp": "2026-12-20T00:42:04.344394200"
+    "timestamp": "2026-12-20T03:16:41.714407600"
   },
   {
     "id": "LOG-1067",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-006. [Ref: QUE-1006]",
-    "timestamp": "2026-12-20T00:42:04.347395300"
+    "timestamp": "2026-12-20T03:16:41.716922500"
   },
   {
     "id": "LOG-1068",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-006 has been called. [Ref: QUE-1006]",
-    "timestamp": "2026-12-20T00:42:04.352396400"
+    "timestamp": "2026-12-20T03:16:41.720270200"
   },
   {
     "id": "LOG-1069",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1006]",
-    "timestamp": "2026-12-20T00:42:04.357422200"
+    "timestamp": "2026-12-20T03:16:41.723279700"
   },
   {
     "id": "LOG-1070",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-006 started consultation. [Ref: QUE-1006]",
-    "timestamp": "2026-12-20T00:42:04.361420600"
+    "timestamp": "2026-12-20T03:16:41.726279200"
   },
   {
     "id": "LOG-1071",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1007. [Ref: CON-1006]",
-    "timestamp": "2026-12-20T00:42:04.366437400"
+    "timestamp": "2026-12-20T03:16:41.733597500"
   },
   {
     "id": "LOG-1072",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1006]",
-    "timestamp": "2026-12-20T00:42:04.375588600"
+    "timestamp": "2026-12-20T03:16:41.742135900"
   },
   {
     "id": "LOG-1073",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-006 completed consultation. [Ref: QUE-1006]",
-    "timestamp": "2026-12-20T00:42:04.379588900"
+    "timestamp": "2026-12-20T03:16:41.747504900"
   },
   {
     "id": "LOG-1074",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 100.0 received for invoice INV-1006. [Ref: INV-1006]",
-    "timestamp": "2026-12-20T00:42:04.392129400"
+    "timestamp": "2026-12-20T03:16:41.756449500"
   },
   {
     "id": "LOG-1075",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1007]",
-    "timestamp": "2026-12-20T00:42:04.398136300"
+    "timestamp": "2026-12-20T03:16:41.761092700"
   },
   {
     "id": "LOG-1076",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1007]",
-    "timestamp": "2026-12-20T00:42:04.404146100"
+    "timestamp": "2026-12-20T03:16:41.764989900"
   },
   {
     "id": "LOG-1077",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-007. [Ref: QUE-1007]",
-    "timestamp": "2026-12-20T00:42:04.408153500"
+    "timestamp": "2026-12-20T03:16:41.768185300"
   },
   {
     "id": "LOG-1078",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-007 has been called. [Ref: QUE-1007]",
-    "timestamp": "2026-12-20T00:42:04.413195800"
+    "timestamp": "2026-12-20T03:16:41.770361600"
   },
   {
     "id": "LOG-1079",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1007]",
-    "timestamp": "2026-12-20T00:42:04.418195500"
+    "timestamp": "2026-12-20T03:16:41.773723600"
   },
   {
     "id": "LOG-1080",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-007 started consultation. [Ref: QUE-1007]",
-    "timestamp": "2026-12-20T00:42:04.424217200"
+    "timestamp": "2026-12-20T03:16:41.777627"
   },
   {
     "id": "LOG-1081",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1008. [Ref: CON-1007]",
-    "timestamp": "2026-12-20T00:42:04.429222100"
+    "timestamp": "2026-12-20T03:16:41.784263"
   },
   {
     "id": "LOG-1082",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1007]",
-    "timestamp": "2026-12-20T00:42:04.442240"
+    "timestamp": "2026-12-20T03:16:41.790277200"
   },
   {
     "id": "LOG-1083",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-007 completed consultation. [Ref: QUE-1007]",
-    "timestamp": "2026-12-20T00:42:04.449253300"
+    "timestamp": "2026-12-20T03:16:41.794567200"
   },
   {
     "id": "LOG-1084",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1007 dispensed. [Ref: RX-1007]",
-    "timestamp": "2026-12-20T00:42:04.459267200"
+    "timestamp": "2026-12-20T03:16:41.800760900"
   },
   {
     "id": "LOG-1085",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 253.0 received for invoice INV-1007. [Ref: INV-1007]",
-    "timestamp": "2026-12-20T00:42:04.466760600"
+    "timestamp": "2026-12-20T03:16:41.805172500"
   },
   {
     "id": "LOG-1086",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1008]",
-    "timestamp": "2026-12-20T00:42:04.469759700"
+    "timestamp": "2026-12-20T03:16:41.808304700"
   },
   {
     "id": "LOG-1087",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1008]",
-    "timestamp": "2026-12-20T00:42:04.476274"
+    "timestamp": "2026-12-20T03:16:41.813660800"
   },
   {
     "id": "LOG-1088",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-008. [Ref: QUE-1008]",
-    "timestamp": "2026-12-20T00:42:04.480784200"
+    "timestamp": "2026-12-20T03:16:41.816738200"
   },
   {
     "id": "LOG-1089",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-008 has been called. [Ref: QUE-1008]",
-    "timestamp": "2026-12-20T00:42:04.487560900"
+    "timestamp": "2026-12-20T03:16:41.822269300"
   },
   {
     "id": "LOG-1090",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1008]",
-    "timestamp": "2026-12-20T00:42:04.492560500"
+    "timestamp": "2026-12-20T03:16:41.828693500"
   },
   {
     "id": "LOG-1091",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-008 started consultation. [Ref: QUE-1008]",
-    "timestamp": "2026-12-20T00:42:04.496573"
+    "timestamp": "2026-12-20T03:16:41.831706700"
   },
   {
     "id": "LOG-1092",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1009. [Ref: CON-1008]",
-    "timestamp": "2026-12-20T00:42:04.500573100"
+    "timestamp": "2026-12-20T03:16:41.835829600"
   },
   {
     "id": "LOG-1093",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1008]",
-    "timestamp": "2026-12-20T00:42:04.507585600"
+    "timestamp": "2026-12-20T03:16:41.843750100"
   },
   {
     "id": "LOG-1094",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-008 completed consultation. [Ref: QUE-1008]",
-    "timestamp": "2026-12-20T00:42:04.511089200"
+    "timestamp": "2026-12-20T03:16:41.846939100"
   },
   {
     "id": "LOG-1095",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1009]",
-    "timestamp": "2026-12-20T00:42:04.517132300"
+    "timestamp": "2026-12-20T03:16:41.850744200"
   },
   {
     "id": "LOG-1096",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1009]",
-    "timestamp": "2026-12-20T00:42:04.520635100"
+    "timestamp": "2026-12-20T03:16:41.853611500"
   },
   {
     "id": "LOG-1097",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-009. [Ref: QUE-1009]",
-    "timestamp": "2026-12-20T00:42:04.524142200"
+    "timestamp": "2026-12-20T03:16:41.857029300"
   },
   {
     "id": "LOG-1098",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-009 has been called. [Ref: QUE-1009]",
-    "timestamp": "2026-12-20T00:42:04.528148200"
+    "timestamp": "2026-12-20T03:16:41.861026500"
   },
   {
     "id": "LOG-1099",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-009 was marked as no-show. [Ref: QUE-1009]",
-    "timestamp": "2026-12-20T00:42:04.532653800"
+    "timestamp": "2026-12-20T03:16:41.863995600"
   },
   {
     "id": "LOG-1100",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to NO_SHOW. [Ref: APT-1009]",
-    "timestamp": "2026-12-20T00:42:04.537167"
+    "timestamp": "2026-12-20T03:16:41.867604100"
   },
   {
     "id": "LOG-1101",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1010]",
-    "timestamp": "2026-12-20T00:42:04.541166500"
+    "timestamp": "2026-12-20T03:16:41.870708700"
   },
   {
     "id": "LOG-1102",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1010]",
-    "timestamp": "2026-12-20T00:42:04.544233"
+    "timestamp": "2026-12-20T03:16:41.874438700"
   },
   {
     "id": "LOG-1103",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-010. [Ref: QUE-1010]",
-    "timestamp": "2026-12-20T00:42:04.548233700"
+    "timestamp": "2026-12-20T03:16:41.877825"
   },
   {
     "id": "LOG-1104",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-010 has been called. [Ref: QUE-1010]",
-    "timestamp": "2026-12-20T00:42:04.552568400"
+    "timestamp": "2026-12-20T03:16:41.880031800"
   },
   {
     "id": "LOG-1105",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1010]",
-    "timestamp": "2026-12-20T00:42:04.557612200"
+    "timestamp": "2026-12-20T03:16:41.883039"
   },
   {
     "id": "LOG-1106",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-010 started consultation. [Ref: QUE-1010]",
-    "timestamp": "2026-12-20T00:42:04.560614700"
+    "timestamp": "2026-12-20T03:16:41.886042400"
   },
   {
     "id": "LOG-1107",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation completed for patient P-1003. [Ref: CON-1009]",
-    "timestamp": "2026-12-20T00:42:04.567135400"
+    "timestamp": "2026-12-20T03:16:41.890394"
   },
   {
     "id": "LOG-1108",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to COMPLETED. [Ref: APT-1010]",
-    "timestamp": "2026-12-20T00:42:04.577181800"
+    "timestamp": "2026-12-20T03:16:41.898651600"
   },
   {
     "id": "LOG-1109",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-010 completed consultation. [Ref: QUE-1010]",
-    "timestamp": "2026-12-20T00:42:04.582183200"
+    "timestamp": "2026-12-20T03:16:41.905091"
   },
   {
     "id": "LOG-1110",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-1009 dispensed. [Ref: RX-1009]",
-    "timestamp": "2026-12-20T00:42:04.592223600"
+    "timestamp": "2026-12-20T03:16:41.915016600"
   },
   {
     "id": "LOG-1111",
     "eventType": "PAYMENT_RECEIVED",
     "description": "Payment of 209.0 received for invoice INV-1009. [Ref: INV-1009]",
-    "timestamp": "2026-12-20T00:42:04.600230600"
+    "timestamp": "2026-12-20T03:16:41.919019500"
   },
   {
     "id": "LOG-1112",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1011]",
-    "timestamp": "2026-12-20T00:42:04.604327900"
+    "timestamp": "2026-12-20T03:16:41.922017200"
   },
   {
     "id": "LOG-1113",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1011]",
-    "timestamp": "2026-12-20T00:42:04.609325600"
+    "timestamp": "2026-12-20T03:16:41.926071300"
   },
   {
     "id": "LOG-1114",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-011. [Ref: QUE-1011]",
-    "timestamp": "2026-12-20T00:42:04.614375500"
+    "timestamp": "2026-12-20T03:16:41.930070100"
   },
   {
     "id": "LOG-1115",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-011 has been called. [Ref: QUE-1011]",
-    "timestamp": "2026-12-20T00:42:04.618380400"
+    "timestamp": "2026-12-20T03:16:41.933069"
   },
   {
     "id": "LOG-1116",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1011]",
-    "timestamp": "2026-12-20T00:42:04.622400400"
+    "timestamp": "2026-12-20T03:16:41.936249900"
   },
   {
     "id": "LOG-1117",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient with token A-011 started consultation. [Ref: QUE-1011]",
-    "timestamp": "2026-12-20T00:42:04.626407600"
+    "timestamp": "2026-12-20T03:16:41.939339700"
   },
   {
     "id": "LOG-1118",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1012]",
-    "timestamp": "2026-12-20T00:42:04.632409300"
+    "timestamp": "2026-12-20T03:16:41.943688600"
   },
   {
     "id": "LOG-1119",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1012]",
-    "timestamp": "2026-12-20T00:42:04.636435600"
+    "timestamp": "2026-12-20T03:16:41.946698600"
   },
   {
     "id": "LOG-1120",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-012. [Ref: QUE-1012]",
-    "timestamp": "2026-12-20T00:42:04.640435700"
+    "timestamp": "2026-12-20T03:16:41.949700400"
   },
   {
     "id": "LOG-1121",
     "eventType": "PATIENT_CALLED",
     "description": "Patient with token A-012 has been called. [Ref: QUE-1012]",
-    "timestamp": "2026-12-20T00:42:04.643873900"
+    "timestamp": "2026-12-20T03:16:41.952218"
   },
   {
     "id": "LOG-1122",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1013]",
-    "timestamp": "2026-12-20T00:42:04.647874"
+    "timestamp": "2026-12-20T03:16:41.955216"
   },
   {
     "id": "LOG-1123",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1013]",
-    "timestamp": "2026-12-20T00:42:04.650874900"
+    "timestamp": "2026-12-20T03:16:41.959362700"
   },
   {
     "id": "LOG-1124",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-013. [Ref: QUE-1013]",
-    "timestamp": "2026-12-20T00:42:04.655572100"
+    "timestamp": "2026-12-20T03:16:41.962746400"
   },
   {
     "id": "LOG-1125",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1014]",
-    "timestamp": "2026-12-20T00:42:04.659572200"
+    "timestamp": "2026-12-20T03:16:41.966025400"
   },
   {
     "id": "LOG-1126",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1014]",
-    "timestamp": "2026-12-20T00:42:04.673093900"
+    "timestamp": "2026-12-20T03:16:41.970189700"
   },
   {
     "id": "LOG-1127",
     "eventType": "QUEUE_UPDATED",
     "description": "Patient checked into the queue with token A-014. [Ref: QUE-1014]",
-    "timestamp": "2026-12-20T00:42:04.677105200"
+    "timestamp": "2026-12-20T03:16:41.974001200"
   },
   {
     "id": "LOG-1128",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1015]",
-    "timestamp": "2026-12-20T00:42:04.681105300"
+    "timestamp": "2026-12-20T03:16:41.978488"
   },
   {
     "id": "LOG-1129",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1016]",
-    "timestamp": "2026-12-20T00:42:04.685163500"
+    "timestamp": "2026-12-20T03:16:41.985744500"
   },
   {
     "id": "LOG-1130",
     "eventType": "APPOINTMENT_UPDATED",
     "description": "Appointment status changed to CANCELLED. [Ref: APT-1016]",
-    "timestamp": "2026-12-20T00:42:04.689675300"
+    "timestamp": "2026-12-20T03:16:41.988743900"
   },
   {
     "id": "LOG-1131",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1017]",
-    "timestamp": "2026-12-20T00:42:04.692179"
+    "timestamp": "2026-12-20T03:16:41.994043400"
   },
   {
     "id": "LOG-1132",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1018]",
-    "timestamp": "2026-12-20T00:42:04.696184500"
+    "timestamp": "2026-12-20T03:16:41.997633300"
   },
   {
     "id": "LOG-1133",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1019]",
-    "timestamp": "2026-12-20T00:42:04.699185600"
+    "timestamp": "2026-12-20T03:16:42.001324400"
   },
   {
     "id": "LOG-1134",
     "eventType": "APPOINTMENT_BOOKED",
     "description": "Appointment booked. [Ref: APT-1020]",
-    "timestamp": "2026-12-20T00:42:04.702186200"
+    "timestamp": "2026-12-20T03:16:42.003698500"
   },
   {
     "id": "LOG-1135",
-    "eventType": "APPOINTMENT_UPDATED",
-    "description": "Appointment status changed to CHECKED_IN. [Ref: APT-1015]",
-    "timestamp": "2026-12-20T00:43:32.466373600"
+    "eventType": "PATIENT_CALLED",
+    "description": "Patient with token A-013 has been called. [Ref: QUE-1013]",
+    "timestamp": "2026-12-20T03:22:50.838135200"
   },
   {
     "id": "LOG-1136",
+    "eventType": "APPOINTMENT_UPDATED",
+    "description": "Appointment status changed to IN_PROGRESS. [Ref: APT-1013]",
+    "timestamp": "2026-12-20T03:23:48.995436600"
+  },
+  {
+    "id": "LOG-1137",
     "eventType": "QUEUE_UPDATED",
-    "description": "Patient checked into the queue with token A-015. [Ref: QUE-1015]",
-    "timestamp": "2026-12-20T00:43:32.473804700"
+    "description": "Patient with token A-013 started consultation. [Ref: QUE-1013]",
+    "timestamp": "2026-12-20T03:23:49.005475500"
   }
 ]

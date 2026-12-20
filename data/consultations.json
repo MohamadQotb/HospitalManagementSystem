@@ -164,7 +164,7 @@
     "appointmentId": "APT-1010",
     "patientId": "P-1003",
     "doctorId": "DOC-1002",
-    "consultationDate": "2026-12-20T00:32:04",
+    "consultationDate": "2026-12-20T03:06:41",
     "symptoms": "Mild fatigue",
     "vitalSigns": {
       "bloodPressure": "110/70",

@@ -160,16 +160,6 @@
     "notes": "General wellness check"
   },
   {
-    "id": "APT-1013",
-    "patientId": "P-1001",
-    "doctorId": "DOC-1001",
-    "departmentId": "DEPT-1001",
-    "date": "2026-12-20",
-    "timeSlot": "14:00",
-    "status": "CHECKED_IN",
-    "notes": "Acute chest discomfort follow-up"
-  },
-  {
     "id": "APT-1014",
     "patientId": "P-1004",
     "doctorId": "DOC-1003",
@@ -178,6 +168,16 @@
     "timeSlot": "14:30",
     "status": "CHECKED_IN",
     "notes": "Post-injury splint check"
+  },
+  {
+    "id": "APT-1015",
+    "patientId": "P-1010",
+    "doctorId": "DOC-1001",
+    "departmentId": "DEPT-1001",
+    "date": "2026-12-20",
+    "timeSlot": "15:00",
+    "status": "BOOKED",
+    "notes": "Annual cardiac checkup"
   },
   {
     "id": "APT-1016",
@@ -190,13 +190,13 @@
     "notes": "Patient requested cancellation"
   },
   {
-    "id": "APT-1015",
-    "patientId": "P-1010",
+    "id": "APT-1013",
+    "patientId": "P-1001",
     "doctorId": "DOC-1001",
     "departmentId": "DEPT-1001",
     "date": "2026-12-20",
-    "timeSlot": "15:00",
-    "status": "CHECKED_IN",
-    "notes": "Annual cardiac checkup"
+    "timeSlot": "14:00",
+    "status": "IN_PROGRESS",
+    "notes": "Acute chest discomfort follow-up"
   }
 ]

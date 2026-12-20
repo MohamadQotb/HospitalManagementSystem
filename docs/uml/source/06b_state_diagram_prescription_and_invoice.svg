@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1180" viewBox="0 0 2080 1180">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .panel-hdr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16.5px; font-weight: 700; fill: #0F172A; }
+      .panel-sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; font-weight: 600; fill: #0D9488; }
+      .st-name { font-family: 'Consolas', 'Courier New', monospace; font-size: 15.5px; font-weight: 700; fill: #0F172A; }
+      .st-sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .st-body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.4px; fill: #334155; }
+      .tr-trig { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.2px; font-weight: 700; fill: #0F172A; }
+      .tr-guard { font-family: 'Consolas', 'Courier New', monospace; font-size: 10.8px; font-weight: 600; fill: #0F766E; }
+      .tr-reopen { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.2px; font-weight: 700; fill: #B45309; }
+      .tr-act { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.8px; fill: #475569; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .note-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.4px; fill: #334155; }
+    </style>
+    <marker id="st-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#0F172A"/>
+    </marker>
+    <marker id="st-teal" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#0D9488"/>
+    </marker>
+    <marker id="st-warn" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#D97706"/>
+    </marker>
+    <marker id="st-err" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="2080" height="1180" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="2080" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="2080" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Hospital — State Machine Diagram 06b: Prescription &amp; Invoice Lifecycles</text>
+  <text x="36" y="56" class="subtitle">Side-by-Side State Machines • Exact PrescriptionStatus &amp; InvoiceStatus Enums • Includes PAID -&gt; PARTIALLY_PAID Charge Reopening</text>
+  <text x="2044" y="46" text-anchor="end" class="subtitle">Diagram 06b • Pharmacy &amp; Billing States</text>
+
+  <!-- ==================== LEFT PANEL: PRESCRIPTION STATE MACHINE (x=28..1018) ==================== -->
+  <rect x="28" y="96" width="990" height="990" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="28" y="96" width="990" height="52" rx="8" fill="#E2E8F0"/>
+  <line x1="28" y1="148" x2="1018" y2="148" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="52" y="120" class="panel-hdr">A. Prescription Lifecycle</text>
+  <text x="52" y="139" class="panel-sub">enum PrescriptionStatus { PENDING, PARTIALLY_DISPENSED, DISPENSED, REJECTED }</text>
+
+  <!-- Initial Node -> PENDING -->
+  <circle cx="520" cy="186" r="12" fill="#0F172A"/>
+  <line x1="520" y1="198" x2="520" y2="254" stroke="#0F172A" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="534" y="220" class="tr-trig">ClinicalService.createPrescription(...)</text>
+  <text x="534" y="236" class="tr-guard">[items != null &amp;&amp; !items.isEmpty()]</text>
+
+  <!-- State 1: PENDING (x=360, y=256, w=320, h=124) -->
+  <rect x="360" y="256" width="320" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+  <rect x="360" y="256" width="320" height="42" rx="16" fill="#F0FDFA"/>
+  <rect x="360" y="284" width="320" height="14" fill="#F0FDFA"/>
+  <line x1="360" y1="298" x2="680" y2="298" stroke="#0F172A" stroke-width="1.3"/>
+  <text x="520" y="282" text-anchor="middle" class="st-name">PENDING</text>
+  <text x="378" y="322" class="st-body">• All items have quantityDispensed == 0</text>
+  <text x="378" y="342" class="st-body">• Eligible for Full Dispense, Partial Dispense,</text>
+  <text x="378" y="362" class="st-body">  or Pharmacist Rejection</text>
+
+  <!-- State 2: PARTIALLY_DISPENSED (x=66, y=520, w=345, h=132) -->
+  <rect x="66" y="520" width="345" height="132" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+  <rect x="66" y="520" width="345" height="42" rx="16" fill="#FFFBEB"/>
+  <rect x="66" y="548" width="345" height="14" fill="#FFFBEB"/>
+  <line x1="66" y1="562" x2="411" y2="562" stroke="#D97706" stroke-width="1.3"/>
+  <text x="238" y="546" text-anchor="middle" class="st-name">PARTIALLY_DISPENSED</text>
+  <text x="84" y="586" class="st-body">• 0 &lt; quantityDispensed &lt; quantityRequested</text>
+  <text x="84" y="606" class="st-body">• Remains in getPendingPrescriptions() queue</text>
+  <text x="84" y="626" class="st-body">• Cannot be rejected (rejectButton disabled)</text>
+
+  <!-- State 3: REJECTED (x=655, y=520, w=325, h=132) -->
+  <rect x="655" y="520" width="325" height="132" rx="16" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.9"/>
+  <rect x="655" y="520" width="325" height="42" rx="16" fill="#FEF2F2"/>
+  <rect x="655" y="548" width="325" height="14" fill="#FEF2F2"/>
+  <line x1="655" y1="562" x2="980" y2="562" stroke="#B91C1C" stroke-width="1.3"/>
+  <text x="817" y="546" text-anchor="middle" class="st-name">REJECTED</text>
+  <text x="673" y="586" class="st-body">• Terminal state: no stock deducted</text>
+  <text x="673" y="606" class="st-body">• No medication items billed to Invoice</text>
+  <text x="673" y="626" class="st-body">• Dispense calls throw InvalidOperationException</text>
+
+  <!-- State 4: DISPENSED (x=355, y=795, w=330, h=132) -->
+  <rect x="355" y="795" width="330" height="132" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.1"/>
+  <rect x="355" y="795" width="330" height="42" rx="16" fill="#CCFBF1"/>
+  <rect x="355" y="823" width="330" height="14" fill="#CCFBF1"/>
+  <line x1="355" y1="837" x2="685" y2="837" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="520" y="821" text-anchor="middle" class="st-name">DISPENSED</text>
+  <text x="373" y="861" class="st-body">• Terminal state: all items fully fulfilled</text>
+  <text x="373" y="881" class="st-body">• Dispensed charges added to Invoice</text>
+  <text x="373" y="901" class="st-body">• Publishes PRESCRIPTION_DISPENSED (+ LOW_STOCK)</text>
+
+  <!-- Prescription Transitions (100% Orthogonal & Non-Crossing!) -->
+  <!-- 1. PENDING -> PARTIALLY_DISPENSED (label placed cleanly INSIDE Panel A to the right of x=238!) -->
+  <polyline points="360,330 238,330 238,518" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#st-warn)"/>
+  <rect x="246" y="393" width="248" height="56" rx="4" fill="#F8FAFC"/>
+  <text x="252" y="408" class="tr-trig">dispensePrescription*(id, true)</text>
+  <text x="252" y="424" class="tr-guard">[allowPartial &amp;&amp; 0 &lt; stock &lt; owed]</text>
+  <text x="252" y="440" class="tr-act">/ execute commands; bill partial qty</text>
+
+  <!-- 2. PENDING -> REJECTED -->
+  <polyline points="680,330 817,330 817,518" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#st-err)"/>
+  <text x="828" y="408" class="tr-trig">rejectPrescription(id)</text>
+  <text x="828" y="424" class="tr-guard">[status == PENDING only]</text>
+  <text x="828" y="440" class="tr-act">/ prescriptionRepo.save(rx)</text>
+
+  <!-- 3. PENDING -> DISPENSED (straight vertical center x=520!) -->
+  <line x1="520" y1="380" x2="520" y2="793" stroke="#0D9488" stroke-width="2.0" marker-end="url(#st-teal)"/>
+  <rect x="424" y="560" width="192" height="58" rx="4" fill="#F8FAFC"/>
+  <text x="520" y="576" text-anchor="middle" class="tr-trig">dispensePrescription*(id, *)</text>
+  <text x="520" y="592" text-anchor="middle" class="tr-guard">[stock &gt;= owed for all items]</text>
+  <text x="520" y="608" text-anchor="middle" class="tr-act">/ full stock deduct &amp; bill</text>
+
+  <!-- 4. Self-loop on PARTIALLY_DISPENSED (shifted higher/left for clean separation from DISPENSED edge) -->
+  <polyline points="96,652 96,698 186,698 186,654" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#st-warn)"/>
+  <text x="141" y="716" text-anchor="middle" class="tr-trig">dispense*(id, true)</text>
+  <text x="141" y="732" text-anchor="middle" class="tr-guard">[partial restock; still owed &gt; 0]</text>
+
+  <!-- 5. PARTIALLY_DISPENSED -> DISPENSED -->
+  <polyline points="315,652 315,861 353,861" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#st-teal)"/>
+  <text x="304" y="818" text-anchor="end" class="tr-trig">dispense*(id, *)</text>
+  <text x="304" y="834" text-anchor="end" class="tr-guard">[remaining owed == 0]</text>
+
+  <!-- Final Nodes for DISPENSED & REJECTED -->
+  <circle cx="520" cy="988" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="520" cy="988" r="7" fill="#0D9488"/>
+  <line x1="520" y1="927" x2="520" y2="974" stroke="#0F172A" stroke-width="1.6" marker-end="url(#st-arrow)"/>
+
+  <circle cx="817" cy="720" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="817" cy="720" r="7" fill="#B91C1C"/>
+  <line x1="817" y1="652" x2="817" y2="706" stroke="#0F172A" stroke-width="1.6" marker-end="url(#st-arrow)"/>
+
+  <!-- Note inside Panel A -->
+  <rect x="52" y="1018" width="942" height="50" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="68" y="1048" class="note-txt"><tspan class="note-bold">Pharmacy Guard:</tspan> If stock &lt; owed &amp;&amp; !allowPartial, PharmacyService throws InsufficientStockException without mutating status.</text>
+
+  <!-- ==================== RIGHT PANEL: INVOICE STATE MACHINE (x=1052..2052) ==================== -->
+  <rect x="1052" y="96" width="1000" height="990" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1052" y="96" width="1000" height="52" rx="8" fill="#E2E8F0"/>
+  <line x1="1052" y1="148" x2="2052" y2="148" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="1076" y="120" class="panel-hdr">B. Invoice Lifecycle (with Post-Payment Charge Reopening)</text>
+  <text x="1076" y="139" class="panel-sub">enum InvoiceStatus { UNPAID, PARTIALLY_PAID, PAID }   (TOLERANCE = 0.005)</text>
+
+  <!-- Initial Node -> UNPAID (and zero-total edge to PAID) -->
+  <circle cx="1370" cy="186" r="12" fill="#0F172A"/>
+  <line x1="1370" y1="198" x2="1370" y2="254" stroke="#0F172A" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="1356" y="220" text-anchor="end" class="tr-trig">generateInvoice(patId, conId, bill)</text>
+  <text x="1356" y="236" text-anchor="end" class="tr-guard">[total &gt;= 0.005, paidAmount == 0.0]</text>
+
+  <!-- Zero-total shortcut Initial -> PAID along right outer rail x=1985 -->
+  <polyline points="1382,186 1985,186 1985,860 1752,860" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#st-teal)"/>
+  <text x="1690" y="178" text-anchor="middle" class="tr-guard">generateInvoice(...) [invoice.getTotal() &lt; 0.005 (nothing to pay)]</text>
+
+  <!-- State 1: UNPAID (x=1205, y=256, w=330, h=124) -->
+  <rect x="1205" y="256" width="330" height="124" rx="16" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.9"/>
+  <rect x="1205" y="256" width="330" height="42" rx="16" fill="#FEF2F2"/>
+  <rect x="1205" y="284" width="330" height="14" fill="#FEF2F2"/>
+  <line x1="1205" y1="298" x2="1535" y2="298" stroke="#B91C1C" stroke-width="1.3"/>
+  <text x="1370" y="282" text-anchor="middle" class="st-name">UNPAID</text>
+  <text x="1223" y="322" class="st-body">• paidAmount == 0.0 &amp;&amp; remainingBalance &gt;= 0.005</text>
+  <text x="1223" y="342" class="st-body">• Accepts: addChargesToInvoice, applyDiscount,</text>
+  <text x="1223" y="362" class="st-body">  processPayment (RecordPaymentCommand)</text>
+
+  <!-- Self-loop on UNPAID (right side of UNPAID) -->
+  <polyline points="1535,295 1605,295 1605,345 1537,345" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+  <text x="1615" y="314" class="tr-trig">addChargesToInvoice / applyDiscount</text>
+  <text x="1615" y="331" class="tr-guard">[paidAmount == 0 &amp;&amp; remaining &gt;= 0.005]</text>
+
+  <!-- State 2: PARTIALLY_PAID (x=1395, y=520, w=355, h=134) -->
+  <rect x="1395" y="520" width="355" height="134" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+  <rect x="1395" y="520" width="355" height="42" rx="16" fill="#FFFBEB"/>
+  <rect x="1395" y="548" width="355" height="14" fill="#FFFBEB"/>
+  <line x1="1395" y1="562" x2="1750" y2="562" stroke="#D97706" stroke-width="1.3"/>
+  <text x="1572" y="546" text-anchor="middle" class="st-name">PARTIALLY_PAID</text>
+  <text x="1413" y="586" class="st-body">• paidAmount &gt; 0.0 &amp;&amp; remainingBalance &gt;= 0.005</text>
+  <text x="1413" y="606" class="st-body">• Tracks List&lt;Payment&gt; installments</text>
+  <text x="1413" y="626" class="st-body">• Accepts additional payments, discounts, or charges</text>
+
+  <!-- Self-loop on PARTIALLY_PAID (right side) -->
+  <polyline points="1750,562 1815,562 1815,616 1752,616" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#st-warn)"/>
+  <text x="1823" y="578" class="tr-trig">processPayment /</text>
+  <text x="1823" y="594" class="tr-trig">applyDiscount / addCharges</text>
+  <text x="1823" y="610" class="tr-guard">[remaining &gt;= 0.005]</text>
+
+  <!-- State 3: PAID (x=1395, y=795, w=355, h=132) -->
+  <rect x="1395" y="795" width="355" height="132" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2"/>
+  <rect x="1395" y="795" width="355" height="42" rx="16" fill="#CCFBF1"/>
+  <rect x="1395" y="823" width="355" height="14" fill="#CCFBF1"/>
+  <line x1="1395" y1="837" x2="1750" y2="837" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="1572" y="821" text-anchor="middle" class="st-name">PAID</text>
+  <text x="1413" y="861" class="st-body">• remainingBalance &lt; 0.005 (settled)</text>
+  <text x="1413" y="881" class="st-body">• Rejects applyDiscount &amp; processPayment</text>
+  <text x="1413" y="901" class="st-body">• Reopens if new Rx charges are appended!</text>
+
+  <!-- Transition 1: UNPAID -> PARTIALLY_PAID -->
+  <polyline points="1465,380 1465,518" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="1477" y="438" class="tr-trig">processPayment(id, amount, method)</text>
+  <text x="1477" y="454" class="tr-guard">[0 &lt; amount &amp;&amp; remainingBalance &gt;= 0.005]</text>
+  <text x="1477" y="470" class="tr-act">/ RecordPaymentCommand; publish PAYMENT_RECEIVED</text>
+
+  <!-- Transition 2: UNPAID -> PAID (clean left vertical track x=1255 -> y=860 -> x=1393!) -->
+  <polyline points="1255,380 1255,860 1393,860" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#st-teal)"/>
+  <text x="1245" y="608" text-anchor="end" class="tr-trig">processPayment(full)</text>
+  <text x="1245" y="624" text-anchor="end" class="tr-trig">OR applyDiscount(100%)</text>
+  <text x="1245" y="640" text-anchor="end" class="tr-guard">[remaining &lt; 0.005]</text>
+
+  <!-- Transition 3: PARTIALLY_PAID -> PAID (left-center vertical x=1475) -->
+  <line x1="1475" y1="654" x2="1475" y2="793" stroke="#0D9488" stroke-width="2.0" marker-end="url(#st-teal)"/>
+  <text x="1464" y="715" text-anchor="end" class="tr-trig">processPayment /</text>
+  <text x="1464" y="731" text-anchor="end" class="tr-trig">applyDiscount</text>
+  <text x="1464" y="747" text-anchor="end" class="tr-guard">[remaining &lt; 0.005]</text>
+
+  <!-- Transition 4 (CRITICAL): PAID -> PARTIALLY_PAID (right-center upward vertical x=1670!) -->
+  <line x1="1670" y1="795" x2="1670" y2="656" stroke="#D97706" stroke-width="2.2" marker-end="url(#st-warn)"/>
+  <text x="1682" y="706" class="tr-reopen">addChargesToInvoice(id, extraCharges)</text>
+  <text x="1682" y="723" class="tr-guard">[paidAmount &gt; 0 &amp;&amp; new remaining &gt;= 0.005]</text>
+  <text x="1682" y="740" class="tr-act">/ Pharmacy dispenses Rx after bill was PAID</text>
+
+  <!-- Final Node below PAID (note: reachable once visit has no further charges) -->
+  <circle cx="1572" cy="988" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="1572" cy="988" r="7" fill="#0D9488"/>
+  <line x1="1572" y1="927" x2="1572" y2="974" stroke="#0F172A" stroke-width="1.6" marker-end="url(#st-arrow)"/>
+
+  <!-- Note inside Panel B -->
+  <rect x="1076" y="1018" width="952" height="50" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1092" y="1048" class="note-txt"><tspan class="note-bold">Edge Case in statusFor(invoice):</tspan> If a $0 PAID invoice (paidAmount == 0) receives extra charges, statusFor() transitions PAID -&gt; UNPAID.</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="28" y="1106" width="2024" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="52" y="1136" class="note-bold">Legend:</text>
+  <line x1="130" y1="1131" x2="185" y2="1131" stroke="#0D9488" stroke-width="2.0" marker-end="url(#st-teal)"/>
+  <text x="197" y="1136" class="note-txt">Completion / Settlement Transition</text>
+  <line x1="465" y1="1131" x2="520" y2="1131" stroke="#D97706" stroke-width="2.0" marker-end="url(#st-warn)"/>
+  <text x="532" y="1136" class="note-txt">Partial Fulfillment / Reopened Balance (PAID -&gt; PARTIALLY_PAID)</text>
+  <line x1="995" y1="1131" x2="1050" y2="1131" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#st-err)"/>
+  <text x="1062" y="1136" class="note-txt">Rejection Transition (PENDING -&gt; REJECTED)</text>
+</svg>

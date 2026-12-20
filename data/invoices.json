@@ -256,7 +256,7 @@
     "id": "INV-1009",
     "patientId": "P-1003",
     "consultationId": "CON-1009",
-    "createdAt": "2026-12-20T00:36:04",
+    "createdAt": "2026-12-20T03:10:41",
     "items": [
       {
         "description": "Consultation - Dr. Dr. Nadia Mansour",
@@ -282,7 +282,7 @@
         "id": "INV-1009-PAY-1",
         "amount": 209.0,
         "paymentMethod": "Card",
-        "paidAt": "2026-12-20T00:38:04"
+        "paidAt": "2026-12-20T03:12:41"
       }
     ]
   }

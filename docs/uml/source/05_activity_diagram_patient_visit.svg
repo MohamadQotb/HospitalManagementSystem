@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1480" viewBox="0 0 2100 1480">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .lane-hdr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .lane-sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0D9488; }
+      .act-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .act-sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 10.7px; fill: #475569; }
+      .dec-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .guard { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #0F766E; }
+      .guard-warn { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #B45309; }
+      .guard-err { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #B91C1C; }
+      .evt-txt { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .note-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    </style>
+    <marker id="act-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#0F172A"/>
+    </marker>
+    <marker id="evt-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="warn-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#D97706"/>
+    </marker>
+    <marker id="err-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <polygon points="1,1 11,5 1,9" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="2100" height="1480" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="2100" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="2100" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Smart Hospital Management System — End-to-End Patient Visit Activity Diagram</text>
+  <text x="36" y="56" class="subtitle">5 Swimlanes (Receptionist | Doctor | Pharmacist | Accountant | System / Observer) with Code-Accurate Guards &amp; Branches</text>
+  <text x="2064" y="46" text-anchor="end" class="subtitle">Diagram 05 • Swimlane Activity</text>
+
+  <!-- ==================== 5 SWIMLANE COLUMNS ==================== -->
+  <!-- Lane widths: 408px each -> x=30..438, 438..846, 846..1254, 1254..1662, 1662..2070 -->
+  <!-- Centers: C1=234, C2=642, C3=1050, C4=1458, C5=1866 -->
+  <rect x="30" y="96" width="408" height="1296" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="438" y="96" width="408" height="1296" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="846" y="96" width="408" height="1296" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1254" y="96" width="408" height="1296" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1662" y="96" width="408" height="1296" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <!-- Swimlane Headers -->
+  <rect x="30" y="96" width="408" height="54" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="234" y="119" text-anchor="middle" class="lane-hdr">Receptionist</text>
+  <text x="234" y="138" text-anchor="middle" class="lane-sub">Role.RECEPTIONIST</text>
+
+  <rect x="438" y="96" width="408" height="54" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="642" y="119" text-anchor="middle" class="lane-hdr">Doctor</text>
+  <text x="642" y="138" text-anchor="middle" class="lane-sub">Role.DOCTOR</text>
+
+  <rect x="846" y="96" width="408" height="54" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1050" y="119" text-anchor="middle" class="lane-hdr">Pharmacist</text>
+  <text x="1050" y="138" text-anchor="middle" class="lane-sub">Role.PHARMACIST</text>
+
+  <rect x="1254" y="96" width="408" height="54" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1458" y="119" text-anchor="middle" class="lane-hdr">Accountant</text>
+  <text x="1458" y="138" text-anchor="middle" class="lane-sub">Role.ACCOUNTANT</text>
+
+  <rect x="1662" y="96" width="408" height="54" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1866" y="119" text-anchor="middle" class="lane-hdr">System / Observer</text>
+  <text x="1866" y="138" text-anchor="middle" class="lane-sub">EventPublisher -&gt; ActivityLogService</text>
+
+  <!-- ==================== LANE 1: RECEPTIONIST ACTIVITIES ==================== -->
+  <!-- Initial Node -->
+  <circle cx="234" cy="178" r="11" fill="#0F172A"/>
+
+  <!-- Act 1: Register / Lookup Patient -->
+  <rect x="84" y="210" width="300" height="48" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="234" y="232" text-anchor="middle" class="act-title">Register or Select Active Patient</text>
+  <text x="234" y="248" text-anchor="middle" class="act-sub">PatientService.registerPatient / search</text>
+
+  <!-- Act 2: Book Appointment -->
+  <rect x="84" y="284" width="300" height="48" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="234" y="306" text-anchor="middle" class="act-title">Book Appointment in Shift Slot</text>
+  <text x="234" y="322" text-anchor="middle" class="act-sub">AppointmentStatus = BOOKED</text>
+
+  <!-- Decision 1: Appointment Today? (center 234, 388) -->
+  <polygon points="234,356 330,390 234,424 138,390" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="234" y="387" text-anchor="middle" class="dec-txt">apt.date ==</text>
+  <text x="234" y="402" text-anchor="middle" class="dec-txt">LocalDate.now()?</text>
+
+  <!-- Reschedule Action (left-offset or side loop inside Lane 1? Wait: let's put Reschedule cleanly at y=456, x=48..200, and Check-In at y=532!) -->
+  <rect x="46" y="446" width="186" height="48" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="139" y="468" text-anchor="middle" class="act-title">Reschedule to Today</text>
+  <text x="139" y="483" text-anchor="middle" class="act-sub">rescheduleAppointment()</text>
+
+  <!-- Act 3: Check In & Issue Token -->
+  <rect x="84" y="520" width="300" height="52" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="234" y="543" text-anchor="middle" class="act-title">Check In &amp; Enqueue Patient</text>
+  <text x="234" y="560" text-anchor="middle" class="act-sub">CHECKED_IN • Queue WAITING (Token A-0xx)</text>
+
+  <!-- Act 4: Call Next Patient via Strategy -->
+  <rect x="84" y="604" width="300" height="52" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="234" y="627" text-anchor="middle" class="act-title">Call Next Waiting Patient</text>
+  <text x="234" y="644" text-anchor="middle" class="act-sub">QueueOrderingStrategy -&gt; status = CALLED</text>
+
+  <!-- Decision 2: Patient Responds & Queue CALLED? (center 234, 718) -->
+  <polygon points="234,682 342,720 234,758 126,720" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="234" y="717" text-anchor="middle" class="dec-txt">Queue == CALLED</text>
+  <text x="234" y="732" text-anchor="middle" class="dec-txt">&amp; Patient Present?</text>
+
+  <!-- No-Show Branch in Receptionist Lane -->
+  <rect x="84" y="802" width="300" height="50" rx="20" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+  <text x="234" y="824" text-anchor="middle" class="act-title">Mark Queue &amp; Appointment No-Show</text>
+  <text x="234" y="841" text-anchor="middle" class="act-sub">HospitalFacade.markQueueNoShow (NO_SHOW)</text>
+
+  <!-- Final Node 1 (No-Show End) -->
+  <circle cx="234" cy="892" r="13" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+  <circle cx="234" cy="892" r="7.5" fill="#B91C1C"/>
+  <text x="234" y="920" text-anchor="middle" class="guard-err">Visit Terminated (NO_SHOW)</text>
+
+  <!-- Connectors in Lane 1 -->
+  <line x1="234" y1="189" x2="234" y2="208" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="234" y1="258" x2="234" y2="282" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="234" y1="332" x2="234" y2="354" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- [No: not today] -> Reschedule -> loop back -->
+  <polyline points="138,390 95,390 95,444" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#warn-arrow)"/>
+  <text x="88" y="383" text-anchor="end" class="guard-warn">[else]</text>
+  <polyline points="185,494 185,506 234,506 234,518" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#warn-arrow)"/>
+
+  <!-- [Yes: today] -> Check In -->
+  <polyline points="330,390 362,390 362,506 264,506 264,518" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="368" y="452" class="guard">[today]</text>
+
+  <line x1="234" y1="572" x2="234" y2="602" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="234" y1="656" x2="234" y2="680" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- [No response] -> Mark No-Show -> Final -->
+  <line x1="234" y1="758" x2="234" y2="800" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#err-arrow)"/>
+  <text x="244" y="783" class="guard-err">[no response]</text>
+  <line x1="234" y1="852" x2="234" y2="877" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#err-arrow)"/>
+
+  <!-- ==================== LANE 2: DOCTOR ACTIVITIES ==================== -->
+  <!-- Handoff [CALLED & Present] from Lane 1 (342, 720) -> Lane 2 Act 5 -->
+  <rect x="492" y="694" width="300" height="52" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="642" y="717" text-anchor="middle" class="act-title">Start Patient Consultation</text>
+  <text x="642" y="734" text-anchor="middle" class="act-sub">Apt = IN_PROGRESS • Queue = IN_CONSULTATION</text>
+
+  <line x1="342" y1="720" x2="490" y2="720" stroke="#0F172A" stroke-width="1.7" marker-end="url(#act-arrow)"/>
+  <text x="416" y="711" text-anchor="middle" class="guard">[CALLED]</text>
+
+  <!-- Act 6: Examine Patient & Build Consultation -->
+  <rect x="492" y="784" width="300" height="54" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="642" y="807" text-anchor="middle" class="act-title">Record Vitals, Diagnosis &amp; Lab Tests</text>
+  <text x="642" y="825" text-anchor="middle" class="act-sub">ConsultationBuilder.build() • LabTestCatalog</text>
+
+  <!-- Act 7: Complete Consultation & Generate Initial Invoice -->
+  <rect x="492" y="874" width="300" height="56" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="642" y="898" text-anchor="middle" class="act-title">Complete Visit &amp; Generate Invoice</text>
+  <text x="642" y="916" text-anchor="middle" class="act-sub">Apt/Queue = COMPLETED • Base + Lab Decorator</text>
+
+  <!-- Decision 3: Medications Prescribed? (center 642, 996) -->
+  <polygon points="642,962 742,998 642,1034 542,998" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="642" y="995" text-anchor="middle" class="dec-txt">rxItems</text>
+  <text x="642" y="1010" text-anchor="middle" class="dec-txt">non-empty?</text>
+
+  <!-- Act 8: Issue Prescription -->
+  <rect x="492" y="1076" width="300" height="50" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="642" y="1098" text-anchor="middle" class="act-title">Create Pending Prescription</text>
+  <text x="642" y="1115" text-anchor="middle" class="act-sub">PrescriptionStatus = PENDING</text>
+
+  <line x1="642" y1="746" x2="642" y2="782" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="642" y1="838" x2="642" y2="872" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="642" y1="930" x2="642" y2="960" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <line x1="642" y1="1034" x2="642" y2="1074" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="652" y="1059" class="guard">[Yes]</text>
+
+  <!-- [No Rx] routes cleanly down below Lane 3 to Accountant at y=1352 -> up to Inspect Invoice! Wait: even cleaner: route [No Rx] UP-RIGHT at y=998 -> x=815 -> y=785 -> x=1308 (above Pharmacist boxes which start at y=835)! ZERO CROSSINGS! -->
+  <polyline points="742,998 818,998 818,785 1458,785 1458,828" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="780" y="990" text-anchor="middle" class="guard">[No Rx]</text>
+
+  <!-- ==================== LANE 3: PHARMACIST ACTIVITIES (y=835..1340) ==================== -->
+  <!-- Handoff from Create Pending Prescription (792, 1101) -> Lane 3 Inspect Rx (y=860) via x=872 -->
+  <rect x="900" y="838" width="300" height="52" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1050" y="861" text-anchor="middle" class="act-title">Inspect Prescription &amp; Stock Levels</text>
+  <text x="1050" y="878" text-anchor="middle" class="act-sub">Compare owed qty vs Medication.stockQuantity</text>
+
+  <polyline points="792,1101 872,1101 872,864 898,864" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- Decision 4: Stock Available? (center 1050, 964) -->
+  <polygon points="1050,924 1162,964 1050,1004 938,964" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="1050" y="961" text-anchor="middle" class="dec-txt">Medication Stock</text>
+  <text x="1050" y="976" text-anchor="middle" class="dec-txt">Decision?</text>
+
+  <line x1="1050" y1="890" x2="1050" y2="922" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- Option A: Full Dispense (y=1046) -->
+  <rect x="900" y="1046" width="300" height="54" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1050" y="1069" text-anchor="middle" class="act-title">Dispense Full &amp; Append Charges</text>
+  <text x="1050" y="1087" text-anchor="middle" class="act-sub">Status = DISPENSED • MedicationBillDecorator</text>
+
+  <!-- Option B: Partial Dispense (y=1136) -->
+  <rect x="900" y="1136" width="300" height="54" rx="20" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="1050" y="1159" text-anchor="middle" class="act-title">Dispense Partial &amp; Append Charges</text>
+  <text x="1050" y="1177" text-anchor="middle" class="act-sub">Status = PARTIALLY_DISPENSED (allowPartial)</text>
+
+  <!-- Option C: Reject Pending Rx (y=1226) -->
+  <rect x="900" y="1226" width="300" height="52" rx="20" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+  <text x="1050" y="1249" text-anchor="middle" class="act-title">Reject Pending Prescription</text>
+  <text x="1050" y="1266" text-anchor="middle" class="act-sub">Status = REJECTED [PENDING only, $0 added]</text>
+
+  <!-- Branches from Stock Decision -->
+  <line x1="1050" y1="1004" x2="1050" y2="1044" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="1058" y="1029" class="guard">[Full Stock]</text>
+
+  <polyline points="938,964 884,964 884,1163 898,1163" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#warn-arrow)"/>
+  <text x="904" y="955" class="guard-warn">[Partial]</text>
+
+  <polyline points="884,1163 884,1252 898,1252" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#err-arrow)"/>
+  <text x="892" y="1215" class="guard-err">[Reject]</text>
+
+  <!-- Merge all 3 Pharmacy outcomes cleanly at x=1226 -> Lane 4 Inspect Invoice (y=856) -->
+  <line x1="1200" y1="1073" x2="1228" y2="1073" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="1200" y1="1163" x2="1228" y2="1163" stroke="#D97706" stroke-width="1.6"/>
+  <line x1="1200" y1="1252" x2="1228" y2="1252" stroke="#B91C1C" stroke-width="1.5"/>
+  <polyline points="1228,1252 1228,856 1306,856" fill="none" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- ==================== LANE 4: ACCOUNTANT ACTIVITIES (y=830..1360) ==================== -->
+  <!-- Act 9: Review Itemized Invoice -->
+  <rect x="1308" y="830" width="300" height="54" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1458" y="853" text-anchor="middle" class="act-title">Review Itemized Invoice &amp; Balance</text>
+  <text x="1458" y="871" text-anchor="middle" class="act-sub">Note: Rx charges reopen PAID -&gt; PARTIALLY_PAID</text>
+
+  <!-- Decision 5: Apply Discount? (center 1458, 944) -->
+  <polygon points="1458,910 1550,944 1458,978 1366,944" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="1458" y="941" text-anchor="middle" class="dec-txt">Apply</text>
+  <text x="1458" y="956" text-anchor="middle" class="dec-txt">Discount?</text>
+
+  <line x1="1458" y1="884" x2="1458" y2="908" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- Act 10: Apply DiscountDecorator -->
+  <rect x="1308" y="1012" width="300" height="50" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1458" y="1034" text-anchor="middle" class="act-title">Apply DiscountDecorator</text>
+  <text x="1458" y="1051" text-anchor="middle" class="act-sub">PERCENTAGE or FIXED_AMOUNT</text>
+
+  <line x1="1458" y1="978" x2="1458" y2="1010" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="1468" y="998" class="guard">[Yes]</text>
+
+  <!-- Skip discount [No] bypasses cleanly on left side x=1284 -->
+  <polyline points="1366,944 1284,944 1284,1116 1306,1116" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+  <text x="1325" y="936" text-anchor="middle" class="guard">[No]</text>
+
+  <!-- Act 11: Record Payment -->
+  <rect x="1308" y="1092" width="300" height="52" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1458" y="1115" text-anchor="middle" class="act-title">Record Payment Installment</text>
+  <text x="1458" y="1132" text-anchor="middle" class="act-sub">RecordPaymentCommand.execute()</text>
+
+  <line x1="1458" y1="1062" x2="1458" y2="1090" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- Decision 6: Balance Settled? (center 1458, 1208) -->
+  <polygon points="1458,1172 1568,1210 1458,1248 1348,1210" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="1458" y="1207" text-anchor="middle" class="dec-txt">remainingBalance</text>
+  <text x="1458" y="1222" text-anchor="middle" class="dec-txt">&lt; 0.005?</text>
+
+  <line x1="1458" y1="1144" x2="1458" y2="1170" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- [No: Partial] sets PARTIALLY_PAID & loops back to Record Payment on right rail x=1636 -->
+  <polyline points="1568,1210 1636,1210 1636,1118 1610,1118" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#warn-arrow)"/>
+  <rect x="1496" y="1152" width="136" height="18" rx="3" fill="#F8FAFC"/>
+  <text x="1628" y="1165" text-anchor="end" class="guard-warn">[No: PARTIALLY_PAID]</text>
+
+  <!-- [Yes: Settled] -> PAID -> Final Node -->
+  <rect x="1308" y="1282" width="300" height="46" rx="20" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1458" y="1303" text-anchor="middle" class="act-title">Mark Invoice Fully Settled (PAID)</text>
+  <text x="1458" y="1319" text-anchor="middle" class="act-sub">InvoiceStatus = PAID</text>
+
+  <line x1="1458" y1="1248" x2="1458" y2="1280" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+  <text x="1468" y="1268" class="guard">[Yes]</text>
+
+  <circle cx="1458" cy="1362" r="13" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="1458" cy="1362" r="7.5" fill="#0D9488"/>
+  <line x1="1458" y1="1328" x2="1458" y2="1347" stroke="#0F172A" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+
+  <!-- ==================== LANE 5: SYSTEM / OBSERVER AUDIT ACTIVITIES ==================== -->
+  <rect x="1696" y="210" width="340" height="48" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="231" text-anchor="middle" class="act-title">Log PATIENT_REGISTERED</text>
+  <text x="1866" y="247" text-anchor="middle" class="evt-txt">ActivityLog [Ref: P-10xx]</text>
+
+  <rect x="1696" y="284" width="340" height="48" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="305" text-anchor="middle" class="act-title">Log APPOINTMENT_BOOKED</text>
+  <text x="1866" y="321" text-anchor="middle" class="evt-txt">ActivityLog [Ref: APT-10xx]</text>
+
+  <rect x="1696" y="520" width="340" height="52" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="542" text-anchor="middle" class="act-title">Log Check-In &amp; Queue Events</text>
+  <text x="1866" y="559" text-anchor="middle" class="evt-txt">APPOINTMENT_UPDATED + QUEUE_UPDATED</text>
+
+  <rect x="1696" y="604" width="340" height="52" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="626" text-anchor="middle" class="act-title">Log PATIENT_CALLED &amp; Notify UI</text>
+  <text x="1866" y="643" text-anchor="middle" class="evt-txt">Auto-refreshes ReceptionQueue &amp; Schedule</text>
+
+  <rect x="1696" y="874" width="340" height="56" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="897" text-anchor="middle" class="act-title">Log CONSULTATION_COMPLETED</text>
+  <text x="1866" y="915" text-anchor="middle" class="evt-txt">+ APPOINTMENT_UPDATED &amp; QUEUE_UPDATED</text>
+
+  <rect x="1696" y="1042" width="340" height="68" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="1063" text-anchor="middle" class="act-title">Log PRESCRIPTION_DISPENSED</text>
+  <text x="1866" y="1081" text-anchor="middle" class="evt-txt">+ LOW_STOCK_ALERT [if stock &lt;= reorder]</text>
+  <text x="1866" y="1098" text-anchor="middle" class="act-sub">(Full / Partial dispense only — not REJECTED)</text>
+
+  <rect x="1696" y="1280" width="340" height="52" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1866" y="1302" text-anchor="middle" class="act-title">Log PAYMENT_RECEIVED &amp; Refresh</text>
+  <text x="1866" y="1319" text-anchor="middle" class="evt-txt">ActivityLog [Ref: INV-10xx] • Dashboard KPIs</text>
+
+  <!-- Clean Horizontal Dashed Event Signals into Lane 5 (routed cleanly at unoccupied Y levels!) -->
+  <line x1="384" y1="234" x2="1694" y2="234" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <line x1="384" y1="308" x2="1694" y2="308" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <line x1="384" y1="546" x2="1694" y2="546" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <line x1="384" y1="630" x2="1694" y2="630" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <!-- CONSULTATION_COMPLETED routed cleanly through open corridor at y=760 above Pharmacist & Accountant boxes! -->
+  <polyline points="792,902 832,902 832,760 1678,760 1678,902 1694,902" fill="none" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <!-- From Full/Partial Dispense only (not REJECTED) -> between Act 10 & Act 11 at y=1076 -->
+  <line x1="1200" y1="1076" x2="1694" y2="1076" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <!-- From Record Payment / Settled (1608, 1306) -> straight into Log PAYMENT_RECEIVED -->
+  <line x1="1608" y1="1306" x2="1694" y2="1306" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="30" y="1410" width="2040" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="54" y="1440" class="note-bold">Activity Notation:</text>
+  <circle cx="195" cy="1435" r="8" fill="#0F172A"/>
+  <text x="212" y="1440" class="note-txt">Initial Node</text>
+  <rect x="315" y="1424" width="44" height="22" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="369" y="1440" class="note-txt">Action State</text>
+  <polygon points="490,1423 506,1435 490,1447 474,1435" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="518" y="1440" class="note-txt">Decision Guard</text>
+  <line x1="645" y1="1435" x2="700" y2="1435" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#evt-arrow)"/>
+  <text x="712" y="1440" class="note-txt">Observer Domain Event Signal (HospitalEvent)</text>
+  <circle cx="1055" cy="1435" r="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="1055" cy="1435" r="5.5" fill="#0D9488"/>
+  <text x="1074" y="1440" class="note-txt">Activity Final Node</text>
+</svg>

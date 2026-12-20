@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1340" viewBox="0 0 1960 1340">
+  <defs>
+    <style>
+      .font-main { font-family: 'Segoe UI', Arial, sans-serif; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #CCFBF1; }
+      .sys-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #0F172A; }
+      .band-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0D9488; letter-spacing: 0.6px; }
+      .actor-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .actor-role { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 600; fill: #0D9488; }
+      .uc-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #0F172A; }
+      .uc-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.8px; font-weight: 400; fill: #475569; }
+      .stereo { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #0F766E; }
+      .stereo-ext { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #B45309; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+      .note-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #334155; }
+    </style>
+    <marker id="arrow-inc" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-ext" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8.5" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 11 5 L 1 9" fill="none" stroke="#D97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="1960" height="1340" fill="#FFFFFF"/>
+
+  <!-- Top Header Banner -->
+  <rect x="0" y="0" width="1960" height="76" fill="#0F172A"/>
+  <rect x="0" y="72" width="1960" height="4" fill="#0D9488"/>
+  <text x="36" y="34" class="title">CareFlow Smart Hospital Management System — UML Use Case Diagram</text>
+  <text x="36" y="56" class="subtitle">5 RBAC Actors (Role enum) • Implemented Use Cases Across Auth, Admin, Reception, Queue, Clinical, Pharmacy &amp; Billing</text>
+  <text x="1924" y="46" text-anchor="end" class="subtitle">Diagram 01 • org.careflow.hospital</text>
+
+  <!-- System Boundary Box -->
+  <rect x="310" y="98" width="1340" height="1146" rx="10" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="310" y="98" width="1340" height="40" rx="10" fill="#E2E8F0"/>
+  <rect x="310" y="126" width="1340" height="12" fill="#E2E8F0"/>
+  <line x1="310" y1="138" x2="1650" y2="138" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="980" y="124" text-anchor="middle" class="sys-title">&lt;&lt;system&gt;&gt; CareFlow Smart Hospital Management System</text>
+
+  <!-- ==================== SUBSYSTEM BANDS ==================== -->
+  <!-- Band A: Cross-Cutting Authentication & RBAC -->
+  <rect x="334" y="152" width="1292" height="84" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+  <text x="352" y="172" class="band-title">AUTHENTICATION &amp; ROLE-BASED ACCESS CONTROL (AuthService / LoginController / MainLayoutController)</text>
+
+  <!-- Band B: Administration, Staff & Audit (Left-Top) -->
+  <rect x="334" y="250" width="840" height="248" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="352" y="271" class="band-title">ADMINISTRATION, STAFFING &amp; AUDIT (Auth • Dept • Doctor • ActivityLog • ReportService)</text>
+
+  <!-- Band C: Reception, Appointments & Live Queue (Left-Middle) -->
+  <rect x="334" y="512" width="840" height="360" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="352" y="533" class="band-title">PATIENT REGISTRATION, APPOINTMENTS &amp; LIVE QUEUE (Patient • Appointment • QueueService)</text>
+
+  <!-- Band D: Clinical Consultation & Orders (Left-Bottom) -->
+  <rect x="334" y="886" width="840" height="338" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="352" y="907" class="band-title">DOCTOR SCHEDULE &amp; CLINICAL WORKSPACE (HospitalFacade • ClinicalService • ConsultationBuilder)</text>
+
+  <!-- Band E: Pharmacy & Inventory (Right-Upper) -->
+  <rect x="1192" y="250" width="434" height="465" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="1210" y="271" class="band-title">PHARMACY &amp; INVENTORY (PharmacyService)</text>
+
+  <!-- Band F: Billing, Discounts, Payments & Reports (Right-Lower) -->
+  <rect x="1192" y="730" width="434" height="494" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="1210" y="751" class="band-title">BILLING, PAYMENTS &amp; FINANCE (BillingService)</text>
+
+  <!-- ==================== ACTORS (STICK FIGURES) ==================== -->
+  <!-- Left Actor 1: Administrator (x=145, y=340) -->
+  <g transform="translate(145, 340)">
+    <circle cx="0" cy="-38" r="16" fill="#F0FDFA" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="-22" x2="0" y2="18" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="-18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <text x="0" y="68" text-anchor="middle" class="actor-name">Administrator</text>
+    <text x="0" y="85" text-anchor="middle" class="actor-role">Role.ADMIN</text>
+  </g>
+
+  <!-- Left Actor 2: Receptionist (x=145, y=680) -->
+  <g transform="translate(145, 680)">
+    <circle cx="0" cy="-38" r="16" fill="#F0FDFA" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="-22" x2="0" y2="18" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="-18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <text x="0" y="68" text-anchor="middle" class="actor-name">Receptionist</text>
+    <text x="0" y="85" text-anchor="middle" class="actor-role">Role.RECEPTIONIST</text>
+  </g>
+
+  <!-- Left Actor 3: Doctor (x=145, y=1040) -->
+  <g transform="translate(145, 1040)">
+    <circle cx="0" cy="-38" r="16" fill="#F0FDFA" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="-22" x2="0" y2="18" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="-18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <text x="0" y="68" text-anchor="middle" class="actor-name">Doctor</text>
+    <text x="0" y="85" text-anchor="middle" class="actor-role">Role.DOCTOR</text>
+  </g>
+
+  <!-- Right Actor 4: Pharmacist (x=1815, y=455) -->
+  <g transform="translate(1815, 455)">
+    <circle cx="0" cy="-38" r="16" fill="#F0FDFA" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="-22" x2="0" y2="18" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="-18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <text x="0" y="68" text-anchor="middle" class="actor-name">Pharmacist</text>
+    <text x="0" y="85" text-anchor="middle" class="actor-role">Role.PHARMACIST</text>
+  </g>
+
+  <!-- Right Actor 5: Accountant (x=1815, y=955) -->
+  <g transform="translate(1815, 955)">
+    <circle cx="0" cy="-38" r="16" fill="#F0FDFA" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="-22" x2="0" y2="18" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="-18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <line x1="0" y1="18" x2="18" y2="46" stroke="#0F172A" stroke-width="2.2"/>
+    <text x="0" y="68" text-anchor="middle" class="actor-name">Accountant</text>
+    <text x="0" y="85" text-anchor="middle" class="actor-role">Role.ACCOUNTANT</text>
+  </g>
+
+  <!-- ==================== USE CASE ELLIPSES ==================== -->
+  <!-- Band A: Auth -->
+  <ellipse cx="560" cy="204" rx="185" ry="24" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="560" y="201" text-anchor="middle" class="uc-text">Authenticate Staff (Login / Logout)</text>
+  <text x="560" y="216" text-anchor="middle" class="uc-sub">&lt;&lt;all 5 roles&gt;&gt; HospitalFacade.login / logout</text>
+
+  <ellipse cx="1010" cy="204" rx="175" ry="24" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1010" y="201" text-anchor="middle" class="uc-text">Enforce Role Authorization (RBAC)</text>
+  <text x="1010" y="216" text-anchor="middle" class="uc-sub">AuthService.requireRole(Role...)</text>
+
+  <rect x="1225" y="180" width="382" height="46" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1240" y="199" class="note-bold">RBAC Session &amp; Supervisory Rule:</text>
+  <text x="1240" y="216" class="note-text">All 5 actors sign in here; ADMIN also accesses operational tabs.</text>
+
+  <!-- Band B: Admin Use Cases -->
+  <!-- Left column (cx=535) -->
+  <ellipse cx="535" cy="312" rx="175" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="309" text-anchor="middle" class="uc-text">Manage Staff Users &amp; Roles</text>
+  <text x="535" y="324" text-anchor="middle" class="uc-sub">Create, Activate, Deactivate Accounts</text>
+
+  <ellipse cx="535" cy="382" rx="175" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="379" text-anchor="middle" class="uc-text">Manage Hospital Departments</text>
+  <text x="535" y="394" text-anchor="middle" class="uc-sub">Add, Edit, Delete Unreferenced Depts</text>
+
+  <ellipse cx="535" cy="452" rx="175" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="449" text-anchor="middle" class="uc-text">Manage Doctors, Shifts &amp; Fees</text>
+  <text x="535" y="464" text-anchor="middle" class="uc-sub">Onboard, Edit Schedule, Toggle, Delete</text>
+
+  <!-- Right column inside Band B (cx=975) -->
+  <ellipse cx="975" cy="312" rx="175" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="975" y="309" text-anchor="middle" class="uc-text">View Hospital KPI Dashboard</text>
+  <text x="975" y="324" text-anchor="middle" class="uc-sub">Revenue, Dept Charts &amp; Low-Stock Alerts</text>
+
+  <ellipse cx="975" cy="382" rx="175" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="975" y="379" text-anchor="middle" class="uc-text">Audit System Activity Logs</text>
+  <text x="975" y="394" text-anchor="middle" class="uc-sub">Filter Observer Events by EventType</text>
+
+  <ellipse cx="975" cy="452" rx="175" ry="24" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="975" y="449" text-anchor="middle" class="uc-text">Create Linked Doctor Account</text>
+  <text x="975" y="464" text-anchor="middle" class="uc-sub">HospitalFacade.createDoctorWithAccount</text>
+
+  <!-- Band C: Reception & Queue Use Cases -->
+  <!-- Left column (cx=535) -->
+  <ellipse cx="535" cy="564" rx="175" ry="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="561" text-anchor="middle" class="uc-text">Register, Edit &amp; Search Patients</text>
+  <text x="535" y="576" text-anchor="middle" class="uc-sub">Demographics, Phone Uniqueness, Allergies</text>
+
+  <ellipse cx="535" cy="626" rx="175" ry="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="623" text-anchor="middle" class="uc-text">Book &amp; Reschedule Appointment</text>
+  <text x="535" y="638" text-anchor="middle" class="uc-sub">Validate Shift Slots &amp; Future Date</text>
+
+  <ellipse cx="535" cy="688" rx="175" ry="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="685" text-anchor="middle" class="uc-text">Cancel Appointment</text>
+  <text x="535" y="700" text-anchor="middle" class="uc-sub">BOOKED or CHECKED_IN States</text>
+
+  <ellipse cx="535" cy="750" rx="175" ry="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="747" text-anchor="middle" class="uc-text">Check In Today's Appointment</text>
+  <text x="535" y="762" text-anchor="middle" class="uc-sub">Assign Priority (NORMAL / HIGH / URGENT)</text>
+
+  <ellipse cx="535" cy="846" rx="175" ry="21" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="535" y="844" text-anchor="middle" class="uc-text">Call Next Patient &amp; Switch Strategy</text>
+  <text x="535" y="858" text-anchor="middle" class="uc-sub">FIFO / Priority / Aging Priority</text>
+
+  <!-- Right column inside Band C (cx=975) -->
+  <ellipse cx="975" cy="626" rx="175" ry="22" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="975" y="623" text-anchor="middle" class="uc-text">Mark Called Patient No-Show</text>
+  <text x="975" y="638" text-anchor="middle" class="uc-sub">Transitions Queue &amp; Apt to NO_SHOW</text>
+
+  <ellipse cx="975" cy="688" rx="175" ry="22" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="975" y="685" text-anchor="middle" class="uc-text">Remove Active Queue Entry</text>
+  <text x="975" y="700" text-anchor="middle" class="uc-sub">If Appointment Was CHECKED_IN</text>
+
+  <ellipse cx="975" cy="750" rx="175" ry="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="975" y="747" text-anchor="middle" class="uc-text">Enqueue Patient &amp; Issue Token</text>
+  <text x="975" y="762" text-anchor="middle" class="uc-sub">QueueService.checkInPatient (A-001+)</text>
+
+  <ellipse cx="975" cy="846" rx="175" ry="21" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="975" y="844" text-anchor="middle" class="uc-text">Select Next Waiting Entry</text>
+  <text x="975" y="858" text-anchor="middle" class="uc-sub">QueueOrderingStrategy.selectNext()</text>
+
+  <!-- Band D: Doctor Use Cases -->
+  <!-- Left column (cx=520, rx=168 -> right edge 688) -->
+  <ellipse cx="520" cy="952" rx="168" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="520" y="949" text-anchor="middle" class="uc-text">View Daily Schedule &amp; Live Queue</text>
+  <text x="520" y="964" text-anchor="middle" class="uc-sub">Filter Owned Appointments by Date</text>
+
+  <ellipse cx="520" cy="1026" rx="168" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="520" y="1023" text-anchor="middle" class="uc-text">Start Patient Consultation</text>
+  <text x="520" y="1038" text-anchor="middle" class="uc-sub">Guard: Today &amp; QueueStatus == CALLED</text>
+
+  <ellipse cx="520" cy="1100" rx="168" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="520" y="1097" text-anchor="middle" class="uc-text">Review Medical History &amp; Allergies</text>
+  <text x="520" y="1112" text-anchor="middle" class="uc-sub">Past Consultations &amp; Allergy Banner</text>
+
+  <ellipse cx="520" cy="1178" rx="168" ry="26" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="520" y="1175" text-anchor="middle" class="uc-text">Complete Consultation Visit</text>
+  <text x="520" y="1190" text-anchor="middle" class="uc-sub">Record Vitals, Symptoms &amp; Diagnosis</text>
+
+  <!-- Right column inside Band D (cx=990, rx=168 -> left edge 822; 134px channel!) -->
+  <ellipse cx="990" cy="1026" rx="168" ry="24" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="990" y="1023" text-anchor="middle" class="uc-text">Order Lab &amp; Diagnostic Tests</text>
+  <text x="990" y="1038" text-anchor="middle" class="uc-sub">Catalog / Custom • LabTestBillDecorator</text>
+
+  <ellipse cx="990" cy="1100" rx="168" ry="24" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="990" y="1097" text-anchor="middle" class="uc-text">Issue Medication Prescription</text>
+  <text x="990" y="1112" text-anchor="middle" class="uc-sub">ClinicalService.createPrescription</text>
+
+  <ellipse cx="990" cy="1178" rx="168" ry="26" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="990" y="1175" text-anchor="middle" class="uc-text">Generate Initial Visit Invoice</text>
+  <text x="990" y="1190" text-anchor="middle" class="uc-sub">BaseConsultationBill -&gt; BillingService</text>
+
+  <!-- Band E: Pharmacy Use Cases (Right-Upper, cx=1409) -->
+  <ellipse cx="1409" cy="318" rx="192" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="315" text-anchor="middle" class="uc-text">Review Pending &amp; Partial Prescriptions</text>
+  <text x="1409" y="330" text-anchor="middle" class="uc-sub">Check Stock Availability per Item</text>
+
+  <ellipse cx="1409" cy="396" rx="192" ry="25" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="393" text-anchor="middle" class="uc-text">Dispense Medication (Full / Partial)</text>
+  <text x="1409" y="408" text-anchor="middle" class="uc-sub">HospitalFacade.dispensePrescriptionAndBill</text>
+
+  <ellipse cx="1409" cy="496" rx="192" ry="25" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="1409" y="493" text-anchor="middle" class="uc-text">Deduct Stock &amp; Add Invoice Charges</text>
+  <text x="1409" y="508" text-anchor="middle" class="uc-sub">DispenseMedicationCommand + BillDecorator</text>
+
+  <ellipse cx="1409" cy="585" rx="192" ry="24" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="1409" y="582" text-anchor="middle" class="uc-text">Reject Pending Prescription</text>
+  <text x="1409" y="597" text-anchor="middle" class="uc-sub">Guard: status == PENDING only</text>
+
+  <ellipse cx="1409" cy="665" rx="192" ry="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="662" text-anchor="middle" class="uc-text">Add &amp; Restock Medication Inventory</text>
+  <text x="1409" y="677" text-anchor="middle" class="uc-sub">Track Reorder Thresholds &amp; Low Stock</text>
+
+  <!-- Band F: Accountant / Billing Use Cases (Right-Lower, cx=1409) -->
+  <ellipse cx="1409" cy="805" rx="192" ry="25" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="802" text-anchor="middle" class="uc-text">Inspect Itemized Invoices &amp; Balances</text>
+  <text x="1409" y="817" text-anchor="middle" class="uc-sub">Consultation, Lab, Medication &amp; Payments</text>
+
+  <ellipse cx="1409" cy="905" rx="192" ry="26" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="902" text-anchor="middle" class="uc-text">Record Payment (Full or Partial)</text>
+  <text x="1409" y="917" text-anchor="middle" class="uc-sub">RecordPaymentCommand (Cash/Card/Ins.)</text>
+
+  <ellipse cx="1409" cy="1015" rx="192" ry="25" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="1409" y="1012" text-anchor="middle" class="uc-text">Apply Invoice Discount</text>
+  <text x="1409" y="1027" text-anchor="middle" class="uc-sub">DiscountDecorator (PERCENTAGE / FIXED)</text>
+
+  <ellipse cx="1409" cy="1115" rx="192" ry="25" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="1409" y="1112" text-anchor="middle" class="uc-text">Generate Financial &amp; Revenue Reports</text>
+  <text x="1409" y="1127" text-anchor="middle" class="uc-sub">Daily Revenue &amp; Invoice Status Breakdown</text>
+
+  <!-- ==================== ACTOR ASSOCIATIONS (CLEAN, NON-CROSSING) ==================== -->
+  <!-- Administrator (x=185 -> UCs in Band A & B) -->
+  <polyline points="185,320 250,320 250,204 375,204" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,332 270,332 270,312 360,312" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,344 270,344 270,382 360,382" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,356 270,356 270,452 360,452" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <!-- Orthogonal top rails inside Band B to Admin's right-column UCs (View KPI Dashboard & Audit Logs) -->
+  <polyline points="270,312 270,280 975,280 975,288" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="270,382 270,346 975,346 975,358" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Receptionist (x=185 -> UCs in Band C) -->
+  <polyline points="185,662 270,662 270,564 360,564" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,672 285,672 285,626 360,626" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,682 285,682 285,688 360,688" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,692 270,692 270,750 360,750" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,702 255,702 255,846 360,846" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Doctor (x=185 -> UCs in Band D) -->
+  <polyline points="185,1022 270,1022 270,952 352,952" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,1034 285,1034 285,1026 352,1026" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,1046 285,1046 285,1100 352,1100" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="185,1058 270,1058 270,1178 352,1178" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Pharmacist (x=1775 -> UCs in Band E) -->
+  <polyline points="1775,435 1700,435 1700,318 1601,318" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,447 1715,447 1715,396 1601,396" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,463 1715,463 1715,585 1601,585" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,475 1700,475 1700,665 1601,665" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Accountant (x=1775 -> UCs in Band F) -->
+  <polyline points="1775,935 1700,935 1700,805 1601,805" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,948 1715,948 1715,905 1601,905" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,962 1715,962 1715,1015 1601,1015" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <polyline points="1775,975 1700,975 1700,1115 1601,1115" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- ==================== <<INCLUDE>> & <<EXTEND>> RELATIONSHIPS ==================== -->
+  <!-- Auth: Authenticate -> Enforce RBAC -->
+  <line x1="745" y1="204" x2="833" y2="204" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="789" y="196" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Admin: Onboard Doctor <<include>> Create Linked Doctor Account -->
+  <line x1="710" y1="452" x2="798" y2="452" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="754" y="444" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Reception: Mark Called Patient No-Show <<extend>> Call Next Patient (clean channel at y=800 with pill) -->
+  <polyline points="1150,626 1162,626 1162,800 732,800 732,836 709,836" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <rect x="815" y="790" width="268" height="19" rx="4" fill="#FFFFFF"/>
+  <text x="949" y="803" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt; [no response when CALLED]</text>
+
+  <!-- Reception: Remove Active Queue Entry <<extend>> Cancel Appointment -->
+  <line x1="800" y1="688" x2="712" y2="688" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <text x="756" y="680" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Reception: Check In <<include>> Enqueue Patient & Issue Token -->
+  <line x1="710" y1="750" x2="798" y2="750" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="754" y="742" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Reception: Call Next Patient <<include>> Select Next Waiting Entry -->
+  <line x1="710" y1="846" x2="798" y2="846" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="754" y="838" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Doctor: Order Lab Tests <<extend>> Complete Consultation Visit -->
+  <polyline points="822,1026 736,1026 736,1164 689,1164" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <rect x="744" y="1008" width="76" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="782" y="1020" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Doctor: Issue Prescription <<extend>> Complete Consultation Visit -->
+  <polyline points="822,1100 758,1100 758,1176 689,1176" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <rect x="748" y="1082" width="76" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="786" y="1094" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Doctor: Complete Consultation <<include>> Generate Initial Visit Invoice -->
+  <line x1="688" y1="1188" x2="820" y2="1188" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <rect x="716" y="1194" width="78" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="755" y="1206" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Pharmacy: Dispense Medication <<include>> Deduct Stock & Add Invoice Charges -->
+  <line x1="1409" y1="421" x2="1409" y2="469" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="1470" y="450" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Pharmacy: Reject Pending Prescription <<extend>> Review Pending Prescriptions (via inner left channel x=1205) -->
+  <polyline points="1217,585 1204,585 1204,318 1215,318" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <text x="1268" y="566" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Billing: Apply Invoice Discount <<extend>> Record Payment -->
+  <line x1="1409" y1="990" x2="1409" y2="933" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <text x="1500" y="966" text-anchor="middle" class="stereo-ext">&lt;&lt;extend&gt;&gt; [unpaid balance]</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="310" y="1262" width="1340" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="334" y="1294" class="note-bold">UML Legend:</text>
+
+  <line x1="430" y1="1289" x2="485" y2="1289" stroke="#0F172A" stroke-width="1.6"/>
+  <text x="495" y="1294" class="legend-text">Actor-to-Use-Case Association</text>
+
+  <line x1="710" y1="1289" x2="775" y2="1289" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-inc)"/>
+  <text x="787" y="1294" class="legend-text">&lt;&lt;include&gt;&gt; Mandatory Sub-Workflow</text>
+
+  <line x1="1045" y1="1289" x2="1110" y2="1289" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
+  <text x="1122" y="1294" class="legend-text">&lt;&lt;extend&gt;&gt; Conditional / Optional Extension</text>
+
+  <ellipse cx="1430" cy="1289" rx="14" ry="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1454" y="1294" class="legend-text">Included / Shared Capability</text>
+</svg>
